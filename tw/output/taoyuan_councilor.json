@@ -1,0 +1,388 @@
+[
+ {
+  "year": 1998,
+  "area": "桃園市",
+  "parties": [
+   {
+    "party": "無",
+    "votes": 21146,
+    "cands": 11,
+    "share": 33.3
+   },
+   {
+    "party": "民主進步黨",
+    "votes": 19564,
+    "cands": 6,
+    "share": 30.81
+   },
+   {
+    "party": "中國國民黨",
+    "votes": 18749,
+    "cands": 6,
+    "share": 29.52
+   },
+   {
+    "party": "新黨",
+    "votes": 3545,
+    "cands": 2,
+    "share": 5.58
+   },
+   {
+    "party": "建國黨",
+    "votes": 502,
+    "cands": 1,
+    "share": 0.79
+   }
+  ],
+  "total_votes": 63506,
+  "n_cands": 26,
+  "valid": 89967,
+  "invalid": 1396,
+  "total": 91363,
+  "electors": 185992,
+  "turnout": 49.12
+ },
+ {
+  "year": 2002,
+  "area": "桃園市",
+  "parties": [
+   {
+    "party": "無",
+    "votes": 41212,
+    "cands": 16,
+    "share": 41.61
+   },
+   {
+    "party": "中國國民黨",
+    "votes": 28486,
+    "cands": 7,
+    "share": 28.76
+   },
+   {
+    "party": "民主進步黨",
+    "votes": 15409,
+    "cands": 5,
+    "share": 15.56
+   },
+   {
+    "party": "親民黨",
+    "votes": 13932,
+    "cands": 3,
+    "share": 14.07
+   }
+  ],
+  "total_votes": 99039,
+  "n_cands": 31,
+  "valid": 99039,
+  "invalid": 1059,
+  "total": 100098,
+  "electors": 223789,
+  "turnout": 44.73
+ },
+ {
+  "year": 2005,
+  "area": "桃園市",
+  "parties": [
+   {
+    "party": "中國國民黨",
+    "votes": 43096,
+    "cands": 5,
+    "share": 33.55
+   },
+   {
+    "party": "無",
+    "votes": 42620,
+    "cands": 11,
+    "share": 33.18
+   },
+   {
+    "party": "民主進步黨",
+    "votes": 31311,
+    "cands": 3,
+    "share": 24.38
+   },
+   {
+    "party": "台灣團結聯盟",
+    "votes": 5369,
+    "cands": 1,
+    "share": 4.18
+   },
+   {
+    "party": "親民黨",
+    "votes": 3097,
+    "cands": 1,
+    "share": 2.41
+   },
+   {
+    "party": "新黨",
+    "votes": 2948,
+    "cands": 1,
+    "share": 2.3
+   }
+  ],
+  "total_votes": 128441,
+  "n_cands": 22,
+  "valid": 152089,
+  "invalid": 2547,
+  "total": 154636,
+  "electors": 258287,
+  "turnout": 59.87
+ },
+ {
+  "year": 2009,
+  "area": "桃園市",
+  "parties": [
+   {
+    "party": "無黨籍及未經政黨推薦",
+    "votes": 56620,
+    "cands": 9,
+    "share": 40.26
+   },
+   {
+    "party": "中國國民黨",
+    "votes": 49942,
+    "cands": 6,
+    "share": 35.51
+   },
+   {
+    "party": "民主進步黨",
+    "votes": 33873,
+    "cands": 3,
+    "share": 24.08
+   },
+   {
+    "party": "台灣國民黨",
+    "votes": 208,
+    "cands": 1,
+    "share": 0.15
+   }
+  ],
+  "total_votes": 140643,
+  "n_cands": 19,
+  "valid": 140643,
+  "invalid": 2020,
+  "total": 142663,
+  "electors": 283505,
+  "turnout": 50.32
+ },
+ {
+  "year": 2014,
+  "area": "桃園區",
+  "parties": [
+   {
+    "party": "中國國民黨",
+    "votes": 81323,
+    "cands": 7,
+    "share": 45.2
+   },
+   {
+    "party": "民主進步黨",
+    "votes": 55666,
+    "cands": 6,
+    "share": 30.94
+   },
+   {
+    "party": "無黨籍及未經政黨推薦",
+    "votes": 10853,
+    "cands": 6,
+    "share": 6.03
+   },
+   {
+    "party": "台灣團結聯盟",
+    "votes": 9371,
+    "cands": 1,
+    "share": 5.21
+   },
+   {
+    "party": "無黨團結聯盟",
+    "votes": 8183,
+    "cands": 1,
+    "share": 4.55
+   },
+   {
+    "party": "親民黨",
+    "votes": 6305,
+    "cands": 1,
+    "share": 3.5
+   },
+   {
+    "party": "綠黨",
+    "votes": 5835,
+    "cands": 1,
+    "share": 3.24
+   },
+   {
+    "party": "新黨",
+    "votes": 2095,
+    "cands": 1,
+    "share": 1.16
+   },
+   {
+    "party": "人民民主陣線",
+    "votes": 290,
+    "cands": 1,
+    "share": 0.16
+   }
+  ],
+  "total_votes": 179921,
+  "n_cands": 25,
+  "valid": 179921,
+  "invalid": 2613,
+  "total": 182534,
+  "electors": 308376,
+  "turnout": 59.19
+ },
+ {
+  "year": 2018,
+  "area": "桃園區",
+  "parties": [
+   {
+    "party": "中國國民黨",
+    "votes": 96157,
+    "cands": 7,
+    "share": 50.76
+   },
+   {
+    "party": "民主進步黨",
+    "votes": 59847,
+    "cands": 7,
+    "share": 31.59
+   },
+   {
+    "party": "無黨籍及未經政黨推薦",
+    "votes": 14282,
+    "cands": 5,
+    "share": 7.54
+   },
+   {
+    "party": "時代力量",
+    "votes": 8481,
+    "cands": 1,
+    "share": 4.48
+   },
+   {
+    "party": "綠黨",
+    "votes": 6725,
+    "cands": 1,
+    "share": 3.55
+   },
+   {
+    "party": "親民黨",
+    "votes": 3946,
+    "cands": 1,
+    "share": 2.08
+   }
+  ],
+  "total_votes": 189438,
+  "n_cands": 22,
+  "valid": 189438,
+  "invalid": 4645,
+  "total": 194083,
+  "electors": 338918,
+  "turnout": 57.27
+ },
+ {
+  "year": 2022,
+  "area": "桃園區",
+  "parties": [
+   {
+    "party": "中國國民黨",
+    "votes": 92982,
+    "cands": 7,
+    "share": 44.93
+   },
+   {
+    "party": "民主進步黨",
+    "votes": 61891,
+    "cands": 6,
+    "share": 29.91
+   },
+   {
+    "party": "無黨籍及未經政黨推薦",
+    "votes": 30932,
+    "cands": 10,
+    "share": 14.95
+   },
+   {
+    "party": "時代力量",
+    "votes": 6379,
+    "cands": 1,
+    "share": 3.08
+   },
+   {
+    "party": "台灣基進",
+    "votes": 5995,
+    "cands": 1,
+    "share": 2.9
+   },
+   {
+    "party": "台灣民眾黨",
+    "votes": 5503,
+    "cands": 1,
+    "share": 2.66
+   },
+   {
+    "party": "小民參政歐巴桑聯盟",
+    "votes": 3250,
+    "cands": 1,
+    "share": 1.57
+   }
+  ],
+  "total_votes": 206932,
+  "n_cands": 27,
+  "valid": 206932,
+  "invalid": 4702,
+  "total": 211634,
+  "electors": 359433,
+  "turnout": 58.88
+ },
+ {
+  "year": 2026,
+  "area": "桃園區",
+  "parties": [
+   {
+    "party": "中國國民黨",
+    "votes": 78152,
+    "cands": 6,
+    "share": 33.7
+   },
+   {
+    "party": "民主進步黨",
+    "votes": 74870,
+    "cands": 5,
+    "share": 32.29
+   },
+   {
+    "party": "無黨籍及未經政黨推薦",
+    "votes": 58068,
+    "cands": 5,
+    "share": 25.04
+   },
+   {
+    "party": "台灣民眾黨",
+    "votes": 15931,
+    "cands": 1,
+    "share": 6.87
+   },
+   {
+    "party": "小民參政歐巴桑聯盟",
+    "votes": 4557,
+    "cands": 1,
+    "share": 1.97
+   },
+   {
+    "party": "勞動黨",
+    "votes": 302,
+    "cands": 1,
+    "share": 0.13
+   }
+  ],
+  "total_votes": 231880,
+  "n_cands": 19,
+  "valid": 231880,
+  "invalid": 3058,
+  "total": 234938,
+  "electors": 383411,
+  "turnout": 61.28
+ }
+]

@@ -1,0 +1,12 @@
+# 数据文件：可由 scripts 重新生成，不入库
+raw/
+db/
+staging/
+
+# Python
+__pycache__/
+*.pyc
+
+# 系统
+Thumbs.db
+.DS_Store

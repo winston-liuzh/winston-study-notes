@@ -1,0 +1,39 @@
+﻿C1: 1 themes
+ - 115年直轄市長選舉 legis=00
+   counties=6 files=14
+C2: 1 themes
+ - 115年縣市長選舉 legis=00
+   counties=16 files=34
+T1: 3 themes
+ - 115年直轄市議員選舉 legis=T1
+   counties=6 files=14
+ - 115年直轄市議員選舉 legis=T2
+   counties=6 files=14
+ - 115年直轄市議員選舉 legis=T3
+   counties=6 files=14
+T2: 3 themes
+ - 115年縣市議員選舉 legis=T1
+   counties=16 files=34
+ - 115年縣市議員選舉 legis=T2
+   counties=11 files=24
+ - 115年縣市議員選舉 legis=T3
+   counties=12 files=26
+D2: 1 themes
+ - 115年鄉鎮市長選舉 legis=00
+   counties=13 files=27
+D1: 1 themes
+ - 115年直轄市區長選舉 legis=00
+   counties=4 files=9
+R2: 2 themes
+ - 115年鄉鎮市民代表選舉 legis=R1
+   counties=13 files=14
+ - 115年鄉鎮市民代表選舉 legis=R2
+   counties=4 files=5
+R1: 1 themes
+ - 115年直轄市區民代表選舉 legis=R3
+   counties=4 files=5
+V0: 1 themes
+ - 115年村里長選舉 legis=00
+   counties=22 files=23
+
+TOTAL files: 257
