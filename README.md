@@ -3,7 +3,9 @@
 个人笔记分享基地，支持**学习笔记、旅游笔记、烹饪笔记、互动工具**多分类扩展，并内置 **public / unlisted / private** 三级可见性分流。
 
 - **在线首页**：https://winston-liuzh.github.io/winston-study-notes/
-- **世界树之巅（学习笔记）**：https://winston-liuzh.github.io/winston-study-notes/notes/study/world-tree/
+- **世界树之巅（学习笔记）**：https://winston-liuzh.github.io/winston-study-notes/notes/study/20261210-shm-world-tree/
+- **意大利纵贯侧记（旅游笔记）**：https://winston-liuzh.github.io/winston-study-notes/notes/travel/202409-italy/
+- **深港山海徒步志（旅游笔记）**：https://winston-liuzh.github.io/winston-study-notes/notes/travel/sz-hk-hiking/
 - **历史地图（互动工具）**：https://winston-liuzh.github.io/winston-study-notes/history-map/
 
 ---
@@ -24,8 +26,8 @@ winston-study-notes/
 │   ├── catalog.private.example.json  # 私密清单示例模板
 │   └── catalog.private.json          # 【仅本机，已被 .gitignore 屏蔽】登记 private 笔记
 ├── notes/                            # 公开笔记区（按分类平级维护）
-│   ├── study/                        # 学习笔记（例：notes/study/world-tree/）
-│   ├── travel/                       # 旅游笔记
+│   ├── study/                        # 学习笔记（例：notes/study/20261210-shm-world-tree/）
+│   ├── travel/                       # 旅游笔记（例：notes/travel/202409-italy/、sz-hk-hiking/）
 │   ├── cooking/                      # 烹饪笔记
 │   └── _template/                    # 新笔记一键复用模板
 ├── private/                          # 【真私密区，已被 .gitignore 屏蔽，永不推送公网】

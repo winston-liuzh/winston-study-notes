@@ -2,13 +2,13 @@
   "siteTitle": "温斯顿学习笔记",
   "items": [
     {
-      "id": "world-tree",
-      "title": "世界树之巅：我对美洲古文明的几个追问",
+      "id": "20261210-shm-world-tree",
+      "title": "世界树之巅：美洲古文明观展笔记",
       "category": "study",
       "visibility": "public",
-      "path": "./notes/study/world-tree/",
-      "cover": "./notes/study/world-tree/assets/images/31-aztec-sun-stone.jpg",
-      "summary": "秘鲁与良渚的气质反差、玛雅公司论、墨西哥香炉与柯巴脂、凶猛雨神跨文明对照，以及故宫与上博江湖。",
+      "path": "./notes/study/20261210-shm-world-tree/",
+      "cover": "./notes/study/20261210-shm-world-tree/assets/images/31-aztec-sun-stone.jpg",
+      "summary": "含美洲古文明地图与中华朝代对照时间轴：安第斯彩陶、奥尔梅克巨石、玛雅公司模型、特奥黑曜石、阿兹特克生死观与博物馆对照。",
       "tags": ["看展随记", "美洲文明", "安第斯", "中美洲", "跨文明对比"]
     },
     {
@@ -22,12 +22,12 @@
       "tags": ["历史地理", "互动地图", "时间轴"]
     },
     {
-      "id": "italy-2024",
+      "id": "202409-italy",
       "title": "意大利纵贯侧记：在几百年的石头城里，看文明与松弛",
       "category": "travel",
       "visibility": "public",
-      "path": "./notes/travel/italy-2024/",
-      "cover": "./notes/travel/italy-2024/assets/images/01-florence-hero.jpg",
+      "path": "./notes/travel/202409-italy/",
+      "cover": "./notes/travel/202409-italy/assets/images/01-florence-hero.jpg",
       "summary": "从阿尔卑斯与米兰百年长廊、加尔达湖松弛感，到威尼斯水城、佛罗伦萨天际线、托斯卡纳修道院雾晨、锡耶纳斜阳与罗马石头城。",
       "tags": ["意大利", "城市观察", "建筑与光影", "威尼斯", "佛罗伦萨", "罗马"]
     },
