@@ -5,3 +5,7 @@ __pycache__/
 # 系统文件
 Thumbs.db
 .DS_Store
+
+# 私密笔记与本地私密目录清单（绝不推送至公开 GitHub 仓库）
+private/
+data/catalog.private.json

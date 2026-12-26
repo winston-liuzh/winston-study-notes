@@ -20,7 +20,7 @@
   updateProgress();
 
   // 2. Active chapter pill highlight
-  const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
   const sections = navLinks
     .map(a => document.querySelector(a.getAttribute('href')))
     .filter(Boolean);
@@ -58,7 +58,7 @@
     document.querySelectorAll('.reveal').forEach(el => revObserver.observe(el));
   }
 
-  // 4. Museum Lightbox with touch swipe + keyboard navigation
+  // 4. Fullscreen lightbox with touch swipe + keyboard navigation
   const lightbox = document.getElementById('lightbox');
   const lbImg = document.getElementById('lbImg');
   const lbTitle = document.getElementById('lbTitle');
@@ -130,7 +130,6 @@
     if (e.key === 'ArrowRight') renderLightbox(currentIdx + 1);
   });
 
-  // Mobile swipe navigation inside lightbox
   let touchStartX = 0;
   let touchStartY = 0;
   lightbox?.addEventListener('touchstart', (e) => {

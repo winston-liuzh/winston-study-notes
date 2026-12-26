@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c0e13">
+  <title>新笔记标题 · 温斯顿学习笔记</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+  <!-- 注意：如放在 notes/<分类>/<slug>/ 下，相对路径为 ../../../_shared/ -->
+  <link rel="stylesheet" href="../../../_shared/note-base.css">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <nav class="top-nav" aria-label="章节导航">
+    <div class="top-nav-inner">
+      <a class="nav-brand" href="../../../">温斯顿学习笔记</a>
+      <div class="nav-links">
+        <a href="../../../">← 返回总目录</a>
+        <a href="#sec1">第一节</a>
+        <a href="#sec2">第二节</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-content">
+      <div class="hero-eyebrow">温斯顿学习笔记 · 分类名称</div>
+      <h1>这里写新笔记主标题</h1>
+      <p class="hero-sub">用两句话写下这篇笔记最核心的结论或感受。</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="chapter ch-prologue" id="sec1">
+      <div class="chapter-head reveal">
+        <div class="chapter-kicker">CHAPTER 01</div>
+        <h2>第一个主题板块</h2>
+      </div>
+      <p class="prose reveal">正文使用系统原生人文黑体，标题与引言使用思源宋体，全站统一零跳字。</p>
+    </section>
+
+    <section class="chapter ch-andes" id="sec2">
+      <div class="chapter-head reveal">
+        <div class="chapter-kicker">CHAPTER 02</div>
+        <h2>图文展示板块</h2>
+      </div>
+      <div class="exhibit-grid">
+        <figure class="exhibit-card reveal" data-lightbox data-code="示例图片">
+          <div class="photo-frame">
+            <img src="assets/sample.jpg" alt="示例图片说明" loading="lazy">
+            <span class="photo-badge">标签</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">图片标题</h4>
+            <div class="cap-meta">简短副标题或出处</div>
+            <p class="cap-desc">两三句自己的真实感受或复盘结论。</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong><a href="../../../">温斯顿学习笔记</a></strong></div>
+    <div>点击任意图片可全屏缩放浏览，手机端支持左右滑动切换。</div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="大图预览">
+    <div class="lb-header">
+      <span id="lbCounter">01 / 01</span>
+      <button class="lb-close" id="lbClose" type="button" aria-label="关闭预览">×</button>
+    </div>
+    <div class="lb-stage">
+      <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="上一张">‹</button>
+      <img id="lbImg" src="" alt="">
+      <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="下一张">›</button>
+    </div>
+    <div class="lb-footer">
+      <h4 class="lb-title" id="lbTitle"></h4>
+      <p class="lb-caption" id="lbCaption"></p>
+    </div>
+  </div>
+
+  <script src="../../../_shared/note-base.js"></script>
+</body>
+</html>

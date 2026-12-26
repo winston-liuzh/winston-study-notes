@@ -1,0 +1,377 @@
+/* ==========================================================================
+   温斯顿学习笔记 · 个人知识库门户样式 (assets/hub.css)
+   ========================================================================== */
+
+:root {
+  --bg: #0c0e13;
+  --surface: #151923;
+  --surface-2: #1b202d;
+  --border: rgba(219, 182, 116, 0.2);
+  --border-strong: rgba(219, 182, 116, 0.46);
+  --text: #f0ece3;
+  --muted: #b6afa2;
+  --dim: #80796d;
+  --gold: #dbb674;
+  --jade: #52ad8d;
+  --blue: #58a6c9;
+  --amber: #d9914c;
+  --rose: #cf6b62;
+  --font-display: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(ellipse 80% 42% at 50% 0%, rgba(82, 173, 141, 0.09), transparent 60%),
+    radial-gradient(ellipse 55% 38% at 90% 75%, rgba(219, 182, 116, 0.07), transparent 65%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 48px 18px 72px;
+}
+
+/* ---------- Header ---------- */
+
+.hub-header {
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 26px;
+}
+
+.hub-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.hub-eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.mode-badge {
+  font-size: 0.74rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.mode-badge.local {
+  border-color: rgba(82, 173, 141, 0.45);
+  color: #8ee0c1;
+  background: rgba(82, 173, 141, 0.12);
+}
+
+.hub-header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 5.5vw, 2.9rem);
+  margin: 0 0 8px;
+  letter-spacing: 0.05em;
+  color: #faf6ee;
+}
+
+.hub-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  max-width: 680px;
+}
+
+/* ---------- Filter & Search Toolbar ---------- */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cat-tab {
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cat-tab .count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  opacity: 0.72;
+}
+
+.cat-tab:hover,
+.cat-tab.active {
+  color: #16130e;
+  background: var(--gold);
+  border-color: var(--gold);
+  font-weight: 600;
+}
+
+.search-box {
+  position: relative;
+  min-width: 210px;
+  flex: 1;
+  max-width: 300px;
+}
+
+.search-box input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 15px;
+  color: var(--text);
+  font-size: 0.86rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.search-box input::placeholder { color: var(--dim); }
+.search-box input:focus { border-color: var(--border-strong); }
+
+/* ---------- Catalog Cards Grid ---------- */
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 680px) {
+  .cards-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.entry-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 256px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-decoration: none;
+  color: inherit;
+  background: var(--surface);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+  transition: transform 0.24s ease, border-color 0.24s ease;
+}
+
+.entry-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+}
+
+.entry-card.is-planned {
+  cursor: default;
+  border-style: dashed;
+  opacity: 0.82;
+}
+
+.entry-card.is-planned:hover { transform: none; }
+
+.entry-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.4;
+  z-index: -2;
+  transition: transform 0.6s ease, opacity 0.35s ease;
+}
+
+.entry-card:hover .entry-bg { transform: scale(1.05); opacity: 0.5; }
+
+.entry-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 14, 19, 0.28) 0%,
+    rgba(12, 14, 19, 0.84) 72%,
+    rgba(12, 14, 19, 0.96) 100%
+  );
+  z-index: -1;
+}
+
+.entry-card.theme-map {
+  background:
+    radial-gradient(circle at 82% 20%, rgba(219, 182, 116, 0.24), transparent 52%),
+    radial-gradient(circle at 18% 82%, rgba(88, 166, 201, 0.2), transparent 55%),
+    #131823;
+}
+
+.entry-card.theme-travel {
+  background:
+    radial-gradient(circle at 82% 20%, rgba(82, 173, 141, 0.22), transparent 55%),
+    #12191d;
+}
+
+.entry-card.theme-cooking {
+  background:
+    radial-gradient(circle at 82% 20%, rgba(217, 145, 76, 0.22), transparent 55%),
+    #1b1613;
+}
+
+.entry-svg {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 120px;
+  height: 120px;
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.entry-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: auto;
+  padding-bottom: 24px;
+}
+
+.cat-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(12, 14, 19, 0.74);
+  border: 1px solid var(--border-strong);
+  color: var(--gold);
+  backdrop-filter: blur(6px);
+}
+
+.vis-pill {
+  font-size: 0.7rem;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+}
+
+.vis-public {
+  background: rgba(82, 173, 141, 0.16);
+  color: #8ee0c1;
+  border: 1px solid rgba(82, 173, 141, 0.35);
+}
+
+.vis-private {
+  background: rgba(207, 107, 98, 0.2);
+  color: #ffb2aa;
+  border: 1px solid rgba(207, 107, 98, 0.45);
+}
+
+.vis-unlisted {
+  background: rgba(219, 182, 116, 0.16);
+  color: var(--gold);
+  border: 1px solid var(--border-strong);
+}
+
+.entry-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  margin: 0 0 6px;
+  color: #fffbf2;
+  line-height: 1.35;
+}
+
+.entry-card p {
+  margin: 0 0 12px;
+  font-size: 0.86rem;
+  color: #d7d0c4;
+  line-height: 1.64;
+}
+
+.entry-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-size: 0.72rem;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 48px 20px;
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  color: var(--muted);
+}
+
+/* ---------- Architecture Guide Footer Box ---------- */
+
+.hub-foot-box {
+  margin-top: 38px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(21, 25, 35, 0.72);
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.hub-foot-box strong { color: var(--text); }
+.hub-foot-box code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--gold);
+  background: rgba(219, 182, 116, 0.1);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+footer {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--dim);
+}

@@ -1,0 +1,45 @@
+{
+  "siteTitle": "温斯顿学习笔记",
+  "items": [
+    {
+      "id": "world-tree",
+      "title": "世界树之巅：我对美洲古文明的几个追问",
+      "category": "study",
+      "visibility": "public",
+      "path": "./notes/study/world-tree/",
+      "cover": "./notes/study/world-tree/assets/images/31-aztec-sun-stone.jpg",
+      "summary": "秘鲁与良渚的气质反差、玛雅公司论、墨西哥香炉与柯巴脂、凶猛雨神跨文明对照，以及故宫与上博江湖。",
+      "tags": ["看展随记", "美洲文明", "安第斯", "中美洲", "跨文明对比"]
+    },
+    {
+      "id": "history-map",
+      "title": "历史地图",
+      "category": "projects",
+      "visibility": "public",
+      "path": "./history-map/",
+      "theme": "map",
+      "summary": "互动式历史地理、朝代疆域与考古文明时空对照地图。",
+      "tags": ["历史地理", "互动地图", "时间轴"]
+    },
+    {
+      "id": "travel-placeholder",
+      "title": "旅游笔记（栏目已预留）",
+      "category": "travel",
+      "visibility": "public",
+      "planned": true,
+      "theme": "travel",
+      "summary": "未来放入 notes/travel/<行程名>/ 并在 data/catalog.json 新增条目即可自动展示，也可设为 private 仅本地查看。",
+      "tags": ["notes/travel/", "待收录"]
+    },
+    {
+      "id": "cooking-placeholder",
+      "title": "烹饪笔记（栏目已预留）",
+      "category": "cooking",
+      "visibility": "public",
+      "planned": true,
+      "theme": "cooking",
+      "summary": "未来放入 notes/cooking/<菜谱主题>/ 并在 data/catalog.json 新增条目即可自动展示，支持菜谱实拍与火候复盘。",
+      "tags": ["notes/cooking/", "待收录"]
+    }
+  ]
+}

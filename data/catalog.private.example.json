@@ -1,0 +1,15 @@
+{
+  "note": "复制本文件为 data/catalog.private.json（已被 .gitignore 忽略，绝不会推送到 GitHub）。把私密笔记放到 private/<slug>/ 下并在下方登记，本地预览时首页会自动合并展示。",
+  "items": [
+    {
+      "id": "my-private-demo",
+      "title": "示例私密笔记（仅本机可见）",
+      "category": "travel",
+      "visibility": "private",
+      "path": "./private/my-private-demo/",
+      "theme": "travel",
+      "summary": "该条目与 private/ 文件夹均被 .gitignore 屏蔽，不会进入公开 GitHub 仓库。",
+      "tags": ["private", "本地专属"]
+    }
+  ]
+}
