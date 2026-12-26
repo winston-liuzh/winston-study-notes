@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0d11">
+  <title>零散筆記 · 溫斯頓學習筆記</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=LXGW+WenKai+TC:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d11;
+      --border: rgba(222, 185, 118, 0.24);
+      --border-strong: rgba(222, 185, 118, 0.5);
+      --text: #f1ede3;
+      --muted: #beb6a7;
+      --gold: #deb976;
+      --seal: #b53b31;
+      --font-calligraphy: "LXGW WenKai TC", "BiauKai", "DFKai-SB", "STKaiti", serif;
+      --font-serif: "Cactus Classical Serif", "LXGW WenKai TC", "Songti TC", serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(222, 185, 118, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-calligraphy);
+      line-height: 1.78;
+      letter-spacing: 0.04em;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 42px 20px 72px; }
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.88rem;
+      margin-bottom: 24px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .back:hover { border-color: var(--border-strong); background: rgba(222, 185, 118, 0.1); }
+    header { margin-bottom: 34px; border-bottom: 1px solid var(--border); padding-bottom: 22px; }
+    .seal {
+      display: inline-flex;
+      font-size: 0.72rem;
+      line-height: 1;
+      color: #fdf1ee;
+      background: var(--seal);
+      padding: 4px 6px;
+      border-radius: 3px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(1.85rem, 5vw, 2.7rem); color: #faf5ea; letter-spacing: 0.08em; }
+    .sub { margin: 0; color: var(--muted); font-size: 0.96rem; }
+    .notes-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 720px) { .notes-grid { grid-template-columns: repeat(2, 1fr); } }
+    .note-card {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      min-height: 310px;
+      padding: 26px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .note-card:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+    .note-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.46;
+      z-index: -2;
+      transition: transform 0.6s ease;
+    }
+    .note-card:hover img { transform: scale(1.05); }
+    .note-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11, 13, 17, 0.24) 0%, rgba(11, 13, 17, 0.88) 76%, rgba(11, 13, 17, 0.96) 100%);
+      z-index: -1;
+    }
+    .tag { font-family: var(--font-serif); font-size: 0.76rem; letter-spacing: 0.15em; color: var(--gold); margin-bottom: 6px; }
+    .note-card h2 { margin: 0 0 8px; font-size: 1.42rem; color: #fffaf0; line-height: 1.35; }
+    .note-card p { margin: 0 0 14px; font-size: 0.9rem; color: #dcd5c8; }
+    .cta { font-size: 0.84rem; color: var(--gold); }
+    .placeholder {
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      min-height: 310px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #8b8375;
+      background: rgba(255, 255, 255, 0.015);
+    }
+    .placeholder strong { color: var(--muted); font-size: 1.05rem; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="../">← 返回溫斯頓學習筆記</a>
+    <header>
+      <h1><span class="seal">零散</span>零散筆記</h1>
+      <p class="sub">每篇獨立成資料夾存放於 <code>notes/</code> 下，未來隨時平級新增維護。</p>
+    </header>
+
+    <section class="notes-grid">
+      <a class="note-card" href="./world-tree/">
+        <img src="./world-tree/assets/images/31-aztec-sun-stone.jpg" alt="世界樹之巔太陽石底圖">
+        <span class="tag">NOTE 01 · 美洲古代文明</span>
+        <h2>世界樹之巔：我對美洲古文明的幾個追問</h2>
+        <p>秘魯與良渚、瑪雅公司論、墨西哥香爐與柯巴脂、兇猛雨神跨文明對照、以及故宮與上博江湖。</p>
+        <span class="cta">展開閱讀（37 主展圖＋4 遺珠）→</span>
+      </a>
+
+      <div class="placeholder">
+        <strong>下一篇筆記預留位</strong>
+        <span>未來在 <code>notes/&lt;slug&gt;/</code> 平級新增資料夾並掛上卡片即可。</span>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
