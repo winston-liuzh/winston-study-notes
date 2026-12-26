@@ -22,14 +22,24 @@
       "tags": ["历史地理", "互动地图", "时间轴"]
     },
     {
-      "id": "travel-placeholder",
-      "title": "旅游笔记（栏目已预留）",
+      "id": "italy-2024",
+      "title": "意大利纵贯侧记：在几百年的石头城里，看文明与松弛",
       "category": "travel",
       "visibility": "public",
-      "planned": true,
-      "theme": "travel",
-      "summary": "未来放入 notes/travel/<行程名>/ 并在 data/catalog.json 新增条目即可自动展示，也可设为 private 仅本地查看。",
-      "tags": ["notes/travel/", "待收录"]
+      "path": "./notes/travel/italy-2024/",
+      "cover": "./notes/travel/italy-2024/assets/images/01-florence-hero.jpg",
+      "summary": "从阿尔卑斯与米兰百年长廊、加尔达湖松弛感，到威尼斯水城、佛罗伦萨天际线、托斯卡纳修道院雾晨、锡耶纳斜阳与罗马石头城。",
+      "tags": ["意大利", "城市观察", "建筑与光影", "威尼斯", "佛罗伦萨", "罗马"]
+    },
+    {
+      "id": "sz-hk-hiking",
+      "title": "深港山海徒步志：24 趟实走攻略与山野相册",
+      "category": "travel",
+      "visibility": "public",
+      "path": "./notes/travel/sz-hk-hiking/",
+      "cover": "./notes/travel/sz-hk-hiking/assets/albums/hero/01.jpg",
+      "summary": "深圳 13 趟＋香港 11 趟独立行程攻略卡：每趟含年月、起止时段、交通、耗时、装备与专属多图相册，支持一键筛选。",
+      "tags": ["深港徒步", "路线攻略", "麦理浩径", "七娘山", "梧桐山", "亚婆髻"]
     },
     {
       "id": "cooking-placeholder",

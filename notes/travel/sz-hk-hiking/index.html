@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c0e13">
+  <title>深港山海徒步志 · 温斯顿学习笔记</title>
+  <meta name="description" content="温斯顿学习笔记｜24 趟深港实走徒步路线库：每张卡片含年月、起止时段、交通方式、路线耗时、装备清单与专属多图相册，支持按区域与主题一键筛选。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../_shared/note-base.css">
+  <style>
+    :root {
+      --sz-accent: #52ad8d;
+      --hk-accent: #48a2c0;
+    }
+
+    .hero { min-height: 74vh; min-height: 74svh; }
+    .hero-bg img { object-position: center 44%; filter: brightness(0.62) contrast(1.06); }
+
+    /* ---------- Filter Toolbar ---------- */
+    .filter-panel {
+      margin: 28px 0 24px;
+      padding: 18px 20px;
+      background: linear-gradient(180deg, rgba(24, 29, 39, 0.92), rgba(18, 22, 31, 0.92));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-label {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      margin-right: 4px;
+    }
+
+    .filter-btn {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: rgba(12, 14, 19, 0.65);
+      border: 1px solid var(--border);
+      padding: 5px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-strong);
+      color: #fffbf2;
+    }
+
+    .filter-btn.active {
+      background: var(--gold);
+      color: #15120d;
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+
+    .filter-search {
+      flex: 1;
+      min-width: 210px;
+      max-width: 320px;
+    }
+
+    .filter-search input {
+      width: 100%;
+      background: rgba(12, 14, 19, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-family: var(--font-body);
+      outline: none;
+    }
+
+    .filter-search input:focus {
+      border-color: var(--gold);
+    }
+
+    .filter-status {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    .filter-status strong { color: var(--gold); }
+
+    /* ---------- Region Section Header ---------- */
+    .region-block {
+      margin: 26px 0 42px;
+    }
+
+    .region-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(219, 182, 116, 0.16);
+    }
+
+    .region-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.38rem, 3.6vw, 1.85rem);
+      margin: 0;
+      color: #faf6ee;
+    }
+
+    .region-head span {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    /* ---------- Uniform Equal-Width Trip Guide Cards ---------- */
+    .trip-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    @media (min-width: 780px) {
+      .trip-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .trip-card {
+      background: linear-gradient(180deg, #181d27, #131720);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .trip-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow);
+    }
+
+    /* ---------- 3-Photo Horizontal Collage Cover ---------- */
+    .collage-cover {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 3px;
+      aspect-ratio: 16 / 10;
+      background: #0a0c10;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .collage-tile {
+      position: relative;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+      border: none;
+      background: #0d1016;
+      cursor: pointer;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .collage-tile.main-tile {
+      grid-row: span 2;
+    }
+
+    .collage-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .collage-cover:hover .collage-tile img {
+      transform: scale(1.035);
+    }
+
+    .collage-badge-tl {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #fffbf2;
+      background: rgba(12, 14, 19, 0.8);
+      border: 1px solid rgba(219, 182, 116, 0.32);
+      padding: 3px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+
+    .collage-badge-tl.is-sz { border-color: rgba(82, 173, 141, 0.55); color: #b7f0da; }
+    .collage-badge-tl.is-hk { border-color: rgba(72, 162, 192, 0.55); color: #bae6f5; }
+
+    .collage-badge-br {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 2;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #fffbf2;
+      background: rgba(12, 14, 19, 0.82);
+      border: 1px solid rgba(219, 182, 116, 0.35);
+      padding: 4px 10px;
+      border-radius: 8px;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+
+    /* ---------- Card Body & Structured Mini-Guide ---------- */
+    .trip-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .trip-top {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .trip-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #faf6ee;
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    .trip-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .trip-tag {
+      font-size: 0.72rem;
+      color: var(--gold);
+      background: rgba(219, 182, 116, 0.1);
+      border: 1px solid rgba(219, 182, 116, 0.22);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .spec-list {
+      margin: 0;
+      padding: 12px 14px;
+      background: rgba(11, 13, 18, 0.56);
+      border: 1px solid rgba(219, 182, 116, 0.12);
+      border-radius: var(--radius-sm);
+      display: grid;
+      gap: 6px;
+      font-size: 0.82rem;
+      line-height: 1.58;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .spec-k {
+      color: var(--gold);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .spec-v {
+      color: #dbd5c9;
+    }
+
+    .trip-summary {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.72;
+    }
+
+    .trip-footer {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .trip-more {
+      border: 1px solid rgba(219, 182, 116, 0.16);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.02);
+      font-size: 0.82rem;
+    }
+
+    .trip-more summary {
+      padding: 8px 12px;
+      cursor: pointer;
+      color: var(--gold);
+      font-weight: 600;
+      list-style: none;
+    }
+
+    .trip-more summary::-webkit-details-marker { display: none; }
+    .trip-more summary::before { content: "▸ "; }
+    .trip-more[open] summary::before { content: "▾ "; }
+
+    .trip-more-body {
+      padding: 0 12px 11px;
+      color: #cfc9bd;
+      line-height: 1.66;
+    }
+
+    .album-btn {
+      align-self: flex-start;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #faf5e8;
+      background: rgba(219, 182, 116, 0.13);
+      border: 1px solid rgba(219, 182, 116, 0.34);
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .album-btn:hover {
+      background: var(--gold);
+      color: #16130e;
+    }
+
+    /* ---------- Lightbox Thumbnail Strip ---------- */
+    .lb-thumbs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 14px 4px;
+      overflow-x: auto;
+    }
+
+    .lb-thumb {
+      width: 56px;
+      height: 40px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      opacity: 0.55;
+      cursor: pointer;
+      padding: 0;
+      background: #000;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .lb-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .lb-thumb.active {
+      border-color: var(--gold);
+      opacity: 1;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 18px;
+      color: var(--text-dim);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <nav class="top-nav" aria-label="页面导航">
+    <div class="top-nav-inner">
+      <a class="nav-brand" href="../../../">温斯顿学习笔记</a>
+      <div class="nav-links">
+        <a href="../../../">← 总目录</a>
+        <a href="#filters">筛选找线</a>
+        <a href="#sz-section">深圳篇（13）</a>
+        <a href="#hk-section">香港篇（11）</a>
+        <a href="#tips-section">通用经验</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <header class="hero" id="top">
+    <div class="hero-bg">
+      <img src="assets/albums/hero/01.jpg" alt="香港麦理浩径二段俯瞰碧绿半岛与翡翠海湾" fetchpriority="high">
+    </div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">温斯顿学习笔记 · 旅游笔记｜单趟攻略相册库</div>
+      <h1>深港山海徒步志：<br>24 趟实走攻略与山野相册</h1>
+      <p class="hero-sub">把几年间走过的深圳与香港山海整理成可检索的个人攻略卡片库——每张卡片对应一趟独立行程，写清年月、大致起止时段、往返交通、路线耗时与实带装备；点击任意拼图封面，即可翻看该趟专属高清相册。</p>
+      <div class="hero-stats">
+        <span class="stat-pill"><strong>24 趟</strong> 独立行程（深圳 13 · 香港 11）</span>
+        <span class="stat-pill"><strong>94 张</strong> 实拍相册（均已剥离 EXIF）</span>
+        <span class="stat-pill"><strong>一键筛选</strong> 区域 · 强度 · 关键词</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#filters">按条件选线 ↓</a>
+        <a class="btn btn-ghost" href="#sz-section">深圳 13 趟</a>
+        <a class="btn btn-ghost" href="#hk-section">香港 11 趟</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 筛选工具栏 ==================== -->
+    <section id="filters" aria-label="徒步路线筛选">
+      <div class="filter-panel">
+        <div class="filter-row">
+          <div class="pill-group" id="regionFilters">
+            <span class="filter-label">区域</span>
+            <button class="filter-btn active" type="button" data-region="all">全部（24）</button>
+            <button class="filter-btn" type="button" data-region="sz">深圳（13）</button>
+            <button class="filter-btn" type="button" data-region="hk">香港（11）</button>
+          </div>
+          <div class="filter-search">
+            <input id="tripSearch" type="search" placeholder="搜索山名、公交、地标（如 E11、梅沙尖、麦径）..." aria-label="搜索徒步路线">
+          </div>
+        </div>
+        <div class="filter-row">
+          <div class="pill-group" id="tagFilters">
+            <span class="filter-label">类型</span>
+            <button class="filter-btn active" type="button" data-tag="all">不限</button>
+            <button class="filter-btn" type="button" data-tag="硬核攀爬">硬核攀爬</button>
+            <button class="filter-btn" type="button" data-tag="海岸海景">海岸海景</button>
+            <button class="filter-btn" type="button" data-tag="高地群峰">高地群峰</button>
+            <button class="filter-btn" type="button" data-tag="夜爬夜景">夜爬夜景</button>
+            <button class="filter-btn" type="button" data-tag="古村与轻徒步">古村与轻徒步</button>
+            <button class="filter-btn" type="button" data-tag="山野野路">山野野路</button>
+          </div>
+          <div class="filter-status" id="filterStatus">当前展示 <strong>24</strong> 趟实走记录</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 深圳篇 ==================== -->
+    <section class="region-block" id="sz-section">
+      <div class="region-head">
+        <h2>深圳篇 · 山海野路与夜爬日记</h2>
+        <span id="szCount">13 趟独立记录（按时间由近及远）</span>
+      </div>
+      <div class="trip-grid" id="szGrid"></div>
+    </section>
+
+    <!-- ==================== 香港篇 ==================== -->
+    <section class="region-block" id="hk-section">
+      <div class="region-head">
+        <h2>香港篇 · 海岸脊线、高山与古村离岛</h2>
+        <span id="hkCount">11 趟独立记录（按时间由近及远）</span>
+      </div>
+      <div class="trip-grid" id="hkGrid"></div>
+    </section>
+
+    <div class="empty-state" id="emptyState" hidden>
+      没有匹配当前筛选条件的行程，点一下「全部 / 不限」或清空搜索词试试。
+    </div>
+
+    <!-- ==================== 通用经验速查 ==================== -->
+    <section class="chapter" id="tips-section">
+      <div class="chapter-head">
+        <div class="chapter-kicker">FIELD NOTES · 深港通用经验</div>
+        <h2>跨趟次攒下来的四条公交、过关与装备心法</h2>
+        <div class="chapter-meta">和朋友约周末爬山时最常复用的几条硬核经验</div>
+      </div>
+
+      <div class="curiosity-grid">
+        <div class="curiosity-item photo-card-bg">
+          <img class="card-bg-img" src="assets/albums/sz-qiniang-2025/02.jpg" alt="" aria-hidden="true" loading="lazy">
+          <h4 class="curiosity-q">深圳大鹏公交党：E11 选站玄学</h4>
+          <p class="curiosity-a">去七娘山、南澳别硬扛自驾堵车：实测 <strong>E11 深圳北发车几乎空车</strong>，体育馆上一波、留医部七成满、广岭站坐满；在「深圳北—体育馆」区间上车稳抢座位，南澳返程同样宽松不卷。</p>
+        </div>
+
+        <div class="curiosity-item photo-card-bg">
+          <img class="card-bg-img" src="assets/albums/hk-mclhose1-2023/01.jpg" alt="" aria-hidden="true" loading="lazy">
+          <h4 class="curiosity-q">香港过关、拍卡与红绿的士分工</h4>
+          <p class="curiosity-a">福田口岸地铁站出闸前先刷八达通 3 港币优惠机；港铁与九巴大多支持直拍信用卡，渡轮支持支付宝交通码。打车记得：<strong>红的士可跨区，绿的士仅限新界</strong>；乡村 15 座 56K 小巴满员不站人。</p>
+        </div>
+
+        <div class="curiosity-item photo-card-bg">
+          <img class="card-bg-img" src="assets/albums/sz-wutong-2025/01.jpg" alt="" aria-hidden="true" loading="lazy">
+          <h4 class="curiosity-q">硬核线与夜爬的四条底线</h4>
+          <p class="curiosity-a">① 爬大石头或岩壁<strong>务必背带胸/腰带的登山包</strong>，普通书包晃到怀疑人生；② 饮水 2–3L，再渴也要留半瓶给下山；③ 髌骨带护膝 + Z 字下山；④ 夏夜山顶照样冷风刺骨，冲锋衣与照地手电筒必备。</p>
+        </div>
+
+        <div class="curiosity-item photo-card-bg">
+          <img class="card-bg-img" src="assets/albums/sz-meilin-2021/01.jpg" alt="" aria-hidden="true" loading="lazy">
+          <h4 class="curiosity-q">半日轻爬与夜爬速选</h4>
+          <p class="curiosity-a">只想花一两小时出汗看城景：<strong>笔架山公园（178m）</strong>与<strong>塘朗山（430m）</strong>地铁直达、夜爬视野极佳；<strong>宝安凤凰山（376m）</strong>与<strong>梅林水库</strong>半日搞定，外加<strong>大南山（336m）</strong>与<strong>莲花山（106m）</strong>，轻松无负担。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong><a href="../../../">温斯顿学习笔记</a> · 旅游笔记｜深港山海徒步志</strong></div>
+    <div>全部 94 张实拍均已压缩并剥离 EXIF 隐私元数据；点击任意行程拼图封面可独立浏览该趟完整相册。</div>
+  </footer>
+
+  <!-- ==================== PER-TRIP ALBUM LIGHTBOX ==================== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="本趟行程专属相册">
+    <div class="lb-header">
+      <span id="lbCounter">01 / 04</span>
+      <button class="lb-close" id="lbClose" type="button" aria-label="关闭相册">×</button>
+    </div>
+    <div class="lb-stage">
+      <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="上一张">‹</button>
+      <img id="lbImg" src="" alt="">
+      <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="下一张">›</button>
+    </div>
+    <div class="lb-thumbs" id="lbThumbs" aria-label="相册缩略图"></div>
+    <div class="lb-footer">
+      <h4 class="lb-title" id="lbTitle"></h4>
+      <p class="lb-caption" id="lbCaption"></p>
+    </div>
+  </div>
+
+  <script src="./trips-data.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      const trips = Array.isArray(window.SZ_HK_TRIPS) ? window.SZ_HK_TRIPS : [];
+      const szSection = document.getElementById('sz-section');
+      const hkSection = document.getElementById('hk-section');
+      const szGrid = document.getElementById('szGrid');
+      const hkGrid = document.getElementById('hkGrid');
+      const szCount = document.getElementById('szCount');
+      const hkCount = document.getElementById('hkCount');
+      const emptyState = document.getElementById('emptyState');
+      const filterStatus = document.getElementById('filterStatus');
+      const searchInput = document.getElementById('tripSearch');
+
+      const state = { region: 'all', tag: 'all', query: '' };
+
+      // Reading progress bar
+      const progressBar = document.getElementById('progressBar');
+      const updateProgress = () => {
+        const top = window.scrollY || document.documentElement.scrollTop;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (top / max) * 100)) : 0;
+        if (progressBar) progressBar.style.width = `${pct}%`;
+      };
+      window.addEventListener('scroll', () => requestAnimationFrame(updateProgress), { passive: true });
+      updateProgress();
+
+      const escapeHtml = (s) => String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+      const renderCard = (trip) => {
+        const coverPhotos = trip.photos.slice(0, 3);
+        const tilesHtml = coverPhotos.map((p, idx) => {
+          const styleAttr = p.pos ? ` style="object-position:${p.pos}"` : '';
+          const cls = idx === 0 ? 'collage-tile main-tile' : 'collage-tile';
+          return `
+            <button class="${cls}" type="button" data-open-album="${trip.id}" data-photo-idx="${idx}" aria-label="打开 ${escapeHtml(trip.title)} 第 ${idx + 1} 张照片">
+              <img src="${p.src}" alt="${escapeHtml(p.caption)}" loading="lazy" decoding="async"${styleAttr}>
+            </button>`;
+        }).join('');
+
+        const tagsHtml = trip.tags.map((t) => `<span class="trip-tag">${escapeHtml(t)}</span>`).join('');
+        const regionCls = trip.region === 'sz' ? 'is-sz' : 'is-hk';
+
+        return `
+          <article class="trip-card" data-trip-id="${trip.id}">
+            <div class="collage-cover">
+              ${tilesHtml}
+              <span class="collage-badge-tl ${regionCls}">${escapeHtml(trip.regionLabel)} · ${escapeHtml(trip.date)}</span>
+              <span class="collage-badge-br">📷 ${trip.photos.length} 张实拍 · 点开相册</span>
+            </div>
+            <div class="trip-body">
+              <div class="trip-top">
+                <h3 class="trip-title">${escapeHtml(trip.title)}</h3>
+                <div class="trip-tags">${tagsHtml}</div>
+              </div>
+              <dl class="spec-list">
+                <div class="spec-row"><dt class="spec-k">起止时段</dt><dd class="spec-v" style="margin:0">${escapeHtml(trip.timeWindow)}</dd></div>
+                <div class="spec-row"><dt class="spec-k">往返交通</dt><dd class="spec-v" style="margin:0">${escapeHtml(trip.transit)}</dd></div>
+                <div class="spec-row"><dt class="spec-k">路线耗时</dt><dd class="spec-v" style="margin:0">${escapeHtml(trip.routeDuration)}</dd></div>
+                <div class="spec-row"><dt class="spec-k">实带装备</dt><dd class="spec-v" style="margin:0">${escapeHtml(trip.gear)}</dd></div>
+              </dl>
+              <p class="trip-summary">${escapeHtml(trip.summary)}</p>
+              <div class="trip-footer">
+                ${trip.tips ? `
+                  <details class="trip-more">
+                    <summary>实用避坑与细节备忘</summary>
+                    <div class="trip-more-body">${escapeHtml(trip.tips)}</div>
+                  </details>` : ''}
+                <button class="album-btn" type="button" data-open-album="${trip.id}" data-photo-idx="0">打开本趟专属相册（${trip.photos.length} 张）→</button>
+              </div>
+            </div>
+          </article>`;
+      };
+
+      const matchesFilter = (trip) => {
+        if (state.region !== 'all' && trip.region !== state.region) return false;
+        if (state.tag !== 'all' && !trip.tags.includes(state.tag)) return false;
+        if (state.query) {
+          const hay = [
+            trip.title, trip.date, trip.regionLabel, trip.timeWindow,
+            trip.transit, trip.routeDuration, trip.gear, trip.summary,
+            trip.tips, ...(trip.tags || [])
+          ].join(' ').toLowerCase();
+          if (!hay.includes(state.query)) return false;
+        }
+        return true;
+      };
+
+      const renderAll = () => {
+        const filtered = trips.filter(matchesFilter);
+        const szList = filtered.filter((t) => t.region === 'sz');
+        const hkList = filtered.filter((t) => t.region === 'hk');
+
+        szGrid.innerHTML = szList.map(renderCard).join('');
+        hkGrid.innerHTML = hkList.map(renderCard).join('');
+
+        szSection.hidden = szList.length === 0;
+        hkSection.hidden = hkList.length === 0;
+        emptyState.hidden = filtered.length > 0;
+
+        szCount.textContent = `${szList.length} 趟独立记录（按时间由近及远）`;
+        hkCount.textContent = `${hkList.length} 趟独立记录（按时间由近及远）`;
+        filterStatus.innerHTML = `当前展示 <strong>${filtered.length}</strong> / ${trips.length} 趟实走记录`;
+      };
+
+      document.getElementById('regionFilters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        state.region = btn.dataset.region;
+        document.querySelectorAll('#regionFilters .filter-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        renderAll();
+      });
+
+      document.getElementById('tagFilters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        state.tag = btn.dataset.tag;
+        document.querySelectorAll('#tagFilters .filter-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        renderAll();
+      });
+
+      searchInput.addEventListener('input', () => {
+        state.query = searchInput.value.trim().toLowerCase();
+        renderAll();
+      });
+
+      // ---------- Per-Trip Exclusive Album Lightbox ----------
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbTitle = document.getElementById('lbTitle');
+      const lbCaption = document.getElementById('lbCaption');
+      const lbCounter = document.getElementById('lbCounter');
+      const lbThumbs = document.getElementById('lbThumbs');
+      const lbClose = document.getElementById('lbClose');
+      const lbPrev = document.getElementById('lbPrev');
+      const lbNext = document.getElementById('lbNext');
+
+      let activeTrip = null;
+      let activeIdx = 0;
+
+      const renderLightbox = () => {
+        if (!activeTrip) return;
+        const photos = activeTrip.photos;
+        activeIdx = (activeIdx + photos.length) % photos.length;
+        const item = photos[activeIdx];
+
+        lbImg.src = item.src;
+        lbImg.alt = item.caption;
+        lbCounter.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(photos.length).padStart(2, '0')} · ${activeTrip.regionLabel} · ${activeTrip.date}`;
+        lbTitle.textContent = activeTrip.title;
+        lbCaption.textContent = item.caption;
+
+        lbThumbs.innerHTML = photos.map((p, idx) => `
+          <button class="lb-thumb ${idx === activeIdx ? 'active' : ''}" type="button" data-thumb-idx="${idx}" aria-label="切换到第 ${idx + 1} 张">
+            <img src="${p.src}" alt="">
+          </button>`).join('');
+      };
+
+      const openAlbum = (tripId, startIdx = 0) => {
+        activeTrip = trips.find((t) => t.id === tripId);
+        if (!activeTrip) return;
+        activeIdx = Number(startIdx) || 0;
+        renderLightbox();
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeAlbum = () => {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      };
+
+      document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-open-album]');
+        if (trigger) {
+          openAlbum(trigger.dataset.openAlbum, trigger.dataset.photoIdx);
+          return;
+        }
+        const thumb = e.target.closest('[data-thumb-idx]');
+        if (thumb && activeTrip) {
+          activeIdx = Number(thumb.dataset.thumbIdx);
+          renderLightbox();
+        }
+      });
+
+      lbClose.addEventListener('click', closeAlbum);
+      lbPrev.addEventListener('click', () => { activeIdx -= 1; renderLightbox(); });
+      lbNext.addEventListener('click', () => { activeIdx += 1; renderLightbox(); });
+
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox || e.target.classList.contains('lb-stage')) closeAlbum();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeAlbum();
+        if (e.key === 'ArrowLeft') { activeIdx -= 1; renderLightbox(); }
+        if (e.key === 'ArrowRight') { activeIdx += 1; renderLightbox(); }
+      });
+
+      let startX = 0;
+      let startY = 0;
+      lightbox.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      lightbox.addEventListener('touchend', (e) => {
+        if (e.changedTouches.length === 1) {
+          const dx = e.changedTouches[0].clientX - startX;
+          const dy = e.changedTouches[0].clientY - startY;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            activeIdx += dx > 0 ? -1 : 1;
+            renderLightbox();
+          }
+        }
+      }, { passive: true });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
