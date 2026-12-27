@@ -20,6 +20,101 @@
     .ch-reflect { --accent: #8fa6dc; }
     .hero-bg img { object-position: center 42%; filter: brightness(0.64) contrast(1.05); }
 
+    /* 首屏简介四联速览图条：刚滑过 Hero 立刻见到精彩大片 */
+    .preview-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    @media (min-width: 720px) {
+      .preview-strip { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    }
+
+    .preview-tile {
+      position: relative;
+      display: block;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #07090d;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .preview-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .preview-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .preview-tile:hover img {
+      transform: scale(1.05);
+    }
+
+    .preview-tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 42%, rgba(8, 10, 15, 0.9) 100%);
+      pointer-events: none;
+    }
+
+    .preview-cap {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 9px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .preview-cap strong {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      color: #fffbf2;
+      line-height: 1.3;
+    }
+
+    .preview-cap span {
+      font-size: 0.72rem;
+      color: var(--gold);
+    }
+
+    /* 提亮话题 01-04 实拍底图，左暗护字、右透高光 */
+    .lens-card.photo-card-bg > .card-bg-img {
+      opacity: 0.62;
+      filter: brightness(1.1) saturate(1.1) contrast(1.05);
+    }
+
+    .lens-card.photo-card-bg:hover > .card-bg-img {
+      opacity: 0.74;
+    }
+
+    .lens-card.photo-card-bg::before {
+      background: linear-gradient(
+        108deg,
+        rgba(11, 13, 19, 0.86) 0%,
+        rgba(12, 15, 22, 0.62) 54%,
+        rgba(12, 15, 22, 0.30) 100%
+      );
+    }
+
+    .lens-card h3,
+    .lens-card p {
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72);
+    }
+
     /* 竖屏原图在卡片内二次构图为横屏，点开 Lightbox 仍保留完整竖屏原貌 */
     .crop-mid { object-position: center 46%; }
     .crop-dome { object-position: center 74%; }
@@ -68,16 +163,16 @@
     </div>
     <div class="hero-content">
       <div class="hero-eyebrow">温斯顿学习笔记 · 旅游笔记</div>
-      <h1>意大利纵贯侧记：<br>在几百年的石头城里，看文明与松弛</h1>
+      <h1>意大利纵贯<br>文明与松弛</h1>
       <p class="hero-sub">从阿尔卑斯雪峰一路向南走到永恒之城罗马，存下这趟旅程最打动自己的光影与片刻：百年商业长廊、木桩撑起的海上共和国、被克制守护的文艺复兴天际线、托斯卡纳清晨的云雾与斜阳，也顺手收好城邦典故、城市观察与下次重游的备忘。</p>
       <div class="hero-stats">
-        <span class="stat-pill"><strong>38 张</strong> 实拍精选（含 4 张遗珠）</span>
+        <span class="stat-pill"><strong>40 张</strong> 实拍精选（含 4 张遗珠）</span>
         <span class="stat-pill"><strong>米兰 → 威尼斯 → 托斯卡纳 → 罗马</strong></span>
         <span class="stat-pill"><strong>城邦典故 × 城市观察 × 重游参考</strong></span>
       </div>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#prologue">一路向南 ↓</a>
-        <a class="btn btn-ghost" href="#florence">佛罗伦萨天际线</a>
+        <a class="btn btn-ghost" href="#milan-garda">南北五城游记</a>
         <a class="btn btn-ghost" href="#city-matrix">五城性格对照</a>
       </div>
     </div>
@@ -87,37 +182,57 @@
     <!-- ==================== 引子 ==================== -->
     <section class="chapter ch-prologue" id="prologue">
       <div class="chapter-head reveal">
-        <div class="chapter-kicker">PROLOGUE · 引子</div>
-        <h2>走完亚平宁半岛，最常和朋友聊起的四个话题</h2>
-        <div class="chapter-meta">从意北到罗马，建筑、城邦与日常交织出的立体意大利</div>
+        <div class="chapter-kicker">PROLOGUE</div>
+        <h2>亚平宁四题</h2>
+        <div class="chapter-meta">从意北到罗马，最常和朋友聊起的建筑、城邦与日常</div>
+      </div>
+
+      <!-- 沿途四联速览图条：同一维度呈现四大地域光影氛围（水色 / 雾晨 / 夜色 / 放晴） -->
+      <div class="preview-strip reveal" aria-label="亚平宁沿途速览">
+        <a class="preview-tile" href="#venice">
+          <img src="assets/images/12-venice-doge-palace.webp" alt="海上眺望威尼斯总督宫与钟楼" loading="lazy" decoding="async">
+          <span class="preview-cap"><strong>威尼斯水色</strong><span>木桩撑起的海上共和国 →</span></span>
+        </a>
+        <a class="preview-tile" href="#tuscany">
+          <img src="assets/images/28-villa-pitiana-dawn.webp" alt="托斯卡纳山谷雾晨与柏树" loading="lazy" decoding="async">
+          <span class="preview-cap"><strong>托斯卡纳雾晨</strong><span>古堡云海与柏树剪影 →</span></span>
+        </a>
+        <a class="preview-tile" href="#rome-vatican">
+          <img src="assets/images/34-rome-colosseum-night.webp" alt="罗马夜色中的斗兽场与地铁标志" loading="lazy" decoding="async">
+          <span class="preview-cap"><strong>罗马夜色</strong><span>两千年石城与当代同框 →</span></span>
+        </a>
+        <a class="preview-tile" href="#rome-vatican">
+          <img src="assets/images/38-vatican-square.webp" alt="放晴瞬间的梵蒂冈圣彼得广场" loading="lazy" decoding="async">
+          <span class="preview-cap"><strong>梵蒂冈放晴</strong><span>圣彼得广场失语瞬间 →</span></span>
+        </a>
       </div>
 
       <div class="lens-grid reveal">
         <div class="lens-card photo-card-bg">
-          <img class="card-bg-img" src="assets/images/01-florence-hero.webp" alt="" aria-hidden="true" loading="lazy">
-          <span class="lens-tag">话题 01 · 节制与城市规划</span>
-          <h3>城镇建好后很难修改，天际线靠的是克制</h3>
-          <p>米兰百年前的商业长廊、佛罗伦萨至今统一的橘黄屋顶、罗马不许挂空调外机的石头墙——高速狂奔容易留下东拼西凑，能忍住不推倒重来，反而成了最稀缺的远见。</p>
+          <img class="card-bg-img" style="object-position:62% 45%" src="assets/images/34-rome-colosseum-night.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="lens-tag">话题 01</span>
+          <h3>原封不动的石头城</h3>
+          <p>罗马是一座原封不动数百年的石头城——出地铁口就是公元 80 年的斗兽场，两千年不塌的万神殿就在街角，老墙不许挂空调、地铁绕着文物修；这种克制，也守住了米兰长廊与佛罗伦萨的橘黄天际线。</p>
         </div>
 
         <div class="lens-card photo-card-bg">
-          <img class="card-bg-img" src="assets/images/24-florence-medici-hall.webp" alt="" aria-hidden="true" loading="lazy">
-          <span class="lens-tag">话题 02 · 艺术与赞助人</span>
-          <h3>伟大作品离不开工匠，也离不开美第奇式的支持</h3>
-          <p>艺术本身很难直接赚钱，文艺复兴之所以在一块仅几平方公里的土地上绽放万丈光芒，靠的是工匠的人文功底，也离不开富裕家族长期不计短期回报的赞助。</p>
+          <img class="card-bg-img" style="object-position:60% 42%" src="assets/images/24-florence-medici-hall.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="lens-tag">话题 02</span>
+          <h3>工匠与美第奇赞助</h3>
+          <p>艺术本身很难直接赚钱，佛罗伦萨几平方公里老城之所以绽放文艺复兴的万丈光芒，离不开工匠的人文功底，也离不开美第奇式富裕家族不计短期回报的长期赞助。</p>
         </div>
 
         <div class="lens-card photo-card-bg">
-          <img class="card-bg-img" src="assets/images/08-garda-kayak.webp" alt="" aria-hidden="true" loading="lazy">
-          <span class="lens-tag">话题 03 · 真正的松弛感在哪</span>
-          <h3>别去观光区找松弛，要去公园与湖边</h3>
-          <p>热门景点到处是人潮、排队与同质化纪念品；真正的意大利松弛感，藏在周六清晨的自行车道、加尔达湖的皮划艇与桨板，和傍晚街角一杯一两欧的浓缩咖啡里。</p>
+          <img class="card-bg-img" style="object-position:62% 48%" src="assets/images/41-rome-cafe-dusk.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="lens-tag">话题 03</span>
+          <h3>避开景区找松弛</h3>
+          <p>热门景点到处是人潮、排队与同质化纪念品；真正的意式松弛感，藏在清晨的自行车道、意北湖区水面、托斯卡纳山谷雾晨，和傍晚街角一杯一两欧的浓缩咖啡里。</p>
         </div>
 
         <div class="lens-card photo-card-bg">
-          <img class="card-bg-img" src="assets/images/41-rome-cafe-dusk.webp" alt="" aria-hidden="true" loading="lazy">
-          <span class="lens-tag">话题 04 · 祛魅与平常心</span>
-          <h3>不神化、不崇洋，以谦虚包容的心去感受</h3>
+          <img class="card-bg-img" style="object-position:58% 42%" src="assets/images/04-milan-galleria.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="lens-tag">话题 04</span>
+          <h3>拿掉滤镜看欧洲</h3>
           <p>出发前容易在脑子里把欧洲神化，落地才发现紧凑混乱的机场排队、普通的高速休息站和商业化景区一样存在。拿掉滤镜后，反倒更能欣赏它真正的厚重与可爱。</p>
         </div>
       </div>
@@ -126,9 +241,9 @@
     <!-- ==================== 第一章：米兰与加尔达湖（6张） ==================== -->
     <section class="chapter ch-milan" id="milan-garda">
       <div class="chapter-head reveal">
-        <div class="chapter-kicker">CHAPTER 01 · 阿尔卑斯、米兰与加尔达湖</div>
-        <h2>穿过雪山云海，在百年长廊与湖风里慢下来</h2>
-        <div class="chapter-meta">阿尔卑斯航拍 · 米兰百年长廊与大教堂 · 锡尔苗内古堡与加尔达湖</div>
+        <div class="chapter-kicker">CHAPTER 01</div>
+        <h2>米兰与加尔达湖</h2>
+        <div class="chapter-meta">穿过雪山云海 · 百年商业长廊、米兰大教堂与锡尔苗内湖风</div>
       </div>
 
       <p class="prose reveal">
@@ -143,7 +258,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">群山融水，养活了整个意北平原</h4>
+            <h4 class="cap-title">阿尔卑斯与意北平原</h4>
             <div class="cap-meta">万米高空俯瞰阿尔卑斯 · 波河流域与意北湖区源头</div>
             <p class="cap-desc">一路南下时总在想：阿尔卑斯山流下来的水究竟孕育了多少文明与产业——它汇成加尔达湖、科莫湖与肥沃的波河平原，既滋养了米兰的农商制造，也冲积出威尼斯赖以立足的泻湖。</p>
           </figcaption>
@@ -152,11 +267,11 @@
         <figure class="exhibit-card reveal" data-lightbox data-code="米兰 · 百年商业街">
           <div class="photo-frame">
             <img class="crop-mid" src="assets/images/04-milan-galleria.webp" alt="埃马努埃莱二世长廊高耸拱门" loading="lazy" decoding="async">
-            <span class="photo-badge">米兰 · 百年商业长廊（点开看竖图）</span>
+            <span class="photo-badge">米兰 · 百年商业长廊</span>
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">埃马努埃莱二世长廊：米兰人的百年客厅</h4>
+            <h4 class="cap-title">埃马努埃莱二世长廊</h4>
             <div class="cap-meta">建于 1865–1877 年 · 世界最古老的玻璃穹顶购物廊之一</div>
             <p class="cap-desc">高高的长廊，大大的广场，150 年前立下的比例放到今天依然体面耐看。站在拱门下越发觉得，城镇规划需要极其谨慎的远见，一旦草率落成，几十年都很难修改。</p>
           </figcaption>
@@ -169,7 +284,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">每一根石柱都在讲故事</h4>
+            <h4 class="cap-title">米兰大教堂外墙雕像</h4>
             <div class="cap-meta">Duomo di Milano · 1386 年动工，1965 年才算正式完工</div>
             <p class="cap-desc">意大利最大、世界第三大教堂，最高尖塔达 108.5 米，顶端立着 4.2 米镀金圣母像，全身镶嵌三千四百多尊雕像。这回只匆匆逛了二十分钟，下次一定留足半天登上屋顶走一圈。</p>
           </figcaption>
@@ -182,7 +297,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">步入石柱森林的昏暗殿堂</h4>
+            <h4 class="cap-title">大教堂石柱内厅</h4>
             <div class="cap-meta">52 根巨柱撑起的内厅 · 对应一年 52 周</div>
             <p class="cap-desc">广场外面人声嘈杂（还得留意往手腕硬套手绳的商贩），一脚跨进殿堂，世界瞬间静了下来。随处不起眼的角落里，都是伫立了数百年的历史实体。</p>
           </figcaption>
@@ -195,7 +310,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">城垛上的海鸥与中世纪水堡</h4>
+            <h4 class="cap-title">锡尔苗内湖上古堡</h4>
             <div class="cap-meta">Sirmione · 13 世纪维罗纳领主建于半岛咽喉的防御城堡</div>
             <p class="cap-desc">出米兰向东开，先在创立于 1947 年的国民休息站 AutoGrill 花 1.9 欧喝了杯顺口提神的双份浓缩，紧接着便撞进了这座伸入湖心的童话半岛。</p>
           </figcaption>
@@ -208,7 +323,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">加尔达湖：像极了洱海的度假氛围</h4>
+            <h4 class="cap-title">加尔达湖的洱海氛围</h4>
             <div class="cap-meta">意大利第一大湖 · 北接 2254 米加达山脉，周末酒店百欧起</div>
             <p class="cap-desc">清澈湖面配着绵延山影，皮划艇、桨板、水上摩托随处可见，当地人全都不怕晒太阳，连岸边的鸭子和鹅都大大方方爬上石阶吓唬小狗。想感受意大利的松弛感，湖区比大城市直观得多。</p>
           </figcaption>
@@ -218,13 +333,13 @@
       <div class="curiosity-grid reveal">
         <div class="curiosity-item photo-card-bg">
           <img class="card-bg-img" src="assets/images/04-milan-galleria.webp" alt="" aria-hidden="true" loading="lazy">
-          <h4 class="curiosity-q">Gelato 与 Espresso：最平民化的快乐</h4>
+          <h4 class="curiosity-q">意式冰淇淋与浓缩</h4>
           <p class="curiosity-a">在米兰点手工冰淇淋（Artico Gelateria），两球 3.5 欧、三球 4.5 欧——拿在手里才发现<strong>两球已经很难在融化前吃完了</strong>，不必贪多。休息站里 1.9 欧现萃的双份浓缩又酸又苦却极其提神，成了倒时差的最佳拍档。</p>
         </div>
 
         <div class="curiosity-item photo-card-bg">
           <img class="card-bg-img" src="assets/images/07-sirmione-castle.webp" alt="" aria-hidden="true" loading="lazy">
-          <h4 class="curiosity-q">意式住宿与饮水的有趣细节</h4>
+          <h4 class="curiosity-q">住宿与饮水细节</h4>
           <p class="curiosity-a">意北酒店的床面高得几乎要踮脚才坐得上去，卫生间标配坐浴盆（Bidet）与暖气片，电梯也常只有单侧按键；餐桌上的玻璃瓶装水分气泡（Frizzante）与无气（Naturale），点水前看清标签准没错。</p>
         </div>
       </div>
@@ -233,9 +348,9 @@
     <!-- ==================== 第二章：威尼斯与彩色岛（6张） ==================== -->
     <section class="chapter ch-venice" id="venice">
       <div class="chapter-head reveal">
-        <div class="chapter-kicker">CHAPTER 02 · 威尼斯与布拉诺彩色岛</div>
-        <h2>建在木桩上的海上共和国，还能这样运转多少年？</h2>
-        <div class="chapter-meta">解放桥 · 圣马可广场 · 贡多拉水巷 · 德意志商馆与大运河 · 布拉诺彩色岛</div>
+        <div class="chapter-kicker">CHAPTER 02</div>
+        <h2>威尼斯水城</h2>
+        <div class="chapter-meta">建在木桩上的海上共和国 · 圣马可广场、贡多拉水巷与布拉诺彩色岛</div>
       </div>
 
       <p class="prose reveal">
@@ -257,7 +372,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">乘艇入岛：总督宫与圣马可钟楼</h4>
+            <h4 class="cap-title">总督宫与圣马可钟楼</h4>
             <div class="cap-meta">从 Tronchetto 码头绕外海进岛 · 威尼斯共和国千年政权心脏</div>
             <p class="cap-desc">沿着外海贴近主岛，能看见当地人把船当公交的生活方式，以及因建在木桩上而微微歪斜的一长排老建筑。其实水上通勤在不少海岛（如旗津、淡水八里）都常见，但把整座石造都会搬进水里，全球仅此一处。</p>
           </figcaption>
@@ -270,7 +385,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">教堂立面的骏马与繁复雕饰</h4>
+            <h4 class="cap-title">圣马可青铜四马</h4>
             <div class="cap-meta">原版青铜四马系 1204 年十字军东征自君士坦丁堡运回</div>
             <p class="cap-desc">威尼斯从不只是内陆意义上的意大利古城，它的立面写满了东西方跨海贸易与交锋——金饰、洋葱圆顶与哥特尖拱在阴天里依然闪着厚重光泽。</p>
           </figcaption>
@@ -283,7 +398,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">小雨落下时的暖黄回廊</h4>
+            <h4 class="cap-title">雨中圣马可长廊</h4>
             <div class="cap-meta">拿破仑曾称圣马可广场为「欧洲最美客厅」</div>
             <p class="cap-desc">穿过叹息桥与广场，转进长廊躲雨。主岛物价高昂、生活不便，如今常住本地人已缩减至不足五万，绝大多数居民早已搬往外岛或大陆。</p>
           </figcaption>
@@ -296,7 +411,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">慢悠悠摇过窄水道的贡多拉</h4>
+            <h4 class="cap-title">窄水道里的贡多拉</h4>
             <div class="cap-meta">传统不对称船身设计，专为单桨划行保持直线</div>
             <p class="cap-desc">大运河外汽艇轰鸣、浪花四溅，拐进两艘船宽的支流小巷便立刻静了下来，只剩木桨轻点水面的声音。顺带一提：小巷里手机导航常漂移，跟着墙上的黄色路牌走反而靠谱。</p>
           </figcaption>
@@ -309,7 +424,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">雨中的大运河与德意志商馆</h4>
+            <h4 class="cap-title">雨中大运河与商馆</h4>
             <div class="cap-meta">13 世纪德意志商人交易据点 · 1505 年重建，曾由提香绘外墙</div>
             <p class="cap-desc">紧邻里阿尔托桥的德意志商馆历经海关、邮局，修复后成了带免费屋顶观景露台的商厦（下次自由行记得提前网上预约露台）。午间在旁边小馆吃了顿满嘴黑漆漆的墨鱼面——顺带发现意大利老城餐馆的桌椅间距全都小得惊人。</p>
           </figcaption>
@@ -322,7 +437,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">冒雨四十分钟船程换来的彩色岛</h4>
+            <h4 class="cap-title">雨中布拉诺彩色岛</h4>
             <div class="cap-meta">Burano · 相传渔民为在海雾中辨认家门而刷亮色，改色需向市政报批</div>
             <p class="cap-desc">从大陆码头坐船往返要七十分钟，住这儿上班相当于跨城通勤。脱开彩墙滤镜看，岛上其实颇为清贫——若没有游客，几乎缺乏其他收入。也在这儿交了点学费：纪念品店卖的私人邮票寄不出去，寄明信片务必认准官方意大利邮政（Poste Italiane）。</p>
           </figcaption>
@@ -333,9 +448,9 @@
     <!-- ==================== 第三章：佛罗伦萨（6张） ==================== -->
     <section class="chapter ch-florence" id="florence">
       <div class="chapter-head reveal">
-        <div class="chapter-kicker">CHAPTER 03 · 佛罗伦萨与托斯卡纳初见</div>
-        <h2>百平方公里的土地，凭什么绽放出万丈光芒？</h2>
-        <div class="chapter-meta">托斯卡纳平原 · 圣母百花大教堂 · 阿诺河老桥 · 旧宫与美第奇 · 圣十字教堂</div>
+        <div class="chapter-kicker">CHAPTER 03</div>
+        <h2>佛罗伦萨</h2>
+        <div class="chapter-meta">文艺复兴心脏 · 圣母百花大教堂、阿诺河老桥、旧宫美第奇与圣十字教堂</div>
       </div>
 
       <p class="prose reveal">
@@ -357,7 +472,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">一路平原丘陵，几乎不群居</h4>
+            <h4 class="cap-title">托斯卡纳丘陵农田</h4>
             <div class="cap-meta">通往佛罗伦萨的乡间公路</div>
             <p class="cap-desc">一栋老屋、一片麦田或葡萄园，远处偶尔立着几棵柏树。世界大部分地方其实仍保持着这样自然的慢节奏，只有高密度大都市把人推上了加速跑道。</p>
           </figcaption>
@@ -366,11 +481,11 @@
         <figure class="exhibit-card reveal" data-lightbox data-code="佛罗伦萨 · 窗框里的圆顶">
           <div class="photo-frame">
             <img class="crop-dome" src="assets/images/21-florence-duomo-window.webp" alt="透过幽暗双拱窗对称框住的圣母百花大教堂红色圆顶" loading="lazy" decoding="async">
-            <span class="photo-badge">圣母百花 · 拱窗取景（点开看竖图）</span>
+            <span class="photo-badge">圣母百花 · 拱窗取景</span>
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">白绿大理石与世界最大砖砌穹顶</h4>
+            <h4 class="cap-title">圣母百花大教堂圆顶</h4>
             <div class="cap-meta">布鲁内莱斯基设计 · 卡拉拉白、普拉托绿、马雷马粉三色拼接</div>
             <p class="cap-desc">外墙白白绿绿，雕像密度不如米兰夸张，却靠比例撑出极强辨识度。当年这座大圆顶因跨度太大空置近百年无人敢封顶，直到布鲁内莱斯基发明人字形双壳结构，不用木脚手架硬是托了起来；从高处拱窗框住它，才瞬间读懂整座城的视觉锚点。</p>
           </figcaption>
@@ -383,7 +498,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">老桥与桥上的百年商铺</h4>
+            <h4 class="cap-title">阿诺河老桥商铺</h4>
             <div class="cap-meta">Ponte Vecchio · 二战中佛罗伦萨唯一未被炸毁的古桥</div>
             <p class="cap-desc">最初桥上全是肉铺鱼摊，美第奇大公嫌气味难闻，下令统统换成金银珠宝店一直延续至今。中午避开了大排长龙的中央市集牛肚包，随便进家小馆点意面配红酒，老板听说同桌吃不惯，干脆免费端来三份小蛋糕致意，很可爱的意式人情味。</p>
           </figcaption>
@@ -396,7 +511,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">壁画环绕的 1500 年代权力中心</h4>
+            <h4 class="cap-title">旧宫五百人大厅</h4>
             <div class="cap-meta">旧宫与美第奇宫 · 无外挂空调却通风无异味</div>
             <p class="cap-desc">这座 15 世纪末的议事厅曾同时邀请达芬奇与米开朗基罗对墙作画，留下艺术史上最著名的「双雄对决」传说。回头再看《但丁密码》，但丁面具、天花板夹层全都对上了号——好地方真值得出发前提前预习。</p>
           </figcaption>
@@ -409,7 +524,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">「意大利荣光殿堂」的尺度感</h4>
+            <h4 class="cap-title">圣十字教堂巨石门</h4>
             <div class="cap-meta">Basilica di Santa Croce · 始建于 13 世纪</div>
             <p class="cap-desc">内部宛如一部文艺复兴史册，长眠着米开朗基罗、伽利略、马基维利、罗西尼等旷世奇才，还有乔托湿壁画与帕齐礼拜堂。站在门前，人影在巨石门框下缩成一个小点。</p>
           </figcaption>
@@ -422,7 +537,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">默认三分熟的佛罗伦萨牛排</h4>
+            <h4 class="cap-title">佛罗伦萨炭烤牛排</h4>
             <div class="cap-meta">Bistecca alla Fiorentina · 托斯卡纳契安尼娜牛</div>
             <p class="cap-desc">当地传统要求厚切炭烤、默认三分熟（怕生可以请厨房回炉再煎），只靠海盐与橄榄油提香。分量实在太扎实，吃到后半段满桌举白旗，没喝完的红酒干脆打包带上了山。</p>
           </figcaption>
@@ -437,9 +552,9 @@
     <!-- ==================== 第四章：托斯卡纳、锡耶纳与白露里治奥（6张） ==================== -->
     <section class="chapter ch-tuscany" id="tuscany">
       <div class="chapter-head reveal">
-        <div class="chapter-kicker">CHAPTER 04 · 托斯卡纳山谷、锡耶纳与白露里治奥</div>
-        <h2>修道院古堡的雾晨、斜阳小巷与孤峰上的天空之城</h2>
-        <div class="chapter-meta">皮蒂安娜修道院别墅 · 锡耶纳古城 · 阶梯圣母医院 · 白露里治奥古城</div>
+        <div class="chapter-kicker">CHAPTER 04</div>
+        <h2>托斯卡纳山城</h2>
+        <div class="chapter-meta">皮蒂安娜修道院雾晨 · 锡耶纳红砖斜阳 · 白露里治奥孤峰古城</div>
       </div>
 
       <p class="prose reveal">
@@ -450,11 +565,11 @@
         <figure class="exhibit-card reveal" data-lightbox data-code="托斯卡纳 · 修道院大厅">
           <div class="photo-frame">
             <img class="crop-mid" src="assets/images/27-villa-pitiana-hall.webp" alt="皮蒂安娜别墅古老水晶吊灯与深红木质家具大厅" loading="lazy" decoding="async">
-            <span class="photo-badge">皮蒂安娜别墅 · 800 年历史（点开看竖图）</span>
+            <span class="photo-badge">皮蒂安娜别墅 · 800 年历史</span>
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">从修道院到贵族庄园的夜色</h4>
+            <h4 class="cap-title">皮蒂安娜修道院大厅</h4>
             <div class="cap-meta">13 世纪修道院 → 16 世纪皮蒂家族别墅 → 山谷度假庄园</div>
             <p class="cap-desc">高挑梁柱、繁复水晶吊灯、沉重老木柜和一应俱全的大厨房，带着点神秘感又格外迷人。夜里喝着晚餐带回来的红酒聊天，是整趟行程最松弛的夜晚之一。</p>
           </figcaption>
@@ -467,7 +582,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">推门撞见云雾漫过柏树林</h4>
+            <h4 class="cap-title">托斯卡纳柏树雾晨</h4>
             <div class="cap-meta">天色微粉 · 瓦隆布罗萨山谷远眺</div>
             <p class="cap-desc">早起在庄园泳池边散步看山景，山谷浮着一层乳白雾海，细长的托斯卡纳丝柏像毛笔一样戳在晨光里。修道院为何总爱建在山巅林间，看一眼这个清晨就明白了。</p>
           </figcaption>
@@ -480,7 +595,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">曾与佛罗伦萨分庭抗礼的红砖古城</h4>
+            <h4 class="cap-title">红砖古城锡耶纳</h4>
             <div class="cap-meta">Siena · 曼贾塔楼、贝壳广场赛马节（Palio）与未竟大教堂</div>
             <p class="cap-desc">来之前几乎没听过这座城，踩进砖墙街巷、在圣多明我圣殿投 2 欧点起一支蜡烛，反而觉得它安静耐逛。连续逛完几座顶级教堂后，路过正在整修的锡耶纳大教堂其实已有点审美疲劳——倒是听闻它曾想扩建成基督教世界最大教堂、却因 1348 年黑死病戛然而止，让整座古城多了一层宿命感。</p>
           </figcaption>
@@ -489,11 +604,11 @@
         <figure class="exhibit-card reveal" data-lightbox data-code="锡耶纳 · 斜阳与阴影">
           <div class="photo-frame">
             <img class="crop-beam" src="assets/images/30-siena-sunbeam.webp" alt="锡耶纳暗色石拱门里斜切进来的剧烈阳光与倒影" loading="lazy" decoding="async">
-            <span class="photo-badge">锡耶纳 · 光影切片（点开看竖图）</span>
+            <span class="photo-badge">锡耶纳 · 光影切片</span>
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">这种斜阳阴影，令人沉醉其中</h4>
+            <h4 class="cap-title">锡耶纳斜阳拱洞</h4>
             <div class="cap-meta">窄巷石拱 × 明暗切割</div>
             <p class="cap-desc">晴空下的中世纪砖石小巷像天然摄影棚，一道斜阳直接把拱洞劈成明暗两半，走着走着就忍不住停下来等光。</p>
           </figcaption>
@@ -506,7 +621,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">欧洲最早的医院之一：人少、安静、壁画惊人</h4>
+            <h4 class="cap-title">阶梯圣母医院壁画</h4>
             <div class="cap-meta">Santa Maria della Scala · 门票 15 欧 · 朝圣古道上的中世纪收容所</div>
             <p class="cap-desc">当年建在通往罗马的朝圣路旁，专门照料弃婴、穷人、病患与远行香客，一开就是八百多年。如今改作博物馆，空间极大、游人极少，虽然湿壁画细节没全看懂，但在静谧拱顶下慢慢走一圈格外舒服。</p>
           </figcaption>
@@ -519,7 +634,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">孤立于火山凝灰岩上的白露里治奥古城</h4>
+            <h4 class="cap-title">孤峰白露里治奥古城</h4>
             <div class="cap-meta">Civita di Bagnoregio · 被称为「死城（La Città che Muore）」，常住人口仅剩十余人</div>
             <p class="cap-desc">2500 年前由伊特鲁里亚人建在火山凝灰岩山巅，因地震与暴雨侵蚀塌陷成孤峰，现代架起一条笔直长桥联通外界——实用归实用，其实挺破坏古城原本悬空孤绝的观感。后来在博物馆看马丘比丘时，立刻想起这里「居住核心极小、四周山谷广阔」的奇妙格局。</p>
           </figcaption>
@@ -527,17 +642,24 @@
       </div>
     </section>
 
-    <!-- ==================== 第五章：罗马与梵蒂冈（8张，全篇最高潮） ==================== -->
+    <!-- ==================== 第五章：罗马与梵蒂冈（10张，全篇最高潮） ==================== -->
     <section class="chapter ch-rome" id="rome-vatican">
       <div class="chapter-head reveal">
-        <div class="chapter-kicker">CHAPTER 05 · 罗马与梵蒂冈</div>
-        <h2>原封不动数百年的石头城，与放晴那一刻的失语</h2>
-        <div class="chapter-meta">罗马夜游 · 斗兽场与古罗马广场 · 梵蒂冈 · 万神殿 · 西班牙广场与街角暮色</div>
+        <div class="chapter-kicker">CHAPTER 05</div>
+        <h2>罗马与梵蒂冈</h2>
+        <div class="chapter-meta">原封不动数百年的石头城 · 斗兽场、圣彼得广场、万神殿与街角暮色</div>
       </div>
 
       <p class="prose reveal">
         夜游罗马一圈，立刻感受到它和佛罗伦萨截然不同的厚重：<strong>这是一座原封不动数百年的石头城</strong>，老建筑早已钉死在街巷里，法律严禁外挂空调破坏石墙立面，甚至连地铁都因一挖就挖到文物而修得极其克制。次日一天内连逛斗兽场、梵蒂冈、万神殿、许愿池、西班牙广场——罗马的古迹密度实在惊人。
       </p>
+
+      <div class="insight-quote photo-card-bg reveal">
+        <img class="card-bg-img" src="assets/images/36-rome-colosseum-arena.webp" alt="" aria-hidden="true" loading="lazy">
+        <div class="insight-label">站在永恒之城里的震撼</div>
+        <blockquote>「出地铁站一抬头就是公元 80 年的斗兽场，两千年不塌的万神殿穹顶就在街角，踏进圣彼得广场那一刻厚云裂开、阳光直打在立面上——好美，失语。」</blockquote>
+        <p>如果说佛罗伦萨像一部精雕细琢的文艺复兴画册，罗马则是整部帝国史直接压在脚下：现代人的日常通勤贴着古罗马废墟绕行，两千年的宗教、工程与城市肌理在同一空间层层叠压，没有哪座城市比这里更有时间重量。</p>
+      </div>
 
       <div class="exhibit-grid">
         <figure class="exhibit-card reveal" data-lightbox data-code="罗马 · 夜间斗兽场与地铁">
@@ -547,7 +669,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">斗兽场与地铁站口「M」同框</h4>
+            <h4 class="cap-title">斗兽场与地铁同框</h4>
             <div class="cap-meta">Colosseo · 公元 80 年落成 × 现代城市通勤</div>
             <p class="cap-desc">出地铁站一抬头就是亮着暖黄灯光的千年圆形剧场，现代人的日常通勤直接贴着帝国遗迹绕行，这大概是罗马最迷人的魔幻感。</p>
           </figcaption>
@@ -560,7 +682,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">爬到第三层：比现代体育场更震撼的工程尺度</h4>
+            <h4 class="cap-title">斗兽场三层俯瞰</h4>
             <div class="cap-meta">80 座编号拱门（Vomitoria）· 满场五万人 15 分钟即可疏散</div>
             <p class="cap-desc">站在高层往下看，看台坡度、分区动线与现代大型体育场几乎如出一辙，甚至更具压迫感。下面裸露的砖墙迷宫就是当年的地下机关层，靠滑轮升降机把角斗士与猛兽直接送上舞台（下次自由行务必提前一个月官网抢地下层联票）。</p>
           </figcaption>
@@ -573,7 +695,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">几乎每一块老砖上都被刻过字</h4>
+            <h4 class="cap-title">斗兽场老砖刻痕</h4>
             <div class="cap-meta">古迹保护的跨国难题</div>
             <p class="cap-desc">走近细看才发现，斗兽场内侧砖墙密密麻麻全是各国语言留下的刻痕——原来「到此一游」从来不是某一国的专利。</p>
           </figcaption>
@@ -586,7 +708,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">窗外就是两千年前的帝国中心</h4>
+            <h4 class="cap-title">远眺古罗马广场</h4>
             <div class="cap-meta">维纳斯与罗马神庙遗址 · 帕拉蒂尼山麓</div>
             <p class="cap-desc">从斗兽场外廊往西望，凯旋门、神庙废墟与伞松连成一片，这里曾是元老院辩论、凯撒遇刺与罗马市民集会的心脏地带。</p>
           </figcaption>
@@ -599,7 +721,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">排队等来天空放晴：好美，失语</h4>
+            <h4 class="cap-title">天晴瞬间的圣彼得广场</h4>
             <div class="cap-meta">世界最小主权国（0.44 平方公里）· 贝尼尼双翼柱廊如双臂环抱</div>
             <p class="cap-desc">一边排长队过安检，一边听着教宗选举秘密会议冒黑烟与白烟的典故；刚踏进广场，厚重云层缓缓裂开，阳光直直打在圣彼得大教堂立面上，那一刻梦幻到让人失语。</p>
           </figcaption>
@@ -612,20 +734,46 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">目不暇接的殿堂与历任教宗名录墙</h4>
+            <h4 class="cap-title">圣彼得大教堂主殿</h4>
             <div class="cap-meta">建于使徒圣彼得墓葬之上 · 耗时 120 年落成</div>
             <p class="cap-desc">殿内一面石墙从圣彼得开始刻满历任教宗的名字与年代，那种跨越两千年不断裂的传承感极为震撼。唯一遗憾是紧邻的西斯汀小堂实在来不及排进去，留待下次专程仰望米开朗基罗的《创世纪》天顶画。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="梵蒂冈 · 中华民国驻教廷大使馆">
+          <div class="photo-frame">
+            <img style="object-position:50% 34%" src="assets/images/39b-roc-holy-see-embassy.webp" alt="罗马协和大道上的中华民国驻教廷大使馆铜牌" loading="lazy" decoding="async">
+            <span class="photo-badge">协和大道 · 驻教廷使馆</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">中华民国驻教廷大使馆</h4>
+            <div class="cap-meta">Via della Conciliazione 4D · 圣彼得广场外步行即达 · 欧洲唯一邦交馆</div>
+            <p class="cap-desc">走出圣彼得广场，顺着协和大道没走几步，便在粗糙的罗马石灰华石柱上撞见这块熟悉的繁体中文铜牌——1942 年建交至今，这里也是中华民国在欧洲仅存的正式大使馆，与马来西亚等国驻教廷使馆比邻而居。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="罗马 · 万神殿门廊铭文">
+          <div class="photo-frame">
+            <img src="assets/images/40a-rome-pantheon-portico.webp" alt="罗马万神殿正面科林斯石柱门廊与阿格里帕拉丁铭文" loading="lazy" decoding="async">
+            <span class="photo-badge">万神殿 · 门廊石柱与铭文</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">万神殿门廊与铭文</h4>
+            <div class="cap-meta">M·AGRIPPA·L·F·COS·TERTIVM·FECIT · 十六根埃及整石科林斯巨柱</div>
+            <p class="cap-desc">抬头仰望门廊横楣，这行巨大的拉丁文铭刻纪念的是公元前 27 年初建万神殿的阿格里帕；后来哈德良大帝重建出举世无双的混凝土穹顶，仍谦逊保留了前人的名字。</p>
           </figcaption>
         </figure>
 
         <figure class="exhibit-card reveal" data-lightbox data-code="罗马 · 万神殿穹顶天井">
           <div class="photo-frame">
             <img class="crop-oculus" src="assets/images/40-rome-pantheon-oculus.webp" alt="从罗马万神殿内部仰望露天的巨大穹顶圆形天井" loading="lazy" decoding="async">
-            <span class="photo-badge">万神殿 · 穹顶之眼（点开看竖图）</span>
+            <span class="photo-badge">万神殿 · 穹顶之眼</span>
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">两千年不塌的素混凝土穹顶与天井</h4>
+            <h4 class="cap-title">万神殿穹顶之眼</h4>
             <div class="cap-meta">Pantheon · 直径 43.3 米无钢筋穹顶，顶部 9 米露天圆孔</div>
             <p class="cap-desc">古罗马建筑师越往上掺入越轻的火山浮石，才让这口素混凝土穹顶稳稳站了两千年；雨水落在微倾大理石地面经暗孔排走，每年圣灵降临日还会从天井洒下玫瑰花瓣。当天虽因团队限流插曲匆匆离场，还好抬头看清了这道震撼的光洞。</p>
           </figcaption>
@@ -638,7 +786,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">挤完许愿池，拐进松弛的罗马街角</h4>
+            <h4 class="cap-title">午后罗马街角咖啡</h4>
             <div class="cap-meta">特雷维喷泉 → 西班牙广场 → 人民广场 → 邮局寄明信片</div>
             <p class="cap-desc">许愿池挤得水泄不通，步入《罗马假日》取景的西班牙广场与人民广场反而舒服许多。先前在佛罗伦萨下午四点吃过邮局闭门羹，终于在罗马遇到一位友善大叔丝滑买齐正式邮票；傍晚啃了只大到找回童年手感的平价汉堡，晃回住处给罗马画上句号。</p>
           </figcaption>
@@ -649,33 +797,33 @@
     <!-- ==================== 第六章：余味、对照与下次清单（2张轻收尾） ==================== -->
     <section class="chapter ch-reflect" id="reflections">
       <div class="chapter-head reveal">
-        <div class="chapter-kicker">CHAPTER 06 · 放下滤镜后的余味与参考</div>
-        <h2>生活物价、旅行分寸，以及留给下一次意大利的功课</h2>
-        <div class="chapter-meta">跨地域对比 · 出行避坑 · 下一次自由行清单</div>
+        <div class="chapter-kicker">EPILOGUE</div>
+        <h2>余味与复盘</h2>
+        <div class="chapter-meta">物价 AB 面、旅行分寸、五城对照与下次重游清单</div>
       </div>
 
       <div class="curiosity-grid reveal">
         <div class="curiosity-item photo-card-bg">
           <img class="card-bg-img" src="assets/images/43-italy-wine-aisle.webp" alt="" aria-hidden="true" loading="lazy">
-          <h4 class="curiosity-q">超市红酒墙与景区 8 欧可乐：物价的 AB 面</h4>
+          <h4 class="curiosity-q">意式物价 AB 面</h4>
           <p class="curiosity-a">观光区一瓶可乐敢卖 8 欧，可走进帕多瓦或梅斯特雷的普通大超市，整面货架从 <strong>2 欧到几百欧的红酒琳琅满目</strong>。想摸清一个地方真实的日常，永远要往超市和居民区钻——顺带记住意大利超市关门很早，晚上八点半左右就陆续打烊。</p>
         </div>
 
         <div class="curiosity-item photo-card-bg">
           <img class="card-bg-img" src="assets/images/44-rome-night-reality.webp" alt="" aria-hidden="true" loading="lazy">
-          <h4 class="curiosity-q">拿掉滤镜后，看见更立体的欧洲</h4>
+          <h4 class="curiosity-q">滤镜之外的欧洲</h4>
           <p class="curiosity-a">这里没有一味拔高的现代摩天楼，也很少随处可见的免费公厕，热门景区同样充斥着同质化纪念品与夜间街头流浪者。论现代基建便捷度，欧洲不少地方已不如东亚大都市；但它留给人的冲击，在于几百年沉淀下来的审美自觉与生活慢节奏。</p>
         </div>
 
         <div class="curiosity-item photo-card-bg">
           <img class="card-bg-img" src="assets/images/14-venice-arcade.webp" alt="" aria-hidden="true" loading="lazy">
-          <h4 class="curiosity-q">旅行里的尊重，来自沟通与分寸</h4>
+          <h4 class="curiosity-q">旅行沟通与分寸</h4>
           <p class="curiosity-a">路上见过几件让人反思的小事：比如不消费却找酒吧讨一堆免费杯子增加人家洗杯负担，或者举着镜头贴脸乱拍。其实不管去哪里，<strong>每个人都只代表他自己</strong>；把英文说清楚、守住基本的服务边界，往往就能换来对方的微笑与尊重。</p>
         </div>
 
         <div class="curiosity-item photo-card-bg">
           <img class="card-bg-img" src="assets/images/32-siena-scala-fresco.webp" alt="" aria-hidden="true" loading="lazy">
-          <h4 class="curiosity-q">下次重游的核心原则：少赶点、多预习</h4>
+          <h4 class="curiosity-q">少赶点、多预习</h4>
           <p class="curiosity-a">从米兰大教堂的 20 分钟，到旧宫听不太懂的讲解，再到擦肩而过的西斯汀小堂——意大利的历史密度实在太高，走马观花只能看个热闹。提前翻点城邦与艺术史再出发，那些壁画、雕塑与石头才会真正活过来。</p>
         </div>
       </div>
@@ -688,7 +836,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">超市里比饮料还亲民的红酒</h4>
+            <h4 class="cap-title">两欧起步的超市红酒</h4>
             <div class="cap-meta">从 2 欧元餐酒到数百欧元名庄排成一整面墙</div>
             <p class="cap-desc">离开景区逛一趟本地超市，比看十篇攻略都更能读懂意大利人的餐桌日常。</p>
           </figcaption>
@@ -701,7 +849,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">投出最后一张明信片，飞回暮色里</h4>
+            <h4 class="cap-title">归途机翼与暮色</h4>
             <div class="cap-meta">罗马菲乌米奇诺机场返程</div>
             <p class="cap-desc">出发前把最后一张明信片投进邮筒，算是给这一趟流连忘返的亚平宁之行盖了个完美的邮戳。</p>
           </figcaption>
@@ -710,7 +858,7 @@
 
       <div class="table-wrap reveal" id="city-matrix">
         <div class="table-head">
-          <h3>一路南下：意大利五处落脚地的性格对照</h3>
+          <h3>五城性格对照</h3>
           <span>回忆与下次规划一图速览</span>
         </div>
         <div class="table-scroll">
@@ -731,7 +879,7 @@
 
       <div class="feature-box photo-card-bg reveal">
         <img class="card-bg-img" src="assets/images/38-vatican-square.webp" alt="" aria-hidden="true" loading="lazy">
-        <h3>留给下一次重返意大利的功课清单</h3>
+        <h3>下次重游清单</h3>
         <p>第一趟把亚平宁南北主干道摸了一遍，也把真正想深挖的坑记了下来——下次自由行再回来时，打算把这些遗憾一个个补齐：</p>
         <div class="todo-chips">
           <span class="todo-chip">西斯汀小堂与梵蒂冈博物馆</span>
@@ -786,7 +934,7 @@
             <figure class="exhibit-card" data-lightbox data-code="遗珠 · 人民广场双子教堂">
               <div class="photo-frame">
                 <img class="crop-mid" src="assets/images/b4-rome-piazza-popolo.webp" alt="罗马幽暗窄巷尽头被夕阳照亮的人民广场双子教堂" loading="lazy" decoding="async">
-                <span class="photo-badge">罗马 · 巷尾双塔（点开看竖图）</span>
+                <span class="photo-badge">罗马 · 巷尾双塔</span>
               </div>
               <figcaption>
                 <h4 class="cap-title">暗巷尽头闪光的双子教堂</h4>
@@ -808,7 +956,7 @@
   <!-- ==================== FULLSCREEN LIGHTBOX ==================== -->
   <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="摄影大图预览">
     <div class="lb-header">
-      <span id="lbCounter">01 / 38</span>
+      <span id="lbCounter">01 / 40</span>
       <button class="lb-close" id="lbClose" type="button" aria-label="关闭预览">×</button>
     </div>
     <div class="lb-stage">

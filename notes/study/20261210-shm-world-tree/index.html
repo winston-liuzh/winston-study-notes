@@ -11,6 +11,101 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../../_shared/note-base.css">
   <style>
+    /* 首屏简介四联速览图条：刚滑过 Hero 立刻见到核心重器 */
+    .preview-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    @media (min-width: 720px) {
+      .preview-strip { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    }
+
+    .preview-tile {
+      position: relative;
+      display: block;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #07090d;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .preview-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .preview-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .preview-tile:hover img {
+      transform: scale(1.05);
+    }
+
+    .preview-tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 42%, rgba(8, 10, 15, 0.9) 100%);
+      pointer-events: none;
+    }
+
+    .preview-cap {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 9px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .preview-cap strong {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      color: #fffbf2;
+      line-height: 1.3;
+    }
+
+    .preview-cap span {
+      font-size: 0.72rem;
+      color: var(--gold);
+    }
+
+    /* 提亮视角 01-04 实拍底图，左暗护字、右透高光 */
+    .lens-card.photo-card-bg > .card-bg-img {
+      opacity: 0.62;
+      filter: brightness(1.1) saturate(1.1) contrast(1.05);
+    }
+
+    .lens-card.photo-card-bg:hover > .card-bg-img {
+      opacity: 0.74;
+    }
+
+    .lens-card.photo-card-bg::before {
+      background: linear-gradient(
+        108deg,
+        rgba(11, 13, 19, 0.86) 0%,
+        rgba(12, 15, 22, 0.62) 54%,
+        rgba(12, 15, 22, 0.30) 100%
+      );
+    }
+
+    .lens-card h3,
+    .lens-card p {
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72);
+    }
+
     /* 竖拍展品在 4:3 等宽卡片中按视觉重心二次构图，点击 Lightbox 仍展示完整竖屏原图 */
     .crop-top { object-position: center 22%; }
     .crop-upper { object-position: center 32%; }
@@ -128,7 +223,7 @@
     </div>
     <div class="hero-content">
       <div class="hero-eyebrow">温斯顿学习笔记 · 看展笔记｜上海博物馆</div>
-      <h1>世界树之巅：<br>美洲古文明观展笔记</h1>
+      <h1>世界树之巅<br>美洲古文明</h1>
       <p class="hero-sub">串联安第斯与中美洲两条独立演化的文明脉络：从没有文字却活泼写实的秘鲁彩陶，到奥尔梅克巨石、像公司一样运转的玛雅城邦、十万人无王之城特奥蒂瓦坎，以及以死换生的阿兹特克太阳帝国。</p>
       <div class="hero-stats">
         <span class="stat-pill"><strong>38 件</strong> 实拍精选（含 4 件遗珠）</span>
@@ -147,37 +242,57 @@
     <!-- ==================== 引子与时空坐标 ==================== -->
     <section class="chapter ch-prologue" id="prologue">
       <div class="chapter-head reveal">
-        <div class="chapter-kicker">PROLOGUE · 引子</div>
-        <h2>世界树之巅：观展的四个核心视角</h2>
+        <div class="chapter-kicker">PROLOGUE</div>
+        <h2>观展四视角</h2>
         <div class="chapter-meta">中美洲木棉圣树 × 安第斯三界宇宙观</div>
+      </div>
+
+      <!-- 重器四联速览图条：刚滑过封面即见精彩实拍并可一键跳转 -->
+      <div class="preview-strip reveal" aria-label="核心展品速览">
+        <a class="preview-tile" href="#andes">
+          <img style="object-position:50% 26%" src="assets/images/04-ai-apaec-mask.webp" alt="阿伊·阿帕克葬仪面具" loading="lazy" decoding="async">
+          <span class="preview-cap"><strong>阿伊·阿帕克面具</strong><span>秘鲁安第斯主神 →</span></span>
+        </a>
+        <a class="preview-tile" href="#olmec">
+          <img src="assets/images/10-olmec-colossal-head.webp" alt="奥尔梅克4号巨型石头像" loading="lazy" decoding="async">
+          <span class="preview-cap"><strong>奥尔梅克巨头</strong><span>4.5 吨包机空运 →</span></span>
+        </a>
+        <a class="preview-tile" href="#maya">
+          <img style="object-position:50% 28%" src="assets/images/16-maya-palenque-censer.webp" alt="帕伦克彩绘神面香炉座" loading="lazy" decoding="async">
+          <span class="preview-cap"><strong>帕伦克彩绘香炉</strong><span>玛雅华丽巅峰 →</span></span>
+        </a>
+        <a class="preview-tile" href="#aztec">
+          <img src="assets/images/31-aztec-sun-stone.webp" alt="阿兹特克太阳石" loading="lazy" decoding="async">
+          <span class="preview-cap"><strong>阿兹特克太阳石</strong><span>五大太阳纪宇宙观 →</span></span>
+        </a>
       </div>
 
       <div class="lens-grid reveal">
         <div class="lens-card photo-card-bg">
-          <img class="card-bg-img" src="assets/images/05-moche-ocean-hall.webp" alt="" aria-hidden="true" loading="lazy">
-          <span class="lens-tag">视角 01 · 气质与审美</span>
-          <h3>良渚更庄重，秘鲁更活泼</h3>
+          <img class="card-bg-img" style="object-position:62% 50%" src="assets/images/05-moche-ocean-hall.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="lens-tag">视角 01</span>
+          <h3>良渚庄重，秘鲁活泼</h3>
           <p>秘鲁彩陶与金器极抓眼球，墨西哥石雕则相对生硬；但唯独被中美洲香炉击中——帕伦克那尊彩绘香炉座格外华丽，堪称墨西哥文物里最耐看的一类。</p>
         </div>
 
         <div class="lens-card photo-card-bg">
-          <img class="card-bg-img" src="assets/images/bg-maya-kings.webp" alt="" aria-hidden="true" loading="lazy">
-          <span class="lens-tag">视角 02 · 规模与社会运转</span>
-          <h3>多少人、谁在驱动、如何组织？</h3>
+          <img class="card-bg-img" style="object-position:60% 44%" src="assets/images/bg-maya-kings.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="lens-tag">视角 02</span>
+          <h3>城邦的「公司」逻辑</h3>
           <p>莫切有效聚居区远小于台湾岛，数万人便能高度分化；玛雅文明的璀璨，本质上像一家由「董事长国王＋技术专家书吏＋大量劳动力」共同驱动的城邦公司。</p>
         </div>
 
         <div class="lens-card photo-card-bg">
-          <img class="card-bg-img" src="assets/images/25-teotihuacan-obsidian.webp" alt="" aria-hidden="true" loading="lazy">
-          <span class="lens-tag">视角 03 · 工艺与考古复原</span>
-          <h3>怎么做出来的？怎么知道要这样摆？</h3>
+          <img class="card-bg-img" style="object-position:62% 50%" src="assets/images/25-teotihuacan-obsidian.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="lens-tag">视角 03</span>
+          <h3>工艺与考古复原</h3>
           <p>羊驼毛何以两千年不腐、4.5 吨石雕为何包机空运、无铁器时代如何给翡翠钻孔、头骨为何做成嵌钉、墓葬陶俑如何复原站位——每件器物背后都是工程与考古方法论。</p>
         </div>
 
         <div class="lens-card photo-card-bg">
-          <img class="card-bg-img" src="assets/images/28-aztec-tlaloc-jar.webp" alt="" aria-hidden="true" loading="lazy">
-          <span class="lens-tag">视角 04 · 文明符号与自然神祇</span>
-          <h3>文化延续的力量，与凶猛的雨神</h3>
+          <img class="card-bg-img" style="object-position:62% 30%" src="assets/images/28-aztec-tlaloc-jar.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="lens-tag">视角 04</span>
+          <h3>文明符号与雨神</h3>
           <p>从《三体》地球文明符到「文化与传说比枪炮统治更久」；也忍不住跨洋对比：为什么美洲雨神如此凶猛刚烈，与温柔理性的雅典娜截然不同？</p>
         </div>
       </div>
@@ -187,7 +302,7 @@
         <!-- 图 1：美洲古文明地理分布 SVG 地图 -->
         <div class="viz-card">
           <div class="viz-head">
-            <h3>美洲两大古文明带地理分布图</h3>
+            <h3>美洲古文明空间分布</h3>
             <span>中美洲（墨西哥与尤卡坦）× 南美安第斯（秘鲁沿海与高地），相隔数千公里独立演化</span>
           </div>
           <div class="viz-body">
@@ -311,7 +426,7 @@
         <!-- 图 2：美洲古文明 × 中国朝代双轨对照甘特时间轴 -->
         <div class="viz-card" id="dynasty-timeline">
           <div class="viz-head">
-            <h3>美洲古文明 × 中国朝代双轨对照时间轴</h3>
+            <h3>美洲 × 中国朝代时间轴</h3>
             <span>仅对齐历史年代坐标（前 3000 年 — 公元 1600 年），不代表单线改朝换代</span>
           </div>
           <div class="viz-body">
@@ -446,9 +561,9 @@
     <!-- ==================== 第一章：秘鲁与安第斯（6张等宽） ==================== -->
     <section class="chapter ch-andes" id="andes">
       <div class="chapter-head reveal">
-        <div class="chapter-kicker">CHAPTER 01 · 秘鲁与安第斯「黄金帝国」</div>
-        <h2>安第斯黄金与彩陶：没有文字的活泼文明</h2>
-        <div class="chapter-meta">莫切 · 帕拉卡斯 · 纳斯卡 · 兰巴耶克 · 昌凯 · 契穆 · 印加</div>
+        <div class="chapter-kicker">CHAPTER 01</div>
+        <h2>彩陶与黄金</h2>
+        <div class="chapter-meta">秘鲁与安第斯 · 没有文字却极度活泼的莫切、帕拉卡斯、纳斯卡、兰巴耶克、昌凯、契穆与印加</div>
       </div>
 
       <p class="prose reveal">
@@ -466,7 +581,7 @@
         <figure class="exhibit-card reveal" data-lightbox data-code="秘鲁 · 双色镫形口壶">
           <div class="photo-frame">
             <img class="crop-mid" src="assets/images/03-moche-stirrup.webp" alt="莫切双色镫形口壶" loading="lazy" decoding="async">
-            <span class="photo-badge">莫切 · 双色镫形口壶（点开看竖图）</span>
+            <span class="photo-badge">莫切 · 双色镫形口壶</span>
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
@@ -479,11 +594,11 @@
         <figure class="exhibit-card reveal" data-lightbox data-code="秘鲁 · 阿伊阿帕克面具">
           <div class="photo-frame">
             <img class="crop-upper" src="assets/images/04-ai-apaec-mask.webp" alt="阿伊·阿帕克葬仪面具" loading="lazy" decoding="async">
-            <span class="photo-badge">莫切 · 阿伊阿帕克面具（点开看竖图）</span>
+            <span class="photo-badge">莫切 · 阿伊阿帕克面具</span>
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">阿伊·阿帕克金属葬仪面具</h4>
+            <h4 class="cap-title">阿伊·阿帕克葬仪面具</h4>
             <div class="cap-meta">铜镀金镶嵌白贝眼与长獠牙 · 跨河谷共享主神</div>
             <p class="cap-desc">阿伊·阿帕克散见于多个河谷神庙与墓葬，讲述他下海死而复生、换回雨水的神话。这副獠牙圆眼面具，后来看到中美洲雨神特拉洛克时立刻让人觉得神似。</p>
           </figcaption>
@@ -492,7 +607,7 @@
         <figure class="exhibit-card reveal" data-lightbox data-code="秘鲁 · 出海芦苇舟">
           <div class="photo-frame">
             <img class="crop-mid" src="assets/images/06-moche-reed-boat.webp" alt="莫切乘芦苇舟出海陶壶" loading="lazy" decoding="async">
-            <span class="photo-badge">莫切 · 乘芦苇舟出海（点开看竖图）</span>
+            <span class="photo-badge">莫切 · 乘芦苇舟出海</span>
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
@@ -505,7 +620,7 @@
         <figure class="exhibit-card reveal" data-lightbox data-code="秘鲁 · 莫切武士">
           <div class="photo-frame">
             <img class="crop-upper" src="assets/images/07-moche-warrior.webp" alt="莫切武士陶像" loading="lazy" decoding="async">
-            <span class="photo-badge">莫切 · 武士陶像（点开看竖图）</span>
+            <span class="photo-badge">莫切 · 武士陶像</span>
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
@@ -518,7 +633,7 @@
         <figure class="exhibit-card reveal" data-lightbox data-code="秘鲁 · 契穆黄金头饰">
           <div class="photo-frame">
             <img class="crop-upper" src="assets/images/08-chimu-gold-crown.webp" alt="契穆X形黄金头饰与耳饰" loading="lazy" decoding="async">
-            <span class="photo-badge">契穆 · 黄金头饰（点开看竖图）</span>
+            <span class="photo-badge">契穆 · 黄金头饰</span>
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
@@ -531,7 +646,7 @@
         <figure class="exhibit-card reveal" data-lightbox data-code="秘鲁 · 印加彩陶瓶">
           <div class="photo-frame">
             <img class="crop-mid" src="assets/images/09-inca-aryballos.webp" alt="印加彩绘双耳尖底瓶" loading="lazy" decoding="async">
-            <span class="photo-badge">印加 · 双耳尖底瓶（点开看竖图）</span>
+            <span class="photo-badge">印加 · 双耳尖底瓶</span>
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
@@ -545,25 +660,25 @@
       <div class="curiosity-grid reveal">
         <div class="curiosity-item photo-card-bg">
           <img class="card-bg-img" src="assets/images/bg-cormorant-wine.webp" alt="" aria-hidden="true" loading="lazy">
-          <h4 class="curiosity-q">礼仪大瓶与玉米酒：全球古文明为何独立酿酒</h4>
+          <h4 class="curiosity-q">礼仪大瓶与玉米酒</h4>
           <p class="curiosity-a">大鸬鹚瓶属礼仪象征容器，对应 3–6% 低度发酵的<strong>奇查玉米酒（Chicha）</strong>（经残留物质谱考证）。全球古文明都有酒，因为野生酵母自然发酵在各地被独立发现，又天然适配社交与祭祀。</p>
         </div>
 
         <div class="curiosity-item photo-card-bg">
           <img class="card-bg-img" src="assets/images/04-ai-apaec-mask.webp" alt="" aria-hidden="true" loading="lazy">
-          <h4 class="curiosity-q">萨满、祭司与华人「起乩」的边界</h4>
+          <h4 class="curiosity-q">萨满、祭司与起乩</h4>
           <p class="curiosity-a">萨满偏社群灵媒，核心是<strong>自身灵魂出游、借动物灵穿梭三界</strong>；华人「起乩」则偏向<strong>神明降临附身</strong>。莫切主持大型祭祀的是与王权绑定的高阶祭司，只是器物沿用了萨满式动物化身母题。</p>
         </div>
 
         <div class="curiosity-item photo-card-bg">
           <img class="card-bg-img" src="assets/images/bg-machu-picchu.webp" alt="" aria-hidden="true" loading="lazy">
-          <h4 class="curiosity-q">马丘比丘的真实规模与聚落形态</h4>
+          <h4 class="curiosity-q">马丘比丘的真实规模</h4>
           <p class="curiosity-a">马丘比丘并非都城，只是印加王室山地行宫，常住仅数百人、核心约 10 公顷，故出土宝物稀少。确实和白露里治奥、良渚一样呈现「核心小、农田大」格局，梯田同时兼作防落石与排水工程。</p>
         </div>
 
         <div class="curiosity-item photo-card-bg">
           <img class="card-bg-img" src="assets/images/08-chimu-gold-crown.webp" alt="" aria-hidden="true" loading="lazy">
-          <h4 class="curiosity-q">羊驼毛两千年不腐的秘密与秘鲁更迭逻辑</h4>
+          <h4 class="curiosity-q">织物不腐与河谷更迭</h4>
           <p class="curiosity-a">帕拉卡斯织物靠<strong>极旱沙漠＋高盐抑菌＋角蛋白耐腐＋木乃伊层层密封</strong>撑过两千年。秘鲁古文明更迭以<strong>群雄割据最常见</strong>，再叠加河谷战争与厄尔尼诺洪旱；饮食上安第斯以<strong>土豆</strong>为主，中美洲则崇拜<strong>玉米</strong>。</p>
         </div>
       </div>
@@ -572,9 +687,9 @@
     <!-- ==================== 第二章：奥尔梅克（4张等宽） ==================== -->
     <section class="chapter ch-olmec" id="olmec">
       <div class="chapter-head reveal">
-        <div class="chapter-kicker">CHAPTER 02 · 奥尔梅克与奎奎尔科</div>
-        <h2>奥尔梅克与奎奎尔科：中美洲母文明的巨石与火神</h2>
-        <div class="chapter-meta">中美洲母文明 · 前古典时代（约前 1500 — 公元 250）</div>
+        <div class="chapter-kicker">CHAPTER 02</div>
+        <h2>巨石与火神</h2>
+        <div class="chapter-meta">奥尔梅克与奎奎尔科 · 中美洲母文明（约前 1500 — 公元 250）</div>
       </div>
 
       <div class="exhibit-grid">
@@ -607,11 +722,11 @@
         <figure class="exhibit-card reveal" data-lightbox data-code="前古典 · 娃娃脸陶像">
           <div class="photo-frame">
             <img class="crop-upper" src="assets/images/12-olmec-baby-face.webp" alt="奥尔梅克风格娃娃脸陶像" loading="lazy" decoding="async">
-            <span class="photo-badge">特拉帕科亚 · 神圣婴儿陶像（点开看竖图）</span>
+            <span class="photo-badge">特拉帕科亚 · 神圣婴儿陶像</span>
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">奥尔梅克风格「娃娃脸」陶像</h4>
+            <h4 class="cap-title">奥尔梅克「娃娃脸」陶像</h4>
             <div class="cap-meta">特拉帕科亚文化（前 1500–前 300）· 墨西哥国家人类学博物馆</div>
             <p class="cap-desc">第一眼看造型古怪，且不像秘鲁陶器那样刻画生殖器官。其实这并非生殖崇拜，而是神圣婴儿与嫩玉米神的结合，象征萌芽与生命重生。</p>
           </figcaption>
@@ -620,11 +735,11 @@
         <figure class="exhibit-card reveal" data-lightbox data-code="奥尔梅克 · 拉斯利马斯 1 号纪念碑">
           <div class="photo-frame">
             <img class="crop-upper" src="assets/images/13-las-limas-monument1.webp" alt="拉斯-利马斯1号纪念碑" loading="lazy" decoding="async">
-            <span class="photo-badge">奥尔梅克 · 豹婴绿石像（点开看竖图）</span>
+            <span class="photo-badge">奥尔梅克 · 豹婴绿石像</span>
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">拉斯-利马斯 1 号纪念碑（豹婴像）</h4>
+            <h4 class="cap-title">拉斯-利马斯 1 号豹婴像</h4>
             <div class="cap-meta">高 55 cm / 约 60 kg · 绿蛇纹石供奉雕像</div>
             <p class="cap-desc">容易和 4.5 吨巨头混淆，其实它是高 55 公分的绿蛇纹石像，青年怀抱美洲豹婴儿、肩膝刻满四位神面。学界将重要神圣石雕统归为「纪念碑」，并非指体量庞大。</p>
           </figcaption>
@@ -634,7 +749,7 @@
       <div class="curiosity-grid reveal">
         <div class="curiosity-item photo-card-bg">
           <img class="card-bg-img" src="assets/images/bg-olmec-masks.webp" alt="" aria-hidden="true" loading="lazy">
-          <h4 class="curiosity-q">绿石面具的真实用途与「缺牙」真相</h4>
+          <h4 class="curiosity-q">绿石面具与缺牙真相</h4>
           <p class="curiosity-a">并无证据证明展柜绿石面具曾被活人戴在脸上（部分镶眼无法视物，更可能是胸佩或随葬器）。拉文塔绿石人像看似「缺牙」，则是嘴部凹槽原本镶嵌的白色贝壳牙齿历经三千年脱落所致。</p>
         </div>
 
@@ -649,9 +764,9 @@
     <!-- ==================== 第三章：玛雅（4张等宽） ==================== -->
     <section class="chapter ch-maya" id="maya">
       <div class="chapter-head reveal">
-        <div class="chapter-kicker">CHAPTER 03 · 玛雅文明</div>
-        <h2>玛雅城邦：高效运转的古代「公司」模型</h2>
-        <div class="chapter-meta">古典期城邦群（约公元 250–900 年）· 帕伦克 · 卡巴 · 蒂卡尔 · 卡拉克穆尔</div>
+        <div class="chapter-kicker">CHAPTER 03</div>
+        <h2>玛雅城邦</h2>
+        <div class="chapter-meta">古典期城邦群（公元 250–900）· 古代「公司」模型与帕伦克、卡巴、蒂卡尔</div>
       </div>
 
       <div class="insight-quote photo-card-bg reveal">
@@ -665,7 +780,7 @@
         <figure class="exhibit-card reveal" data-lightbox data-code="玛雅 · 帕伦克香炉座">
           <div class="photo-frame">
             <img class="crop-upper" src="assets/images/16-maya-palenque-censer.webp" alt="玛雅帕伦克彩绘神面香炉座" loading="lazy" decoding="async">
-            <span class="photo-badge">帕伦克 · 彩绘神面香炉座（点开看竖图）</span>
+            <span class="photo-badge">帕伦克 · 彩绘神面香炉座</span>
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
@@ -682,7 +797,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">头骨形建筑嵌钉（卡巴遗址）</h4>
+            <h4 class="cap-title">卡巴头骨建筑嵌钉</h4>
             <div class="cap-meta">古典晚期—终结期（公元 750–1050 年）· 尤卡坦半岛</div>
             <p class="cap-desc">为何不与墙体一体雕成而要用「钉」的？分开制作「骷髅＋榫头」嵌进预留墙槽，既能<strong>模块化量产、承重墙与装饰层解耦</strong>，风化后也能单颗抽换；仪式上则象征把冥界威慑加诸神庙外墙。</p>
           </figcaption>
@@ -717,7 +832,7 @@
 
       <div class="feature-box photo-card-bg reveal">
         <img class="card-bg-img" src="assets/images/bg-maya-roller.webp" alt="" aria-hidden="true" loading="lazy">
-        <h3>玛雅器物里的三个趣味细节</h3>
+        <h3>玛雅器物三细节</h3>
         <p><strong>① 滚印的用法：</strong>把细木棍穿过中空陶筒当转轴，滚过去即可在皮肤、织物或湿陶上连续压印纹样。</p>
         <p><strong>② 鲜明的女性戏份：</strong>玛雅虽以父系王权为主，但月亮生育女神、危急时执政的女王（如帕伦克女王、六天夫人）与贵妇陶俑，让女性在造型艺术里比重极高。</p>
         <p><strong>③ 鸟嘴鼻与动物化身：</strong>萨满借美洲豹、神鸟与幻视蛇穿梭三界，鸟嘴鼻正是神鸟与风神的经典标记。</p>
@@ -727,9 +842,9 @@
     <!-- ==================== 第四章：特奥蒂瓦坎（8张等宽） ==================== -->
     <section class="chapter ch-teotihuacan" id="teotihuacan">
       <div class="chapter-head reveal">
-        <div class="chapter-kicker">CHAPTER 04 · 特奥蒂瓦坎</div>
-        <h2>特奥蒂瓦坎：十万人的无王之城与黑曜石帝国</h2>
-        <div class="chapter-meta">墨西哥高原超级城邦（约前 200 — 公元 750 年）</div>
+        <div class="chapter-kicker">CHAPTER 04</div>
+        <h2>特奥蒂瓦坎</h2>
+        <div class="chapter-meta">十万人无王之城与黑曜石帝国（约前 200 — 公元 750）</div>
       </div>
 
       <p class="prose reveal">
@@ -744,7 +859,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">亡灵大道城市沙盘 × 穹顶壁画光影</h4>
+            <h4 class="cap-title">亡灵大道沙盘与穹顶壁画</h4>
             <div class="cap-meta">太阳金字塔 / 月亮金字塔 / 羽蛇神金字塔</div>
             <p class="cap-desc">整座城市沿神圣洞穴与中轴线铺开，甚至容纳了瓦哈卡移民社区——展厅里那件小得让人疑惑的骨灰瓮，装的其实是二次葬精选的头骨片、牙齿与长骨段。</p>
           </figcaption>
@@ -805,7 +920,7 @@
         <figure class="exhibit-card reveal" data-lightbox data-code="特奥蒂瓦坎 · 隧道绿石立像">
           <div class="photo-frame">
             <img class="crop-upper" src="assets/images/23-teotihuacan-greenstone.webp" alt="羽蛇神隧道绿石人像" loading="lazy" decoding="async">
-            <span class="photo-badge">羽蛇神隧道 · 绿石立像（点开看竖图）</span>
+            <span class="photo-badge">羽蛇神隧道 · 绿石立像</span>
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
@@ -818,7 +933,7 @@
         <figure class="exhibit-card reveal" data-lightbox data-code="特奥蒂瓦坎 · 剧场式香炉">
           <div class="photo-frame">
             <img class="crop-upper" src="assets/images/24-teotihuacan-censer.webp" alt="特奥蒂瓦坎剧场式陶香炉" loading="lazy" decoding="async">
-            <span class="photo-badge">特奥蒂瓦坎 · 剧场式香炉（点开看竖图）</span>
+            <span class="photo-badge">特奥蒂瓦坎 · 剧场式香炉</span>
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
@@ -835,7 +950,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">黑曜石石叶阵列 × 蛇纹石项链</h4>
+            <h4 class="cap-title">黑曜石石叶与蛇纹石链</h4>
             <div class="cap-meta">流水线压剥的古代「一次性工业刀片」</div>
             <p class="cap-desc">木柄与骨柄早已腐烂，只留锋利火山玻璃刀刃。普通灰黑黑曜石廉价量产，真正撑起特奥蒂瓦坎武力与贸易霸权的，是国家垄断的<strong>帕丘卡绿黑曜石</strong>。</p>
           </figcaption>
@@ -845,13 +960,13 @@
       <div class="curiosity-grid reveal">
         <div class="curiosity-item photo-card-bg">
           <img class="card-bg-img" src="assets/images/bg-teotihuacan-teeth.webp" alt="" aria-hidden="true" loading="lazy">
-          <h4 class="curiosity-q">贝壳仿牙与三足陶罐的实用和象征</h4>
+          <h4 class="curiosity-q">贝壳仿牙与三足陶罐</h4>
           <p class="curiosity-a">项链上那排牙齿实为<strong>贝壳仿刻</strong>（尽管当地也确有真人颚骨战利品）。三足陶罐既便于底部架炭火、在不平石面上立稳，三足又恰恰对应天界、人间与冥界。</p>
         </div>
 
         <div class="curiosity-item photo-card-bg">
           <img class="card-bg-img" src="assets/images/24-teotihuacan-censer.webp" alt="" aria-hidden="true" loading="lazy">
-          <h4 class="curiosity-q">柯巴脂寻香实测：为何难以做成大众生意</h4>
+          <h4 class="curiosity-q">柯巴脂寻香实测</h4>
           <p class="curiosity-a">市面标称柯巴脂的香品大多是秘鲁圣木混香、印尼达玛或印度乳香；正宗墨西哥白柯巴野生采集受限、消费者认知门槛太高，难成规模生意。在家炭熏还原气味的靠谱平替是<strong>秘鲁 <em>Protium</em> 纯树脂块</strong>。</p>
         </div>
       </div>
@@ -860,9 +975,9 @@
     <!-- ==================== 第五章：阿兹特克与米斯特克（10张等宽） ==================== -->
     <section class="chapter ch-aztec" id="aztec">
       <div class="chapter-head reveal">
-        <div class="chapter-kicker">CHAPTER 05 · 阿兹特克与米斯特克</div>
-        <h2>阿兹特克：以死换生的太阳帝国与符号传承</h2>
-        <div class="chapter-meta">后古典晚期（约公元 1200 — 1521 年）· 特诺奇蒂特兰大神庙</div>
+        <div class="chapter-kicker">CHAPTER 05</div>
+        <h2>阿兹特克</h2>
+        <div class="chapter-meta">以死换生的太阳帝国与米斯特克金工（公元 1200 — 1521）· 特诺奇蒂特兰大神庙</div>
       </div>
 
       <div class="insight-quote photo-card-bg reveal">
@@ -880,8 +995,8 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">《博图里尼抄本》（复制品）</h4>
-            <div class="cap-meta">树皮纸折叠长卷 · 23 处驻地、两百年寻「鹰立仙人掌」</div>
+            <h4 class="cap-title">博图里尼抄本</h4>
+            <div class="cap-meta">复制品 · 树皮纸折叠长卷 · 23 处驻地、两百年寻「鹰立仙人掌」</div>
             <p class="cap-desc">宛如一本给说书人照本宣科的官方视觉脚本，用神谕与迁徙苦难为年轻的三方同盟帝国铸造正统性。</p>
           </figcaption>
         </figure>
@@ -889,7 +1004,7 @@
         <figure class="exhibit-card reveal" data-lightbox data-code="阿兹特克 · 雨神特拉洛克">
           <div class="photo-frame">
             <img class="crop-upper" src="assets/images/28-aztec-tlaloc-jar.webp" alt="大神庙雨神特拉洛克彩陶罐" loading="lazy" decoding="async">
-            <span class="photo-badge">大神庙 · 雨神特拉洛克（点开看竖图）</span>
+            <span class="photo-badge">大神庙 · 雨神特拉洛克</span>
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
@@ -902,7 +1017,7 @@
         <figure class="exhibit-card reveal" data-lightbox data-code="阿兹特克 · 美丽的雨水">
           <div class="photo-frame">
             <img class="crop-mid" src="assets/images/29-aztec-beautiful-rain.webp" alt="雨神特拉洛克美丽的雨水祭祀三件套" loading="lazy" decoding="async">
-            <span class="photo-badge">祈雨套组 · 美丽的雨水（点开看竖图）</span>
+            <span class="photo-badge">祈雨套组 · 美丽的雨水</span>
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
@@ -915,7 +1030,7 @@
         <figure class="exhibit-card reveal" data-lightbox data-code="阿兹特克 · 冥界之主">
           <div class="photo-frame">
             <img class="crop-upper" src="assets/images/26-aztec-mictlantecuhtli.webp" alt="阿兹特克冥界之主米克特兰特库特利" loading="lazy" decoding="async">
-            <span class="photo-badge">大神庙 · 冥界之主（点开看竖图）</span>
+            <span class="photo-badge">大神庙 · 冥界之主</span>
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
@@ -928,7 +1043,7 @@
         <figure class="exhibit-card reveal" data-lightbox data-code="阿兹特克 · 死亡女神">
           <div class="photo-frame">
             <img class="crop-upper" src="assets/images/35-aztec-death-goddess.webp" alt="阿兹特克死亡女神米克特卡西瓦特尔" loading="lazy" decoding="async">
-            <span class="photo-badge">冥界女王 · 亡灵节源头（点开看竖图）</span>
+            <span class="photo-badge">冥界女王 · 亡灵节源头</span>
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
@@ -945,7 +1060,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">醉酒男性头像 × 前排雨神小像</h4>
+            <h4 class="cap-title">醉酒头像与雨神小像</h4>
             <div class="cap-meta">同柜两种截然不同的造型语言</div>
             <p class="cap-desc">右上角那颗红贝镶眼人头一眼觉得「不是一个画风」：前排雨神须严守宗教范本，而这颗头像描绘饮下龙舌兰圣酒（Pulque）进入通神迷幻状态的凡人，因而刻得格外写实松弛。</p>
           </figcaption>
@@ -958,8 +1073,8 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">阿兹特克太阳石（复制品）</h4>
-            <div class="cap-meta">中心太阳神吐燧石刀舌 · 五大太阳纪宇宙观</div>
+            <h4 class="cap-title">阿兹特克太阳石</h4>
+            <div class="cap-meta">复制品 · 中心太阳神吐燧石刀舌 · 五大太阳纪宇宙观</div>
             <p class="cap-desc">原件永不出境。中心为人类所处的「第五太阳纪」，前四太阳纪分别毁于美洲豹、风、火与洪水——阿兹特克人深信唯有持续献祭才能替太阳续命。</p>
           </figcaption>
         </figure>
@@ -971,7 +1086,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">石质头骨架（Tzompantli）</h4>
+            <h4 class="cap-title">大神庙石质头骨架</h4>
             <div class="cap-meta">墨西哥城大神庙遗址博物馆</div>
             <p class="cap-desc">一整面石雕头骨墙，把「以死换生」的宇宙观以及帝国对附属城邦的政治威慑力直白地立在眼前。</p>
           </figcaption>
@@ -984,7 +1099,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">帝国贡赋体系与波奇泰卡商队</h4>
+            <h4 class="cap-title">帝国贡赋与波奇泰卡商队</h4>
             <div class="cap-meta">可可豆充当货币 · 汇聚绿石、羽毛、贝壳与黑曜石</div>
             <p class="cap-desc">墨西哥盆地本身不产玉石、羽毛与海螺，全靠征服城邦强制缴纳的<strong>贡赋</strong>，以及兼任外交与情报员的职业商人<strong>波奇泰卡</strong>运进都城。</p>
           </figcaption>
@@ -993,7 +1108,7 @@
         <figure class="exhibit-card reveal" data-lightbox data-code="米斯特克 · 猫头鹰首金坠">
           <div class="photo-frame">
             <img class="crop-upper" src="assets/images/b6-mixtec-owl-gold.webp" alt="米斯特克猫头鹰首金坠饰" loading="lazy" decoding="async">
-            <span class="photo-badge">米斯特克 · 捶揲金工（点开看竖图）</span>
+            <span class="photo-badge">米斯特克 · 捶揲金工</span>
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
@@ -1007,13 +1122,13 @@
       <div class="curiosity-grid reveal">
         <div class="curiosity-item photo-card-bg">
           <img class="card-bg-img" src="assets/images/bg-flint-knives.webp" alt="" aria-hidden="true" loading="lazy">
-          <h4 class="curiosity-q">阿兹特克的「花战」献祭与循环生死观</h4>
+          <h4 class="curiosity-q">花战与循环生死观</h4>
           <p class="curiosity-a">祭品极少来自罪犯，<strong>主力是「花战」俘获的敌方武士</strong>（其次是奴隶与献给雨神的孩童）。在阿兹特克观念里，死亡不是终点而是循环的一环——鲜血滋养太阳，骸骨归土等待重生。</p>
         </div>
 
         <div class="curiosity-item photo-card-bg">
           <img class="card-bg-img" src="assets/images/31-aztec-sun-stone.webp" alt="" aria-hidden="true" loading="lazy">
-          <h4 class="curiosity-q">太阳石的古代摆法与真正用途</h4>
+          <h4 class="curiosity-q">太阳石的古代摆法</h4>
           <p class="curiosity-a">今日竖立陈列恰与古代相反——<strong>古时正面朝上「平放」在祭祀台地面充当献祭石桌</strong>，承放鲜血与心脏；它也不是查日期的实用日历，而是铭刻五个太阳纪的宇宙观纪念碑。</p>
         </div>
       </div>
@@ -1022,14 +1137,14 @@
     <!-- ==================== 终章：跨文明思辨与博物馆江湖 ==================== -->
     <section class="chapter ch-epilogue" id="epilogue">
       <div class="chapter-head reveal">
-        <div class="chapter-kicker">EPILOGUE · 跨文明思辨与博物馆江湖</div>
-        <h2>跨文明思辨与博物馆江湖</h2>
-        <div class="chapter-meta">把这场大展放回更广阔的世界坐标</div>
+        <div class="chapter-kicker">EPILOGUE</div>
+        <h2>跨文明思辨</h2>
+        <div class="chapter-meta">凶猛雨神对照、白令迁徙、三星堆趋同与华人四大博物馆格局</div>
       </div>
 
       <div class="feature-box photo-card-bg reveal" id="rain-gods">
         <img class="card-bg-img" src="assets/images/28-aztec-tlaloc-jar.webp" alt="" aria-hidden="true" loading="lazy">
-        <h3>跨文明神谱对照：美洲雨神为何如此凶猛刚烈？</h3>
+        <h3>跨文明雨神对照</h3>
         <p>美洲高原与沿海的降雨极其极端：久旱绝收，暴雨则山洪冰雹摧毁聚落。因此美洲雨神并非司掌城邦道德的理性文明神，而是<strong>生杀一体、难以驯服的自然原力</strong>，必须以高频仪式维持契约。拉通各大古文明对照一目了然：</p>
 
         <div class="deity-grid">
@@ -1074,13 +1189,13 @@
       <div class="curiosity-grid reveal">
         <div class="curiosity-item photo-card-bg">
           <img class="card-bg-img" src="assets/images/01-world-tree-hero.webp" alt="" aria-hidden="true" loading="lazy">
-          <h4 class="curiosity-q">白令陆桥迁徙：美洲先民与东亚人群的渊源</h4>
+          <h4 class="curiosity-q">白令陆桥与东亚渊源</h4>
           <p class="curiosity-a">现代人类源头均在非洲；古东北亚人群约一万五六千年前经白令陆桥与太平洋沿岸进入美洲，与现代蒙古人早已分离逾两万年。印加、玛雅、阿兹特克虽同源，却相隔万里分化上万年，终成截然不同的文明。</p>
         </div>
 
         <div class="curiosity-item photo-card-bg">
           <img class="card-bg-img" src="assets/images/33-dialogue-conch.webp" alt="" aria-hidden="true" loading="lazy">
-          <h4 class="curiosity-q">三星堆与美洲古文明的平行趋同</h4>
+          <h4 class="curiosity-q">与三星堆的平行趋同</h4>
           <p class="curiosity-a">二者同具「三层宇宙＋通天神树＋人兽合一＋面具崇拜」的<strong>萨满式平行趋同</strong>，但并无跨洋传播证据。差异一眼可辨：三星堆核心是青铜范铸与祭祀坑砸碎掩埋；美洲则是巨石、彩陶、捶揲黄金与金字塔顶持续献祭。</p>
         </div>
       </div>
@@ -1093,7 +1208,7 @@
             <span class="zoom-hint">点开看大图</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">北宋定窑白釉法螺 × 特奥海螺号角</h4>
+            <h4 class="cap-title">宋瓷法螺 × 特奥海螺</h4>
             <div class="cap-meta">河北定州静志寺塔基地宫 × 特奥蒂瓦坎月亮金字塔</div>
             <p class="cap-desc">海螺在中美洲既是羽蛇风神佩饰与号角，又象征水与丰产。一边是宋人手工烧制还能吹响的瓷仿法螺，一边是天然钻孔海螺——隔着大洋，两边竟不约而同以海螺通神。</p>
           </figcaption>
@@ -1115,7 +1230,7 @@
 
       <div class="feature-box photo-card-bg reveal" id="museum-world">
         <img class="card-bg-img" src="assets/images/34-shm-dusk.webp" alt="" aria-hidden="true" loading="lazy">
-        <h3>华人四大博物馆藏品格局对照</h3>
+        <h3>华人四大博物馆格局</h3>
         <p><strong>墨西哥国立人类学博物馆</strong>在中美洲考古领域属全球垂直顶流（与百科综合式的卢浮宫、大英赛道不同）；回到华人四大顶级博物馆，各自家底的底层逻辑同样迥异：</p>
 
         <div class="museum-grid">
@@ -1152,7 +1267,7 @@
             <figure class="exhibit-card" data-lightbox data-code="遗珠 · 阿伊阿帕克獠牙壶">
               <div class="photo-frame">
                 <img class="crop-upper" src="assets/images/b1-ai-apaec-vessel.webp" alt="莫切阿伊·阿帕克獠牙镫形壶" loading="lazy" decoding="async">
-                <span class="photo-badge">莫切 · 陶版阿伊阿帕克（点开看竖图）</span>
+                <span class="photo-badge">莫切 · 陶版阿伊阿帕克</span>
               </div>
               <figcaption>
                 <h4 class="cap-title">阿伊·阿帕克獠牙镫形壶</h4>
@@ -1164,7 +1279,7 @@
             <figure class="exhibit-card" data-lightbox data-code="遗珠 · 莫切绳缚战俘">
               <div class="photo-frame">
                 <img class="crop-upper" src="assets/images/b2-moche-captive.webp" alt="莫切绳缚裸体战俘陶像" loading="lazy" decoding="async">
-                <span class="photo-badge">莫切 · 绳缚战俘（点开看竖图）</span>
+                <span class="photo-badge">莫切 · 绳缚战俘</span>
               </div>
               <figcaption>
                 <h4 class="cap-title">莫切绳缚裸体战俘陶像</h4>
@@ -1188,7 +1303,7 @@
             <figure class="exhibit-card" data-lightbox data-code="遗珠 · 玛雅灰泥巨面具">
               <div class="photo-frame">
                 <img class="crop-mid" src="assets/images/b4-maya-stucco-mask.webp" alt="玛雅彩绘灰泥巨面具" loading="lazy" decoding="async">
-                <span class="photo-badge">玛雅 · 建筑立面巨面具（点开看竖图）</span>
+                <span class="photo-badge">玛雅 · 建筑立面巨面具</span>
               </div>
               <figcaption>
                 <h4 class="cap-title">玛雅彩绘灰泥巨面具</h4>
