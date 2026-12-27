@@ -294,8 +294,6 @@ main {
 .chapter {
   padding: 56px 0 34px;
   border-bottom: 1px solid rgba(219, 182, 116, 0.12);
-  content-visibility: auto;
-  contain-intrinsic-size: auto 960px;
 }
 
 .chapter:last-of-type {

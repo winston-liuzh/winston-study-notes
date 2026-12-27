@@ -53,7 +53,7 @@
           obs.unobserve(entry.target);
         }
       });
-    }, { rootMargin: '0px 0px -40px 0px', threshold: 0.05 });
+    }, { rootMargin: '120px 0px 120px 0px', threshold: 0 });
 
     document.querySelectorAll('.reveal').forEach(el => revObserver.observe(el));
   }
