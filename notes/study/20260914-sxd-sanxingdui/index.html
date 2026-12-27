@@ -11,11 +11,154 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../../_shared/note-base.css">
   <style>
-    /* 竖拍展品在 4:3 等宽卡片中按视觉重心二次构图，点击 Lightbox 仍展示完整竖屏原图 */
-    .crop-top { object-position: center 18%; }
-    .crop-upper { object-position: center 30%; }
-    .crop-mid { object-position: center 48%; }
-    .crop-lower { object-position: center 65%; }
+    .hero-bg img {
+      object-position: center 40%;
+      filter: brightness(0.76) contrast(1.06);
+    }
+
+    /* 首屏简介四联镇馆速览图条：刚滑过 Hero 立刻见到精彩大片 */
+    .preview-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    @media (min-width: 720px) {
+      .preview-strip { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    }
+
+    .preview-tile {
+      position: relative;
+      display: block;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #07090d;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .preview-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .preview-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .preview-tile:hover img {
+      transform: scale(1.05);
+    }
+
+    .preview-tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 42%, rgba(8, 10, 15, 0.9) 100%);
+      pointer-events: none;
+    }
+
+    .preview-cap {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 9px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .preview-cap strong {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      color: #fffbf2;
+      line-height: 1.3;
+    }
+
+    .preview-cap span {
+      font-size: 0.72rem;
+      color: var(--gold);
+    }
+
+    /* 提亮视角 01-04 与楼层导览卡的文物实拍底图，左暗护字、右透高光 */
+    .lens-card.photo-card-bg > .card-bg-img,
+    .floor-card.photo-card-bg > .card-bg-img {
+      opacity: 0.62;
+      filter: brightness(1.1) saturate(1.1) contrast(1.05);
+    }
+
+    .lens-card.photo-card-bg:hover > .card-bg-img,
+    .floor-card.photo-card-bg:hover > .card-bg-img {
+      opacity: 0.74;
+    }
+
+    .lens-card.photo-card-bg::before,
+    .floor-card.photo-card-bg::before {
+      background: linear-gradient(
+        108deg,
+        rgba(11, 13, 19, 0.86) 0%,
+        rgba(12, 15, 22, 0.62) 54%,
+        rgba(12, 15, 22, 0.30) 100%
+      );
+    }
+
+    .lens-card h3,
+    .lens-card p,
+    .floor-card h3,
+    .floor-card .floor-cats {
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72);
+    }
+
+    /* 博物馆暗绒展柜：仅用于极端瘦长、裁切即丧失结构辨识度的器物（无裁切完整呈像） */
+    .photo-frame.showcase {
+      background: radial-gradient(ellipse at 50% 44%, #121720 0%, #05070a 76%);
+    }
+
+    .photo-frame.showcase img {
+      object-fit: contain;
+      padding: 2px 0;
+    }
+
+    /* 镇馆门面双栏聚焦（大立人 / 青铜神坛 / 一号神树）：左栏全高竖幅不裁切，右栏结构拆解 */
+    .spotlight-portrait .photo-frame {
+      aspect-ratio: 3 / 4;
+      background: radial-gradient(ellipse at 50% 42%, #131822 0%, #040609 78%);
+    }
+
+    .spotlight-portrait .photo-frame img {
+      object-fit: contain;
+      padding: 4px 0;
+    }
+
+    .spotlight-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .spotlight-points {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.88rem;
+      color: #dad3c6;
+      line-height: 1.68;
+    }
+
+    .spotlight-points strong {
+      color: #fffbf2;
+    }
 
     /* ---------- 地图与时间轴可视化容器 ---------- */
     .viz-stack {
@@ -282,14 +425,14 @@
   <!-- ==================== HERO ==================== -->
   <header class="hero" id="top">
     <div class="hero-bg">
-      <img src="assets/images/00-hero-gold-eye.webp" alt="戴金面罩青铜人头像眼部金箔与铜锈微距" fetchpriority="high">
+      <img src="assets/images/00-hero-gold-mask.webp" alt="三星堆完整黄金面具实拍" fetchpriority="high">
     </div>
     <div class="hero-content">
       <div class="hero-eyebrow">温斯顿学习笔记 · 看展笔记｜广汉三星堆博物馆新馆</div>
-      <h1>三星堆特辑：<br>古蜀神权王都观展笔记</h1>
+      <h1>三星堆<br>古蜀神权王都</h1>
       <p class="hero-sub">循着新馆展线，拆解长江上游这座与殷商并世的神权古国：从玉璋祭山图与古蜀烟火，到 57 件青铜头像的族群等级、大立人全身纹饰、跨坑拼合的三界神坛、巨型纵目面具与近四米通天神树，再算清一笔青铜铸造的国力账。</p>
       <div class="hero-stats">
-        <span class="stat-pill"><strong>38 件</strong> 实拍精选（全等宽 4:3，点开看原图）</span>
+        <span class="stat-pill"><strong>42 件</strong> 实拍精选（含 4 尊镇馆全高竖幅门面）</span>
         <span class="stat-pill"><strong>古蜀 × 夏商周</strong> 地理分布与双轨时间轴</span>
         <span class="stat-pill"><strong>器物拆解 × 国力账本 × 文明对照</strong></span>
       </div>
@@ -305,37 +448,57 @@
     <!-- ==================== 引子与时空坐标 ==================== -->
     <section class="chapter ch-prologue" id="prologue">
       <div class="chapter-head reveal">
-        <div class="chapter-kicker">PROLOGUE · 引子</div>
-        <h2>三星堆：观展的四个核心视角</h2>
+        <div class="chapter-kicker">PROLOGUE</div>
+        <h2>观展四视角</h2>
         <div class="chapter-meta">鸭子河南岸 3.6 平方公里古蜀王都 · 8 座祭祀坑集中埋藏</div>
+      </div>
+
+      <!-- 镇馆四联速览图条：刚滑过封面即见精彩实拍并可一键跳转 -->
+      <div class="preview-strip reveal" aria-label="镇馆重器速览">
+        <a class="preview-tile" href="#kings-gold">
+          <img style="object-position:50% 18%" src="assets/images/13a-great-standing-full.webp" alt="青铜大立人像" loading="lazy" decoding="async">
+          <span class="preview-cap"><strong>青铜大立人</strong><span>2.62 米蜀王大祭司 →</span></span>
+        </a>
+        <a class="preview-tile" href="#altars">
+          <img style="object-position:50% 34%" src="assets/images/23a-bronze-altar-full.webp" alt="八号坑青铜神坛" loading="lazy" decoding="async">
+          <span class="preview-cap"><strong>八号坑青铜神坛</strong><span>四层跨坑三界模型 →</span></span>
+        </a>
+        <a class="preview-tile" href="#masks-trees">
+          <img src="assets/images/25-protruding-eye-mask.webp" alt="巨型青铜纵目面具" loading="lazy" decoding="async">
+          <span class="preview-cap"><strong>青铜纵目面具</strong><span>宽 1.38 米蚕丛主神 →</span></span>
+        </a>
+        <a class="preview-tile" href="#masks-trees">
+          <img style="object-position:50% 24%" src="assets/images/31-sacred-tree-no1.webp" alt="一号青铜神树" loading="lazy" decoding="async">
+          <span class="preview-cap"><strong>一号青铜神树</strong><span>3.96 米扶桑通天轴心 →</span></span>
+        </a>
       </div>
 
       <div class="lens-grid reveal">
         <div class="lens-card photo-card-bg">
-          <img class="card-bg-img" src="assets/images/bg-01-pottery-hall.webp" alt="" aria-hidden="true" loading="lazy">
-          <span class="lens-tag">视角 01 · 神权之外的烟火</span>
-          <h3>面具属于神祇，陶器才照见凡人</h3>
-          <p>青铜纵目与神树以超现实张力统治视觉，但真正让古蜀落回人间的，是微笑陶人、绿猪陶塑与满厅高柄陶豆——神庙之外，这里同样是驯化家猪、酿酒制陶的平原农耕社会。</p>
+          <img class="card-bg-img" style="object-position:68% 50%" src="assets/images/08-pottery-pig.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="lens-tag">视角 01</span>
+          <h3>陶器照见凡人</h3>
+          <p>青铜纵目与神树以超现实张力统治视觉，但真正让古蜀落回人间的，是微笑陶人、红陶猪与满厅高柄陶豆——神庙之外，这里同样是驯化家猪、酿酒制陶的平原农耕社会。</p>
         </div>
 
         <div class="lens-card photo-card-bg">
-          <img class="card-bg-img" src="assets/images/bg-02-heads-silhouette.webp" alt="" aria-hidden="true" loading="lazy">
-          <span class="lens-tag">视角 02 · 族群、等级与工艺</span>
-          <h3>看发型分族群，绕背面看合范</h3>
+          <img class="card-bg-img" style="object-position:62% 36%" src="assets/images/09-bronze-heads-array.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="lens-tag">视角 02</span>
+          <h3>头像族群与合范</h3>
           <p>一排排青铜人头像绝非流水线复刻：辫发多、笄发少、金面罩最尊。绕到面具背后，能直接看见外范内芯合范留下的薄壳空腔与边缘穿孔——每件神器背后都是冷峻的工程逻辑。</p>
         </div>
 
         <div class="lens-card photo-card-bg">
-          <img class="card-bg-img" src="assets/images/bg-05-bronze-vessels.webp" alt="" aria-hidden="true" loading="lazy">
-          <span class="lens-tag">视角 03 · 国力与时间账本</span>
-          <h3>约 1.2 吨青铜背后，多少人与多少年？</h3>
+          <img class="card-bg-img" style="object-position:55% 48%" src="assets/images/15-gold-scepter.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="lens-tag">视角 03</span>
+          <h3>青铜铸造国力账</h3>
           <p>埋藏是一次性的终末毁埋，铸造却是跨数十年的代际工程。从云南矿脉长途运铜到供养脱产匠人，拆解量化区间之后，神权古国的组织边界便清晰浮现。</p>
         </div>
 
         <div class="lens-card photo-card-bg">
-          <img class="card-bg-img" src="assets/images/bg-03-new-museum.webp" alt="" aria-hidden="true" loading="lazy">
-          <span class="lens-tag">视角 04 · 商周对照与材质偏差</span>
-          <h3>为何与周公礼乐大异？为何它被看见？</h3>
+          <img class="card-bg-img" style="object-position:62% 45%" src="assets/images/25-protruding-eye-mask.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="lens-tag">视角 04</span>
+          <h3>商周对照与保存</h3>
           <p>三星堆鼎盛埋藏正值商末周初，却走出了与中原宗法礼乐迥异的天地神祇美学；而它之所以被完整看见，既靠青铜耐腐，更靠一场主动集中掩埋的闭坑仪式。</p>
         </div>
       </div>
@@ -345,7 +508,7 @@
         <!-- 图 1：古蜀与中原青铜时代地理分布图 -->
         <div class="viz-card">
           <div class="viz-head">
-            <h3>古蜀与中原青铜时代空间分布与交流廊道</h3>
+            <h3>古蜀与中原空间分布</h3>
             <span>秦岭巴山天然屏障 × 玉礼器南传 × 西南铜料供应链</span>
           </div>
           <div class="viz-body">
@@ -467,8 +630,8 @@
         <!-- 图 2：古蜀文明 × 中原夏商周双轨时间轴 -->
         <div class="viz-card" id="dynasty-timeline">
           <div class="viz-head">
-            <h3>古蜀演进 × 中原夏商周双轨对照时间轴</h3>
-            <span>公元前 2500 年 – 公元前 300 年｜直击「同期却风格迥异」的历史坐标</span>
+            <h3>古蜀 × 夏商周时间轴</h3>
+            <span>公元前 2500 年 – 公元前 300 年｜同期却风格迥异的历史坐标</span>
           </div>
           <div class="viz-body">
             <svg class="timeline-svg" viewBox="0 0 920 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="古蜀文明与中原夏商周双轨对照时间轴">
@@ -571,7 +734,7 @@
 
       <div class="insight-quote photo-card-bg reveal">
         <img class="card-bg-img" src="assets/images/bg-06-dragon-tail.webp" alt="" aria-hidden="true" loading="lazy">
-        <div class="insight-label">EXHIBITION KEYNOTE · 展名由来与祛魅</div>
+        <div class="insight-label">展名由来</div>
         <blockquote>「三星堆」不是古国的名字，而是鸭子河南岸三座相连黄土堆的民间地名——它们本是古蜀大型祭祀土台的残存夯土。</blockquote>
         <p>民间称遗址与对面月亮湾为「三星伴月」，1929 年燕家院子偶然挖出玉石器后，现代考古便沿用这方土丘之名。它并非外星来客遗存，而是长江上游神权与王权合一的<strong>古蜀王都</strong>；奇幻的面具与神树，是三千年前本土先民的宇宙观与工艺极致。</p>
       </div>
@@ -580,8 +743,8 @@
     <!-- ==================== 博物馆楼层与展区划分（四大展区前置导览） ==================== -->
     <section class="chapter floor-guide" id="museum-guide">
       <div class="chapter-head reveal">
-        <div class="chapter-kicker">MUSEUM LAYOUT · 新馆空间导览</div>
-        <h2>三星堆博物馆新馆：楼层、展区与展品分布</h2>
+        <div class="chapter-kicker">MUSEUM LAYOUT</div>
+        <h2>新馆楼层与展区</h2>
         <div class="chapter-meta">地上 2 层 + 地下 1 层 · 常设陈列三大展区（1F 一至二展区 → 经「时空螺旋」上 2F 三展区）</div>
       </div>
 
@@ -630,7 +793,7 @@
             <span class="floor-pill b1">B1 / 独立园区</span>
             <span class="floor-route">地下负一层 + 馆外步行区</span>
           </div>
-          <h3>负一层临展与文物修复馆</h3>
+          <h3>临展与修复馆</h3>
           <div class="floor-units"><strong>空间功能：</strong>负一层临展厅、学术报告厅、青少年考古体验区与「时空螺旋」下沉中庭；主馆外另有独立<strong>文物修复馆</strong></div>
           <p class="floor-cats"><strong>大致展品分类：</strong>负一层轮换展出国内国际专题特展；文物修复馆可隔玻璃近距离观看青铜器、玉器、象牙的清理拼接与文保修复现场（本篇聚焦常设古蜀本体，临展不收入）。</p>
           <a class="floor-jump" href="#epilogue">延伸阅读：终章 · 六问古蜀 ↓</a>
@@ -641,42 +804,56 @@
     <!-- ==================== 第一章：玉礼器与古蜀烟火 ==================== -->
     <section class="chapter ch-olmec" id="jade-pottery">
       <div class="chapter-head reveal">
-        <div class="chapter-kicker">CHAPTER 01 · 世纪逐梦与平原日常</div>
-        <h2>玉礼器与古蜀烟火：从祭山线刻到陶猪微笑</h2>
-        <div class="chapter-meta">一号馆主线 · 中原玉礼南传与成都平原的生活肌理</div>
+        <div class="chapter-kicker">CHAPTER 01</div>
+        <h2>玉礼与烟火</h2>
+        <div class="chapter-meta">一号展区主线 · 从祭山线刻玉礼器到成都平原的红陶日常</div>
       </div>
 
-      <p class="prose reveal">走进新馆，最先迎面而来的不是巨型青铜神像，而是玉礼器与陶器。玉牙璋与玉戈一眼就能看出中原夏商礼制的影子，古蜀人引入后又把自己的山川仪式刻进玉面；转过展柜，高柄陶豆、鸟头勺把、微笑陶人与撞脸游戏角色的陶猪，则瞬间卸下了神权压迫感，显露出平原聚落真实的烟火气。</p>
+      <p class="prose reveal">走进新馆，最先迎面而来的不是巨型青铜神像，而是玉礼器与陶器。玉牙璋与玉戈一眼就能看出中原夏商礼制的影子，古蜀人引入后又把自己的山川仪式刻进玉面；转过展柜，高柄陶豆、鸟头勺把、微笑陶人与萌系红陶动物，则瞬间卸下了神权压迫感，显露出平原聚落真实的烟火气。</p>
+
+      <!-- 镇馆门面 C 位：祭山图玉边璋（54.5cm 禁止出境国宝，全高竖幅不裁切） -->
+      <div class="split-spotlight reveal">
+        <figure class="exhibit-card spotlight-portrait" data-lightbox data-code="镇馆 01 · 祭山图玉边璋">
+          <div class="photo-frame">
+            <img src="assets/images/02-jishan-jade-zhang.webp" alt="三星堆二号坑祭山图玉边璋全貌" loading="lazy" decoding="async">
+            <span class="photo-badge">禁止出境 · 54.5 厘米</span>
+          </div>
+          <figcaption>
+            <div class="cap-meta">二号祭祀坑 · 黑色玉石经火焚局部泛白 · 商代唯一完整叙事祭祀玉雕</div>
+          </figcaption>
+        </figure>
+
+        <div class="spotlight-text photo-card-bg">
+          <img class="card-bg-img" src="assets/images/bg-01-pottery-hall.webp" alt="" aria-hidden="true" loading="lazy">
+          <span class="spotlight-kicker">镇馆 01</span>
+          <h3>祭山图玉边璋</h3>
+          <p>玉边璋修长纤薄，正反两面皆以极细阴刻线刻出上下镜像对称的两组《祭山图》（全器共 4 组）。三千年前尚无金属刻刀，全凭石英、玛瑙硬石在坚玉上刻出五层祭祀脚本：</p>
+          <ul class="spotlight-points">
+            <li><strong>第 1 层·站立主祭三人</strong>：头戴平顶冠、佩铃铛耳饰，抱拳外撇足站立，为主持大典的古蜀王者与大祭司。</li>
+            <li><strong>第 2 层·上组神山与载魂舟</strong>：双峰并峙、山顶圆日配云气纹，两山间刻船形「载魂之舟」往来天地。</li>
+            <li><strong>第 3 层·云雷纹分隔带</strong>：以连续回旋云气分隔天界与人间。</li>
+            <li><strong>第 4–5 层·巫祝跪拜与献玉献牙</strong>：三位戴圆顶帽的巫祝虔诚跪拜，下方双山外侧各竖插一枚牙璋、山间献上象牙，印证《周礼》「以璋祀山川」。</li>
+          </ul>
+        </div>
+      </div>
 
       <div class="exhibit-grid">
         <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-01 · 玉牙璋">
-          <div class="photo-frame">
-            <img class="crop-mid" src="assets/images/01-jade-yazhang.webp" alt="三星堆玉牙璋实拍" loading="lazy" decoding="async">
-            <span class="photo-badge">玉礼器 · V 形分叉（点开看竖图）</span>
+          <div class="photo-frame showcase">
+            <img src="assets/images/01-jade-yazhang.webp" alt="三星堆玉牙璋实拍" loading="lazy" decoding="async">
+            <span class="photo-badge">玉礼器 · V 形分叉</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">玉牙璋（蜀式牙璋）</h4>
+            <h4 class="cap-title">玉牙璋</h4>
             <div class="cap-meta">商代 · 祭祀山川礼器 · 顶端 V 形叉口</div>
             <p class="cap-desc">牙璋最早起源于中原二里头文化，传入成都平原后演变为两侧带扉棱、顶端开 V 形叉口的蜀式礼器——不是实战兵器，而是象征王权与祭山权力的信物。</p>
           </figcaption>
         </figure>
 
-        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-02 · 祭山图玉边璋">
-          <div class="photo-frame">
-            <img class="crop-mid" src="assets/images/02-jishan-jade-zhang.webp" alt="三星堆二号坑祭山图玉边璋" loading="lazy" decoding="async">
-            <span class="photo-badge">禁止出境 · 五层阴刻（点开看竖图）</span>
-          </div>
-          <figcaption>
-            <h4 class="cap-title">祭山图玉边璋</h4>
-            <div class="cap-meta">二号祭祀坑 · 长 54.5 厘米 · 正反两面四组对称线刻</div>
-            <p class="cap-desc">黑色玉石经火焚局部泛白，两面以极细阴刻线描绘完整祭山连环画：上层三位戴平顶冠的站立主祭 → 神山日月与载魂舟 → 云雷纹分隔带 → 三位跪拜巫祝 → 山侧竖插牙璋、山间献象牙。</p>
-          </figcaption>
-        </figure>
-
-        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-03 · 玉戈">
-          <div class="photo-frame">
-            <img class="crop-mid" src="assets/images/03-jade-ge.webp" alt="三星堆祭祀玉戈" loading="lazy" decoding="async">
-            <span class="photo-badge">玉礼器 · 单尖形制（点开看竖图）</span>
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-02 · 玉戈">
+          <div class="photo-frame showcase">
+            <img src="assets/images/03-jade-ge.webp" alt="三星堆祭祀玉戈" loading="lazy" decoding="async">
+            <span class="photo-badge">玉礼器 · 单尖形制</span>
           </div>
           <figcaption>
             <h4 class="cap-title">玉戈</h4>
@@ -685,22 +862,22 @@
           </figcaption>
         </figure>
 
-        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-04 · 尖底陶尊形器">
-          <div class="photo-frame">
-            <img class="crop-upper" src="assets/images/04-pointed-zun.webp" alt="三星堆倒立尖底陶尊形器" loading="lazy" decoding="async">
-            <span class="photo-badge">陶器 · 尖底支架（点开看竖图）</span>
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-03 · 尖底陶尊形器">
+          <div class="photo-frame showcase">
+            <img src="assets/images/04-pointed-zun.webp" alt="三星堆倒立尖底陶尊形器" loading="lazy" decoding="async">
+            <span class="photo-badge">陶器 · 尖底支架</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">尖底陶尊（俗称「倒立陶尊」）</h4>
+            <h4 class="cap-title">尖底陶尊</h4>
             <div class="cap-meta">三星堆文化鼎盛期 · 喇叭口与细长中空尖底</div>
             <p class="cap-desc">第一眼总让人怀疑是不是放反了——它借用中原商代铜尊的轮廓，却以陶器改造成无法平放的尖底结构，必须依托支架稳立，推测用于祭祀盛酒献礼。</p>
           </figcaption>
         </figure>
 
-        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-05 · 陶高柄豆">
-          <div class="photo-frame">
-            <img class="crop-mid" src="assets/images/05-high-stem-dou.webp" alt="三星堆陶高柄豆" loading="lazy" decoding="async">
-            <span class="photo-badge">陶器 · 超高细柄（点开看竖图）</span>
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-04 · 陶高柄豆">
+          <div class="photo-frame showcase">
+            <img src="assets/images/05-high-stem-dou.webp" alt="三星堆陶高柄豆" loading="lazy" decoding="async">
+            <span class="photo-badge">陶器 · 超高细柄</span>
           </div>
           <figcaption>
             <h4 class="cap-title">陶高柄豆</h4>
@@ -709,7 +886,7 @@
           </figcaption>
         </figure>
 
-        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-06 · 陶鸟头勺把">
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-05 · 陶鸟头勺把">
           <div class="photo-frame">
             <img src="assets/images/06-bird-ladle-handle.webp" alt="三星堆陶鸟头勺把特写" loading="lazy" decoding="async">
             <span class="photo-badge">现场抓包 · 像一种手把</span>
@@ -721,10 +898,10 @@
           </figcaption>
         </figure>
 
-        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-07 · 微笑陶人">
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-06 · 微笑陶人">
           <div class="photo-frame">
-            <img class="crop-upper" src="assets/images/07-smiling-pottery-man.webp" alt="三星堆泥质微笑陶人" loading="lazy" decoding="async">
-            <span class="photo-badge">写实凡人 · 褪去神性（点开看竖图）</span>
+            <img style="object-position:50% 28%" src="assets/images/07-smiling-pottery-man.webp" alt="三星堆泥质微笑陶人" loading="lazy" decoding="async">
+            <span class="photo-badge">写实凡人 · 褪去神性</span>
           </div>
           <figcaption>
             <h4 class="cap-title">微笑陶人</h4>
@@ -733,7 +910,7 @@
           </figcaption>
         </figure>
 
-        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-08 · 陶猪">
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-07 · 红陶猪">
           <div class="photo-frame">
             <img src="assets/images/08-pottery-pig.webp" alt="三星堆文化广汉联合遗址陶猪" loading="lazy" decoding="async">
             <span class="photo-badge">平民聚落 · 驯化家猪</span>
@@ -744,18 +921,56 @@
             <p class="cap-desc">圆脸豆眼、三孔翘鼻、嘴角微扬，极像现代动画角色。它出土于三星堆文化普通聚落而非祭祀坑，证明当时家猪饲养已成日常，神权王都的底座正是富庶的农耕平原。</p>
           </figcaption>
         </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-08 · 红陶小鸟">
+          <div class="photo-frame">
+            <img src="assets/images/08b-pottery-bird.webp" alt="三星堆文化红陶小鸟塑像" loading="lazy" decoding="async">
+            <span class="photo-badge">平民聚落 · 古蜀鸟崇拜</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">红陶小鸟</h4>
+            <div class="cap-meta">商代 · 泥质红陶塑像 · 与红陶猪同展柜</div>
+            <p class="cap-desc">与高悬神树的青铜金乌遥相呼应——在普通百姓的陶土捏塑里，鸟同样是随处可见的亲切意象，昂首翘尾、线条质朴可爱。</p>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
     <!-- ==================== 第二章：群像王都与黄金神权 ==================== -->
     <section class="chapter ch-andes" id="kings-gold">
       <div class="chapter-head reveal">
-        <div class="chapter-kicker">CHAPTER 02 · 巍然王都与神权秩序</div>
-        <h2>群像王都与黄金神权：头像族群、大立人与金杖</h2>
-        <div class="chapter-meta">辫发与笄发的身份密码 · 2.62 米大立人雕刻全拆解 · 黄金太阳信仰</div>
+        <div class="chapter-kicker">CHAPTER 02</div>
+        <h2>群像与黄金</h2>
+        <div class="chapter-meta">二号展区主线 · 头像族群等级、2.62 米大立人与黄金权杖</div>
       </div>
 
-      <p class="prose reveal">步入《巍然王都》，视觉立刻被成排陈列的青铜人头像接管。站定细看便会发现：<strong>每一张脸竟都各有差异，且数量极多</strong>。这不是工匠手艺不稳定，而是一套精密的古蜀联盟政治结构——哪类人管世俗部族，哪类人司神权祭祀，谁配覆上薄如蝉翼的黄金面罩，全都写在发型、冠饰与材质里。</p>
+      <p class="prose reveal">步入《巍然王都》，视觉立刻被成排陈列的青铜人头像与凌空拔起的青铜大立人接管。站定细看便会发现：<strong>每一张脸竟都各有差异，且数量极多</strong>。这不是工匠手艺不稳定，而是一套精密的古蜀联盟政治结构——哪类人管世俗部族，哪类人司神权祭祀，谁配覆上薄如蝉翼的黄金面罩，全都写在发型、冠饰与材质里。</p>
+
+      <!-- 镇馆门面 C 位：青铜大立人完整全身立像 -->
+      <div class="split-spotlight reveal">
+        <figure class="exhibit-card spotlight-portrait" data-lightbox data-code="镇馆 02 · 青铜大立人像">
+          <div class="photo-frame">
+            <img src="assets/images/13a-great-standing-full.webp" alt="三星堆青铜大立人像完整全身立像" loading="lazy" decoding="async">
+            <span class="photo-badge">通高 2.62 米 · 全身像</span>
+          </div>
+          <figcaption>
+            <div class="cap-meta">二号祭祀坑 · 现存全世界最高完整古代青铜人像 · 重约 180 公斤</div>
+          </figcaption>
+        </figure>
+
+        <div class="spotlight-text photo-card-bg">
+          <img class="card-bg-img" src="assets/images/bg-02-heads-silhouette.webp" alt="" aria-hidden="true" loading="lazy">
+          <span class="spotlight-kicker">镇馆 02</span>
+          <h3>青铜大立人像</h3>
+          <p>前面成排的青铜人头像代表古蜀联盟各部族先祖，而眼前这尊 <strong>2.62 米高的青铜大立人</strong>，则是统领全部部族、集王权与大祭司神权于一身的最高统治者。整尊分段范铸空心拼接，全身纹饰皆为铸出浮雕：</p>
+          <ul class="spotlight-points">
+            <li><strong>回纹高冠与修长身形</strong>：头戴筒形回纹高冠，斜长阔目与头像体系一脉相承，身躯比例刻意拉长以营造威严仪式感。</li>
+            <li><strong>中空环形双手（最大谜团）</strong>：双臂抬起、双手上下错位呈环握状，原本握持的象牙、玉琮或权杖已朽失无存。</li>
+            <li><strong>三层华服与燕尾长摆</strong>：外层半臂满铸四组对称蟠龙、神鸟与目纹，中层窄袖，内层后摆垂作燕尾。</li>
+            <li><strong>赤足佩镯与双层兽首基座</strong>：赤脚戴足镯以示直通大地，下承四连体兽首托台与四方部族头像（细节见下方两张特写卡）。</li>
+          </ul>
+        </div>
+      </div>
 
       <div class="exhibit-grid">
         <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-01 · 青铜人头像群像">
@@ -772,11 +987,11 @@
 
         <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-02 · 辫发青铜人头像背面">
           <div class="photo-frame">
-            <img class="crop-upper" src="assets/images/10-head-braid-back.webp" alt="辫发青铜人头像脑后长辫特写" loading="lazy" decoding="async">
-            <span class="photo-badge">辫发主流 · 世俗部族（点开看竖图）</span>
+            <img style="object-position:50% 48%" src="assets/images/10-head-braid-back.webp" alt="辫发青铜人头像脑后长辫特写" loading="lazy" decoding="async">
+            <span class="photo-badge">辫发主流 · 世俗部族</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">辫发青铜人头像（脑后长辫）</h4>
+            <h4 class="cap-title">辫发头像背面</h4>
             <div class="cap-meta">平顶无冠 · 脑后垂单条长辫 · 展厅数量最多</div>
             <p class="cap-desc">绕到脑后才看清辨认门道：平顶、脑后编垂长辫的一类在头像群里占比最大，脸型多宽厚硬朗，学界普遍推测其代表掌管军事、行政与生产的世俗部族首领。</p>
           </figcaption>
@@ -784,8 +999,8 @@
 
         <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-03 · 笄发冠饰青铜人头像">
           <div class="photo-frame">
-            <img class="crop-upper" src="assets/images/11-head-hairpin-wing.webp" alt="笄发侧翼冠饰青铜人头像" loading="lazy" decoding="async">
-            <span class="photo-badge">笄发少数 · 神权祭司（点开看竖图）</span>
+            <img style="object-position:50% 24%" src="assets/images/11-head-hairpin-wing.webp" alt="笄发侧翼冠饰青铜人头像" loading="lazy" decoding="async">
+            <span class="photo-badge">笄发少数 · 神权祭司</span>
           </div>
           <figcaption>
             <h4 class="cap-title">笄发冠饰青铜人头像</h4>
@@ -796,8 +1011,8 @@
 
         <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-04 · 戴金面罩青铜人头像">
           <div class="photo-frame">
-            <img class="crop-upper" src="assets/images/12-gold-masked-head.webp" alt="戴金面罩青铜人头像" loading="lazy" decoding="async">
-            <span class="photo-badge">至高等级 · 贴覆金箔（点开看竖图）</span>
+            <img style="object-position:50% 34%" src="assets/images/12-gold-masked-head.webp" alt="戴金面罩青铜人头像" loading="lazy" decoding="async">
+            <span class="photo-badge">至高等级 · 贴覆金箔</span>
           </div>
           <figcaption>
             <h4 class="cap-title">戴金面罩青铜人头像</h4>
@@ -806,25 +1021,25 @@
           </figcaption>
         </figure>
 
-        <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-05 · 青铜大立人像">
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-05 · 大立人华服与手势特写">
           <div class="photo-frame">
-            <img class="crop-upper" src="assets/images/13-great-standing-figure.webp" alt="三星堆青铜大立人像上半身与手势" loading="lazy" decoding="async">
-            <span class="photo-badge">镇馆之宝 · 通高 2.62 米（点开看竖图）</span>
+            <img style="object-position:50% 22%" src="assets/images/13-great-standing-figure.webp" alt="三星堆青铜大立人像上半身华服与手势特写" loading="lazy" decoding="async">
+            <span class="photo-badge">雕刻放大镜 · 华服与环握</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">青铜大立人像（冠饰与三层华服）</h4>
-            <div class="cap-meta">二号祭祀坑 · 集王权与神权于一身的最高统治者</div>
-            <p class="cap-desc">头戴回纹高冠，身披三层繁复礼服——外层半臂以浮雕铸出四组对称蟠龙、神鸟与目纹，宛如穿在身上的宇宙图谱；中空环形双手上下错位，原本握持的象牙或玉琮已朽失成谜。</p>
+            <h4 class="cap-title">大立人华服与双手</h4>
+            <div class="cap-meta">外层半臂龙鸟目纹 · 中空双手上下错位</div>
+            <p class="cap-desc">拉近镜头细看胸臂雕刻：外衣半臂以繁复回纹与蟠龙纹分区对称排布，考古推测原型为高阶丝绸锦绣；中空环形手势究竟握持何物，至今仍是三星堆最迷人的悬案。</p>
           </figcaption>
         </figure>
 
         <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-06 · 大立人赤足与双层基座">
           <div class="photo-frame">
-            <img class="crop-mid" src="assets/images/14-great-figure-base.webp" alt="青铜大立人赤足足镯与兽首双层基座" loading="lazy" decoding="async">
-            <span class="photo-badge">细节拆解 · 兽首与四部族（点开看竖图）</span>
+            <img style="object-position:50% 78%" src="assets/images/14-great-figure-base.webp" alt="青铜大立人赤足足镯与兽首双层基座" loading="lazy" decoding="async">
+            <span class="photo-badge">雕刻放大镜 · 兽首与四部族</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">大立人赤足与双层基座</h4>
+            <h4 class="cap-title">大立人赤足与基座</h4>
             <div class="cap-meta">燕尾长摆 · 赤足足镯 · 兽首托台与四方人头</div>
             <p class="cap-desc">低头细看最易忽略的雕刻密码：内衣后摆垂作燕尾，双足赤脚佩镯以示直通大地；上层四连体兽首托举王者，下层方台侧面环刻四方部族头像，寓意群部归附。</p>
           </figcaption>
@@ -858,13 +1073,13 @@
       <div class="curiosity-grid reveal">
         <div class="curiosity-item photo-card-bg">
           <img class="card-bg-img" src="assets/images/bg-02-heads-silhouette.webp" alt="" aria-hidden="true" loading="lazy">
-          <h4 class="curiosity-q">青铜头像群的快速辨认口诀</h4>
+          <h4 class="curiosity-q">头像群辨认门道</h4>
           <p class="curiosity-a"><strong>看发型分族群，看金箔与头冠分等级</strong>：脑后垂长辫的是数量庞大的世俗部族首领，盘束插笄的是专职通神的少数祭司，外贴金面罩的则是神庙里的至高先祖；每一张脸的细微差异，既来自不同部族的祖先谱系，也来自数代工匠的手工泥范。</p>
         </div>
 
         <div class="curiosity-item photo-card-bg">
           <img class="card-bg-img" src="assets/images/bg-04-gold-masks-wall.webp" alt="" aria-hidden="true" loading="lazy">
-          <h4 class="curiosity-q">古蜀为何如此偏爱黄金？</h4>
+          <h4 class="curiosity-q">古蜀为何偏爱黄金</h4>
           <p class="curiosity-a">同时代中原殷商尚铜尚玉、黄金极少，但三星堆与后来的金沙却大量使用金杖、金面具与金鸟饰。成都平原上游河谷盛产天然砂金，古蜀工匠无须深井冶金，仅凭淘洗与反复锤揲便将金箔打至薄于纸张，以永不褪色的金光礼赞太阳。</p>
         </div>
       </div>
@@ -873,18 +1088,44 @@
     <!-- ==================== 第三章：神坛、神兽与跨坑复原 ==================== -->
     <section class="chapter ch-maya" id="altars">
       <div class="chapter-head reveal">
-        <div class="chapter-kicker">CHAPTER 03 · 立体祭祀宇宙</div>
-        <h2>神坛、神兽与跨坑复原：三千年前砸碎的立体神庙</h2>
-        <div class="chapter-meta">三、四、八号新坑重器 · 三维扫描跨坑拼合 · 一次现场肉眼纠偏</div>
+        <div class="chapter-kicker">CHAPTER 03</div>
+        <h2>神坛与复原</h2>
+        <div class="chapter-meta">三、四、八号新坑重器 · 跨坑拼合立体神庙与现场肉眼纠偏</div>
       </div>
 
       <p class="prose reveal">新发掘的三至八号祭祀坑彻底改写了三星堆的叙事：过去人们只能看到散落的头像与碎片，如今借三维扫描与跨坑拼对，那些三千年前在闭坑仪式上被人为打碎、分埋进不同土坑的青铜构件重新合体——神兽驮着顶尊巫祝、四人抬辇承托三界神坛，一整套立体的古蜀祭祀现场跃然眼前。</p>
 
+      <!-- 镇馆门面 C 位：八号坑青铜神坛研究性复原全景 -->
+      <div class="split-spotlight reveal">
+        <figure class="exhibit-card spotlight-portrait" data-lightbox data-code="镇馆 03 · 八号坑青铜神坛">
+          <div class="photo-frame">
+            <img src="assets/images/23a-bronze-altar-full.webp" alt="三星堆八号坑青铜神坛研究性复原全景" loading="lazy" decoding="async">
+            <span class="photo-badge">跨坑拼合 · 三界全景</span>
+          </div>
+          <figcaption>
+            <div class="cap-meta">八号坑为主、跨 2/3/8 号坑拼合 · 三星堆结构最繁复的青铜群雕</div>
+          </figcaption>
+        </figure>
+
+        <div class="spotlight-text photo-card-bg">
+          <img class="card-bg-img" src="assets/images/bg-05-bronze-vessels.webp" alt="" aria-hidden="true" loading="lazy">
+          <span class="spotlight-kicker">镇馆 03</span>
+          <h3>八号坑青铜神坛</h3>
+          <p>出土时碎成上千片残件，不同构件散落在 2、3、8 号多个祭祀坑里，靠三维模型比对才拼回这座通天模型。自下而上四层，把古蜀的宇宙观与祭祀礼制压进一座立体青铜建筑：</p>
+          <ul class="spotlight-points">
+            <li><strong>底层·人间祭典</strong>：镂空大地台座之上，四名大力士抬架、祭司与侍从共十三尊小人分工肃立。</li>
+            <li><strong>中层·通灵神兽</strong>：一对昂角神兽承托上层，作为沟通凡界与神界的坐骑与媒介。</li>
+            <li><strong>三层·山形神台</strong>：山形平台象征天地交汇的神山，承上启下。</li>
+            <li><strong>顶层·盝顶神殿</strong>：方形微型神庙四面立着微缩祭司，既象征天界居所，也罕见定格了三千年前古蜀神庙的建筑形制（基座与神殿特写见下方）。</li>
+          </ul>
+        </div>
+      </div>
+
       <div class="exhibit-grid">
         <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-01 · 青铜扭头跪坐人像">
           <div class="photo-frame">
-            <img class="crop-upper" src="assets/images/17-twisted-head-kneeling.webp" alt="三星堆四号坑青铜扭头跪坐人像" loading="lazy" decoding="async">
-            <span class="photo-badge">四号坑 · 高耸束发（点开看竖图）</span>
+            <img style="object-position:50% 48%" src="assets/images/17-twisted-head-kneeling.webp" alt="三星堆四号坑青铜扭头跪坐人像" loading="lazy" decoding="async">
+            <span class="photo-badge">四号坑 · 高耸束发</span>
           </div>
           <figcaption>
             <h4 class="cap-title">青铜扭头跪坐人像</h4>
@@ -899,7 +1140,7 @@
             <span class="photo-badge">现场纠偏 · 反缚战俘石像</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">石跪坐人像（反缚双手）</h4>
+            <h4 class="cap-title">反缚石跪坐人像</h4>
             <div class="cap-meta">石雕跪像 · 赤身低首 · 双手反绑身后</div>
             <p class="cap-desc">展厅里盯着这三尊石像时，你脱口而出<strong>「看起来像是俘虏或奴隶」</strong>。当时豆包误认成青铜扭头跪像还反驳了你，但核对相机实拍——你的眼睛完全准确：这正是赤身反缚、学界普遍推测为战俘或祭祀人牲的石跪人像。</p>
           </figcaption>
@@ -907,8 +1148,8 @@
 
         <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-03 · 青铜竖披发人像">
           <div class="photo-frame">
-            <img class="crop-upper" src="assets/images/19-muscular-standing-man.webp" alt="三星堆三号坑青铜竖披发人像" loading="lazy" decoding="async">
-            <span class="photo-badge">三号坑 · 肌肉纹身（点开看竖图）</span>
+            <img style="object-position:50% 32%" src="assets/images/19-muscular-standing-man.webp" alt="三星堆三号坑青铜竖披发人像" loading="lazy" decoding="async">
+            <span class="photo-badge">三号坑 · 肌肉纹身</span>
           </div>
           <figcaption>
             <h4 class="cap-title">青铜竖披发人像</h4>
@@ -931,8 +1172,8 @@
 
         <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-05 · 青铜爬龙器盖">
           <div class="photo-frame">
-            <img class="crop-mid" src="assets/images/21-dragon-lid-beast.webp" alt="三星堆八号坑青铜神兽爬龙器盖" loading="lazy" decoding="async">
-            <span class="photo-badge">八号坑 · 神兽与小人（点开看竖图）</span>
+            <img style="object-position:50% 42%" src="assets/images/21-dragon-lid-beast.webp" alt="三星堆八号坑青铜神兽爬龙器盖" loading="lazy" decoding="async">
+            <span class="photo-badge">八号坑 · 神兽与小人</span>
           </div>
           <figcaption>
             <h4 class="cap-title">青铜神兽器盖</h4>
@@ -942,9 +1183,9 @@
         </figure>
 
         <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-06 · 骑兽顶尊跪坐人像">
-          <div class="photo-frame">
-            <img class="crop-mid" src="assets/images/22-beast-carrying-zun.webp" alt="三星堆跨坑拼合骑兽顶尊跪坐人像" loading="lazy" decoding="async">
-            <span class="photo-badge">跨坑合体 · 2+3+8 号坑（点开看竖图）</span>
+          <div class="photo-frame showcase">
+            <img src="assets/images/22-beast-carrying-zun.webp" alt="三星堆跨坑拼合骑兽顶尊跪坐人像" loading="lazy" decoding="async">
+            <span class="photo-badge">跨坑合体 · 2+3+8 号坑</span>
           </div>
           <figcaption>
             <h4 class="cap-title">铜兽驮跪坐人顶尊铜像</h4>
@@ -955,13 +1196,13 @@
 
         <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-07 · 青铜神坛基座">
           <div class="photo-frame">
-            <img class="crop-mid" src="assets/images/23-bronze-altar-base.webp" alt="三星堆八号坑青铜神坛基座四人抬辇" loading="lazy" decoding="async">
-            <span class="photo-badge">人间祭典 · 四人抬辇（点开看竖图）</span>
+            <img style="object-position:50% 26%" src="assets/images/23-bronze-altar-base.webp" alt="三星堆八号坑青铜神坛基座四人抬辇" loading="lazy" decoding="async">
+            <span class="photo-badge">人间祭典 · 四人抬辇</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">青铜神坛基座（四人抬辇）</h4>
+            <h4 class="cap-title">神坛基座四人抬辇</h4>
             <div class="cap-meta">八号祭祀坑 · 镂空大地台座 · 十三尊微型祭司与力士</div>
-            <p class="cap-desc">整套青铜神坛的人间底层：四名大力士分立台角合力抬架，四边高冠祭司端坐，四角侍从跪持礼器，正中主祭领衔——把一场宏大祭典定格为青铜群雕。</p>
+            <p class="cap-desc">拉近看整套青铜神坛的人间底层：四名大力士分立台角合力抬架，四边高冠祭司端坐，四角侍从跪持礼器，正中主祭领衔——把一场宏大祭典定格为青铜群雕。</p>
           </figcaption>
         </figure>
 
@@ -971,9 +1212,9 @@
             <span class="photo-badge">天界之顶 · 盝顶神庙模型</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">青铜神坛顶层盝顶神殿</h4>
-            <div class="cap-meta">三界宇宙微缩模型 · 人间 → 神兽 → 神山 → 神殿</div>
-            <p class="cap-desc">从抬辇力士、通灵神兽与神山一路攀升，顶端是一座四面立着微缩人像的方形盝顶神庙——不仅是天界居所的象征，更罕见留存了三千年前古蜀神庙的建筑形制。</p>
+            <h4 class="cap-title">神坛顶层盝顶神殿</h4>
+            <div class="cap-meta">三界宇宙微缩模型 · 方形盝顶屋面与立人队列</div>
+            <p class="cap-desc">放大看顶层神殿细节：坡面盝顶之下四面整齐排立微缩人像，不仅是天界神灵居所的象征，更罕见留存了三千年前古蜀木构神庙的建筑形制。</p>
           </figcaption>
         </figure>
       </div>
@@ -982,12 +1223,37 @@
     <!-- ==================== 第四章：纵目面具与通天神树 ==================== -->
     <section class="chapter ch-teotihuacan" id="masks-trees">
       <div class="chapter-head reveal">
-        <div class="chapter-kicker">CHAPTER 04 · 天地人神</div>
-        <h2>纵目面具与通天神树：古蜀的视觉巅峰与工程结构</h2>
-        <div class="chapter-meta">二楼核心展厅 · 方孔插饰推理 · 背面合范工艺 · 3.96 米扶桑神树</div>
+        <div class="chapter-kicker">CHAPTER 04</div>
+        <h2>面具与神树</h2>
+        <div class="chapter-meta">二楼第三展区 · 纵目方孔推理、背面合范工艺与 3.96 米扶桑神树</div>
       </div>
 
       <p class="prose reveal">走上二楼《天地人神》，整座展厅像一座压低灯光的远古神殿。面对宽逾一米三的巨型面具和近四米高的青铜神树，你没有停留在猎奇惊叹，而是连着抛出一串工程师式追问：<strong>这么大的面具究竟怎么固定？额头方孔是不是插了龙形额饰？绕到背面看是什么结构？四米神树祭祀时立在哪里？</strong></p>
+
+      <!-- 镇馆门面 C 位：一号青铜神树 3.96 米完整全景 -->
+      <div class="split-spotlight reveal">
+        <figure class="exhibit-card spotlight-portrait" data-lightbox data-code="镇馆 04 · 一号青铜神树">
+          <div class="photo-frame">
+            <img src="assets/images/31-sacred-tree-no1.webp" alt="三星堆二号坑一号青铜神树完整全景" loading="lazy" decoding="async">
+            <span class="photo-badge">禁止出境 · 残高 3.96 米</span>
+          </div>
+          <figcaption>
+            <div class="cap-meta">二号祭祀坑 · 现存中国古代最高单件青铜器 · 观众剪影衬出近四米尺度</div>
+          </figcaption>
+        </figure>
+
+        <div class="spotlight-text photo-card-bg">
+          <img class="card-bg-img" src="assets/images/bg-06-dragon-tail.webp" alt="" aria-hidden="true" loading="lazy">
+          <span class="spotlight-kicker">镇馆 04</span>
+          <h3>一号青铜神树</h3>
+          <p>站在展柜前抬头仰望，最直接的工程疑问便是：<strong>它祭祀时究竟摆在哪里、怎么立稳，为何最后又砸碎入坑？</strong></p>
+          <ul class="spotlight-points">
+            <li><strong>祭祀位置</strong>：并非立于土坑内，而是安放在<strong>神庙（祭祀大殿）祭坛高台正中央</strong>，与青铜大立人、纵目面具共同构成宇宙轴心；祭祀坑只是典礼结束后的「送神埋藏坑」。</li>
+            <li><strong>落地结构</strong>：底部为穹窿三面神山铸座与底圈（细节对照下方二号神树底座），分段榫卯组装后可直接直立落地，无需外部支架。</li>
+            <li><strong>三层九枝与神龙</strong>：主干分三层、每层三枝共栖九只太阳神鸟（树顶原应有第十鸟已残失），一条神龙缘干盘旋向下，呼应《山海经》扶桑十日神话。</li>
+          </ul>
+        </div>
+      </div>
 
       <div class="exhibit-grid">
         <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-01 · 巨型青铜纵目面具">
@@ -1003,9 +1269,9 @@
         </figure>
 
         <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-02 · 戴冠青铜纵目面具">
-          <div class="photo-frame">
-            <img class="crop-mid" src="assets/images/26-crowned-protruding-mask.webp" alt="三星堆二号坑戴冠青铜纵目面具" loading="lazy" decoding="async">
-            <span class="photo-badge">完整范本 · 额铸夔龙（点开看竖图）</span>
+          <div class="photo-frame showcase">
+            <img src="assets/images/26-crowned-protruding-mask.webp" alt="三星堆二号坑戴冠青铜纵目面具" loading="lazy" decoding="async">
+            <span class="photo-badge">完整范本 · 额铸夔龙</span>
           </div>
           <figcaption>
             <h4 class="cap-title">青铜戴冠纵目面具</h4>
@@ -1032,7 +1298,7 @@
             <span class="photo-badge">背面实拍 · 合范薄壳结构</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">青铜人面具（背面空腔与穿孔）</h4>
+            <h4 class="cap-title">青铜人面具背面</h4>
             <div class="cap-meta">外范内芯合范铸造 · 减重薄壳 · 边缘固定绳孔</div>
             <p class="cap-desc">你专门绕到展柜背后拍下这一面：正面高耸的眉眼鼻梁在背面化作清晰的凹陷空腔，壁厚极薄以省铜减重，边缘留有穿绳固定孔，背面不做任何修饰——直白证明它只朝向朝拜者，背后紧贴神庙木支架。</p>
           </figcaption>
@@ -1051,33 +1317,21 @@
         </figure>
 
         <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-06 · 青铜龙柱形器">
-          <div class="photo-frame">
-            <img class="crop-mid" src="assets/images/30-dragon-pillar.webp" alt="三星堆一号坑青铜龙柱形器" loading="lazy" decoding="async">
-            <span class="photo-badge">真品外借 · 锥形加龙头（点开看竖图）</span>
+          <div class="photo-frame showcase">
+            <img src="assets/images/30-dragon-pillar.webp" alt="三星堆一号坑青铜龙柱形器" loading="lazy" decoding="async">
+            <span class="photo-badge">真品外借 · 锥形加龙头</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">青铜龙柱形器（爬龙权杖）</h4>
+            <h4 class="cap-title">青铜龙柱形器</h4>
             <div class="cap-meta">一号祭祀坑 · 馆内为复制品 · 柱顶盘龙</div>
             <p class="cap-desc">另一处你现场纠偏豆包的器物——「像一个锥形加一个龙头，真品外借中」。中空长筒顶端伏着一只昂角张口的小龙，推测原本套在木杆顶部作巫王权杖，或充当神树通天构件。</p>
           </figcaption>
         </figure>
 
-        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-07 · 一号青铜神树">
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-07 · 二号青铜神树底座">
           <div class="photo-frame">
-            <img class="crop-upper" src="assets/images/31-sacred-tree-no1.webp" alt="三星堆二号坑一号青铜神树全景" loading="lazy" decoding="async">
-            <span class="photo-badge">禁止出境 · 残高 3.96 米（点开看竖图）</span>
-          </div>
-          <figcaption>
-            <h4 class="cap-title">一号青铜神树</h4>
-            <div class="cap-meta">二号祭祀坑 · 三层九枝栖九鸟 · 一龙缘干而下</div>
-            <p class="cap-desc">现存中国古代最高单件青铜器。对应你追问的安放方式：祭祀时它并非立于坑内，而是以三面神山底座<strong>直立安放于神庙祭坛中央</strong>作天地轴心，待大典终结后方才打碎、焚烧、埋入祭祀坑归还神界。</p>
-          </figcaption>
-        </figure>
-
-        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-08 · 二号青铜神树底座">
-          <div class="photo-frame">
-            <img class="crop-mid" src="assets/images/32-sacred-tree-no2-base.webp" alt="三星堆二号青铜神树三面底座" loading="lazy" decoding="async">
-            <span class="photo-badge">落地结构 · 三面神山座（点开看竖图）</span>
+            <img style="object-position:50% 62%" src="assets/images/32-sacred-tree-no2-base.webp" alt="三星堆二号青铜神树三面底座" loading="lazy" decoding="async">
+            <span class="photo-badge">落地结构 · 三面神山座</span>
           </div>
           <figcaption>
             <h4 class="cap-title">二号青铜神树底座</h4>
@@ -1086,10 +1340,10 @@
           </figcaption>
         </figure>
 
-        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-09 · 青铜太阳形器">
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-08 · 青铜太阳形器">
           <div class="photo-frame">
-            <img class="crop-mid" src="assets/images/33-sun-wheel.webp" alt="三星堆二号坑青铜太阳形器" loading="lazy" decoding="async">
-            <span class="photo-badge">太阳崇拜 · 五道芒刺（点开看竖图）</span>
+            <img style="object-position:50% 42%" src="assets/images/33-sun-wheel.webp" alt="三星堆二号坑青铜太阳形器" loading="lazy" decoding="async">
+            <span class="photo-badge">太阳崇拜 · 五道芒刺</span>
           </div>
           <figcaption>
             <h4 class="cap-title">青铜太阳形器</h4>
@@ -1098,7 +1352,7 @@
           </figcaption>
         </figure>
 
-        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-10 · 青铜凤鸟柱头">
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-09 · 青铜凤鸟柱头">
           <div class="photo-frame">
             <img src="assets/images/34-bronze-phoenix.webp" alt="三星堆青铜凤鸟柱头" loading="lazy" decoding="async">
             <span class="photo-badge">神树构件 · 太阳神鸟</span>
@@ -1109,21 +1363,33 @@
             <p class="cap-desc">勾喙昂首、翅饰螺旋日纹、尾羽层叠舒展，下方自带筒状插座以榫接于神树或权杖之巅。在古蜀太阳神鸟信仰里，神鸟背负太阳东升西落，是穿梭三界的灵媒。</p>
           </figcaption>
         </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-10 · 带冠青铜立鸟">
+          <div class="photo-frame">
+            <img style="object-position:50% 35%" src="assets/images/34b-crowned-bronze-bird.webp" alt="三星堆八号坑带镂空高冠青铜立鸟" loading="lazy" decoding="async">
+            <span class="photo-badge">八号坑 · 镂空高冠立鸟</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">带冠青铜立鸟</h4>
+            <div class="cap-meta">八号祭祀坑 · 镂空云雷高冠与长喙 · 神树榫接构件</div>
+            <p class="cap-desc">与凤鸟柱头成对呼应：头顶华丽的镂空几何高冠，尖喙挺拔、尾羽收束，底部留有榫头插接于青铜神树枝梢，是古蜀神树群鸟体系的另一件代表作。</p>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
     <!-- ==================== 终章：六问古蜀与跨时空回响 ==================== -->
     <section class="chapter ch-epilogue" id="epilogue">
       <div class="chapter-head reveal">
-        <div class="chapter-kicker">EPILOGUE · 观展复盘与硬核追问</div>
-        <h2>六问古蜀：国力账本、材质偏差与商周对照</h2>
-        <div class="chapter-meta">从馆内数据追问到离馆四日后的深层思辨 · 跨太平洋的神树共鸣</div>
+        <div class="chapter-kicker">EPILOGUE</div>
+        <h2>六问古蜀</h2>
+        <div class="chapter-meta">铸造国力账本、材质保存偏差、商周礼乐对照与跨太平洋神树回响</div>
       </div>
 
       <!-- 核心专题卡：铸造国力账本 -->
       <div class="feature-box photo-card-bg reveal" id="ledger">
         <img class="card-bg-img" src="assets/images/bg-05-bronze-vessels.webp" alt="" aria-hidden="true" loading="lazy">
-        <h3>铸造国力账本：打造这套青铜神器集群要消耗多少国力？</h3>
+        <h3>青铜铸造国力账本</h3>
         <p>你在二楼逛完重器时直接问到了工程本质：别讲泛泛形容，<strong>给我能量化的区间——占国力百分之多少、耗时多少年、养活多少人？</strong>以下基于考古与冶金史口径的量级推算（无原始账本），恰恰能看出神权古国的组织能力边界：</p>
         <div class="ledger-grid">
           <div class="ledger-item">
@@ -1154,25 +1420,25 @@
       <div class="curiosity-grid reveal">
         <div class="curiosity-item photo-card-bg">
           <img class="card-bg-img" src="assets/images/bg-02-heads-silhouette.webp" alt="" aria-hidden="true" loading="lazy">
-          <h4 class="curiosity-q">大面具为何只有一组？只办过一次大祭吗？</h4>
+          <h4 class="curiosity-q">大面具为何只有一组</h4>
           <p class="curiosity-a">三重因素叠加：① 顶级青铜重器成本极高，会在<strong>百年尺度的多场祭祀里反复循环使用</strong>，直到一场终末告别仪式才集中打碎毁埋；② 并非每次祭祀都另起一套全新符号；③ 更关键的是，<strong>三星堆整个祭祀区目前仅发掘了一小角</strong>，地下是否还有其他批次的埋藏坑尚未可知。</p>
         </div>
 
         <div class="curiosity-item photo-card-bg">
           <img class="card-bg-img" src="assets/images/bg-03-new-museum.webp" alt="" aria-hidden="true" loading="lazy">
-          <h4 class="curiosity-q">同期古蜀与商周，为何与周公礼乐反差极大？</h4>
+          <h4 class="curiosity-q">古蜀与周公礼乐之异</h4>
           <p class="curiosity-a">三星堆祭祀坑集中埋藏在公元前 1200–前 1000 年，正值晚商至西周初年。<strong>同属华夏文化圈且有玉璋、铜尊交流，但信仰核心截然不同</strong>：中原商周以祖先宗法为本，周公制礼作乐用鼎簋数量固化人间等级，克制内敛；古蜀则以天地日月、神山飞鸟为核，直接用青铜造神灵本身，故而瑰丽奇幻。</p>
         </div>
 
         <div class="curiosity-item photo-card-bg">
           <img class="card-bg-img" src="assets/images/bg-01-pottery-hall.webp" alt="" aria-hidden="true" loading="lazy">
-          <h4 class="curiosity-q">青铜耐腐造就了“完整”？多少文明因材质消失？</h4>
+          <h4 class="curiosity-q">材质偏差与集中掩埋</h4>
           <p class="curiosity-a">四川土壤偏酸，青铜并非天然不腐——三星堆能一次性现世，核心是<strong>古蜀人刻意砸碎焚烧后集中封埋进密闭祭祀坑</strong>，而非散落风化。但你的洞察非常深刻：历史上以木器、漆器、竹简、织物为主体的同时代古国，在潮湿南方土壤里早已腐朽无痕，我们今天能看见的青铜文明，本就带着强烈的<strong>考古材质幸存者偏差</strong>。</p>
         </div>
 
         <div class="curiosity-item photo-card-bg">
           <img class="card-bg-img" src="assets/images/bg-06-dragon-tail.webp" alt="" aria-hidden="true" loading="lazy">
-          <h4 class="curiosity-q">三星堆挖到人骨了吗？古蜀人与中原人一样吗？</h4>
+          <h4 class="curiosity-q">人骨与古蜀血脉</h4>
           <p class="curiosity-a">8 座祭祀坑内多为猪、鹿等动物烧骨，人骨极稀且严重碳化；但在城址墓葬区与承接其后的金沙遗址已获古 DNA 样本：古蜀人群主体正是<strong>黄河流域南下农业人群与盆地土著的融合</strong>，同属东亚本土先民，无所谓外来或域外人种——纵目与巨耳是纯正的神话艺术夸饰，不是真实长相。</p>
         </div>
       </div>
@@ -1197,16 +1463,16 @@
             <span class="photo-badge">中原对话 · 商式尊罍</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">青铜羊首尊罍（高浮雕卷角羊首）</h4>
+            <h4 class="cap-title">青铜羊首尊罍</h4>
             <div class="cap-meta">商代晚期 · 中原与长江中游青铜礼器风格</div>
             <p class="cap-desc">饱满的卷角羊首与细密云雷兽面纹，几乎与殷商和长江中游重器如出一辙。古蜀人不仅输入中原礼尊，还敢将它径直举上巫祝头顶、驮在神兽背上，化他山礼器为己用。</p>
           </figcaption>
         </figure>
 
         <figure class="exhibit-card reveal" data-lightbox data-code="Ch5-03 · 鸟足曲身顶尊神像">
-          <div class="photo-frame">
-            <img class="crop-mid" src="assets/images/37-bird-foot-deity.webp" alt="三星堆跨坑拼合鸟足曲身顶尊神像" loading="lazy" decoding="async">
-            <span class="photo-badge">跨坑拼合 · 人鸟合体（点开看竖图）</span>
+          <div class="photo-frame showcase">
+            <img src="assets/images/37-bird-foot-deity.webp" alt="三星堆跨坑拼合鸟足曲身顶尊神像" loading="lazy" decoding="async">
+            <span class="photo-badge">跨坑拼合 · 人鸟合体</span>
           </div>
           <figcaption>
             <h4 class="cap-title">青铜鸟足曲身顶尊神像</h4>
@@ -1217,11 +1483,11 @@
 
         <figure class="exhibit-card reveal" data-lightbox data-code="Ch5-04 · 东汉青铜摇钱树">
           <div class="photo-frame">
-            <img class="crop-upper" src="assets/images/38-han-money-tree.webp" alt="三星堆新馆展出东汉青铜摇钱树" loading="lazy" decoding="async">
-            <span class="photo-badge">时代厘清 · 东汉墓葬明器（点开看竖图）</span>
+            <img style="object-position:50% 32%" src="assets/images/38-han-money-tree.webp" alt="三星堆新馆展出东汉青铜摇钱树" loading="lazy" decoding="async">
+            <span class="photo-badge">时代厘清 · 东汉墓葬明器</span>
           </div>
           <figcaption>
-            <h4 class="cap-title">东汉青铜摇钱树（馆内对照展品）</h4>
+            <h4 class="cap-title">东汉青铜摇钱树</h4>
             <div class="cap-meta">东汉 · 广汉崖墓出土 · 非商代三星堆器物</div>
             <p class="cap-desc">展线末尾陈列的青铜摇钱树与彩绘西王母陶座常被误认作商代神树，实则晚出一千余年，属汉代墓室升仙求财明器——但树枝层叠、神人栖枝的视觉基因，仍隐约延续着巴蜀千年树崇拜。</p>
           </figcaption>
@@ -1243,7 +1509,7 @@
   <!-- ==================== FULLSCREEN LIGHTBOX ==================== -->
   <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="展品大图预览">
     <div class="lb-header">
-      <span id="lbCounter">01 / 38</span>
+      <span id="lbCounter">01 / 42</span>
       <button class="lb-close" id="lbClose" type="button" aria-label="关闭预览">×</button>
     </div>
     <div class="lb-stage">
