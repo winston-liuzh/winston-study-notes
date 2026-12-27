@@ -86,6 +86,16 @@
     lbTitle.textContent = title;
     lbCaption.textContent = [meta, desc].filter(Boolean).join(' — ');
     lbCounter.textContent = `${String(currentIdx + 1).padStart(2, '0')} / ${figures.length}${code ? ` · ${code}` : ''}`;
+
+    // Preload only the immediately following image when Lightbox is active
+    if (figures.length > 1) {
+      const nextSrc = figures[(currentIdx + 1) % figures.length].querySelector('img')?.getAttribute('src');
+      if (nextSrc) {
+        const pre = new Image();
+        pre.decoding = 'async';
+        pre.src = nextSrc;
+      }
+    }
   };
 
   const openLightbox = (idx) => {

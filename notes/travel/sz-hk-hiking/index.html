@@ -427,7 +427,7 @@
   <!-- ==================== HERO ==================== -->
   <header class="hero" id="top">
     <div class="hero-bg">
-      <img src="assets/albums/hero/01.jpg" alt="香港麦理浩径二段俯瞰碧绿半岛与翡翠海湾" fetchpriority="high">
+      <img src="assets/albums/hero/01.webp" alt="香港麦理浩径二段俯瞰碧绿半岛与翡翠海湾" fetchpriority="high">
     </div>
     <div class="hero-content">
       <div class="hero-eyebrow">温斯顿学习笔记 · 旅游笔记｜单趟攻略相册库</div>
@@ -509,25 +509,25 @@
 
       <div class="curiosity-grid">
         <div class="curiosity-item photo-card-bg">
-          <img class="card-bg-img" src="assets/albums/sz-qiniang-2025/02.jpg" alt="" aria-hidden="true" loading="lazy">
+          <img class="card-bg-img" src="assets/albums/sz-qiniang-2025/02.webp" alt="" aria-hidden="true" loading="lazy">
           <h4 class="curiosity-q">深圳大鹏公交党：E11 选站玄学</h4>
           <p class="curiosity-a">去七娘山、南澳别硬扛自驾堵车：实测 <strong>E11 深圳北发车几乎空车</strong>，体育馆上一波、留医部七成满、广岭站坐满；在「深圳北—体育馆」区间上车稳抢座位，南澳返程同样宽松不卷。</p>
         </div>
 
         <div class="curiosity-item photo-card-bg">
-          <img class="card-bg-img" src="assets/albums/hk-mclhose1-2023/01.jpg" alt="" aria-hidden="true" loading="lazy">
+          <img class="card-bg-img" src="assets/albums/hk-mclhose1-2023/01.webp" alt="" aria-hidden="true" loading="lazy">
           <h4 class="curiosity-q">香港过关、拍卡与红绿的士分工</h4>
           <p class="curiosity-a">福田口岸地铁站出闸前先刷八达通 3 港币优惠机；港铁与九巴大多支持直拍信用卡，渡轮支持支付宝交通码。打车记得：<strong>红的士可跨区，绿的士仅限新界</strong>；乡村 15 座 56K 小巴满员不站人。</p>
         </div>
 
         <div class="curiosity-item photo-card-bg">
-          <img class="card-bg-img" src="assets/albums/sz-wutong-2025/01.jpg" alt="" aria-hidden="true" loading="lazy">
+          <img class="card-bg-img" src="assets/albums/sz-wutong-2025/01.webp" alt="" aria-hidden="true" loading="lazy">
           <h4 class="curiosity-q">硬核线与夜爬的四条底线</h4>
           <p class="curiosity-a">① 爬大石头或岩壁<strong>务必背带胸/腰带的登山包</strong>，普通书包晃到怀疑人生；② 饮水 2–3L，再渴也要留半瓶给下山；③ 髌骨带护膝 + Z 字下山；④ 夏夜山顶照样冷风刺骨，冲锋衣与照地手电筒必备。</p>
         </div>
 
         <div class="curiosity-item photo-card-bg">
-          <img class="card-bg-img" src="assets/albums/sz-meilin-2021/01.jpg" alt="" aria-hidden="true" loading="lazy">
+          <img class="card-bg-img" src="assets/albums/sz-meilin-2021/01.webp" alt="" aria-hidden="true" loading="lazy">
           <h4 class="curiosity-q">半日轻爬与夜爬速选</h4>
           <p class="curiosity-a">只想花一两小时出汗看城景：<strong>笔架山公园（178m）</strong>与<strong>塘朗山（430m）</strong>地铁直达、夜爬视野极佳；<strong>宝安凤凰山（376m）</strong>与<strong>梅林水库</strong>半日搞定，外加<strong>大南山（336m）</strong>与<strong>莲花山（106m）</strong>，轻松无负担。</p>
         </div>
@@ -718,7 +718,7 @@
 
         lbThumbs.innerHTML = photos.map((p, idx) => `
           <button class="lb-thumb ${idx === activeIdx ? 'active' : ''}" type="button" data-thumb-idx="${idx}" aria-label="切换到第 ${idx + 1} 张">
-            <img src="${p.src}" alt="">
+            <img src="${p.src}" alt="" loading="lazy" decoding="async">
           </button>`).join('');
       };
 
