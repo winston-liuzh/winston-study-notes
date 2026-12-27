@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0c0e13">
   <title>深港山海徒步志 · 温斯顿学习笔记</title>
-  <meta name="description" content="温斯顿学习笔记｜24 趟深港实走徒步路线库：每张卡片含年月、起止时段、交通方式、路线耗时、装备清单与专属多图相册，支持按区域与主题一键筛选。">
+  <meta name="description" content="温斯顿学习笔记｜深港实走徒步路线库（持续更新）：每张卡片含年月、起止时段、交通方式、路线耗时、装备清单与专属多图相册，支持按区域与主题一键筛选。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
@@ -417,8 +417,8 @@
       <div class="nav-links">
         <a href="../../../">← 总目录</a>
         <a href="#filters">筛选找线</a>
-        <a href="#sz-section">深圳篇（13）</a>
-        <a href="#hk-section">香港篇（11）</a>
+        <a href="#sz-section" id="navSz">深圳篇</a>
+        <a href="#hk-section" id="navHk">香港篇</a>
         <a href="#tips-section">通用经验</a>
       </div>
     </div>
@@ -431,17 +431,17 @@
     </div>
     <div class="hero-content">
       <div class="hero-eyebrow">温斯顿学习笔记 · 旅游笔记｜单趟攻略相册库</div>
-      <h1>深港山海徒步志：<br>24 趟实走攻略与山野相册</h1>
+      <h1>深港山海徒步志<br>实走攻略与山野相册</h1>
       <p class="hero-sub">把几年间走过的深圳与香港山海整理成可检索的个人攻略卡片库——每张卡片对应一趟独立行程，写清年月、大致起止时段、往返交通、路线耗时与实带装备；点击任意拼图封面，即可翻看该趟专属高清相册。</p>
       <div class="hero-stats">
-        <span class="stat-pill"><strong>24 趟</strong> 独立行程（深圳 13 · 香港 11）</span>
-        <span class="stat-pill"><strong>94 张</strong> 实拍相册（均已剥离 EXIF）</span>
+        <span class="stat-pill" id="heroTripStat"><strong>持续更新</strong> 独立行程库</span>
+        <span class="stat-pill" id="heroPhotoStat"><strong>实拍相册</strong>（均已剥离 EXIF）</span>
         <span class="stat-pill"><strong>一键筛选</strong> 区域 · 强度 · 关键词</span>
       </div>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#filters">按条件选线 ↓</a>
-        <a class="btn btn-ghost" href="#sz-section">深圳 13 趟</a>
-        <a class="btn btn-ghost" href="#hk-section">香港 11 趟</a>
+        <a class="btn btn-ghost" href="#sz-section" id="heroSzBtn">深圳篇</a>
+        <a class="btn btn-ghost" href="#hk-section" id="heroHkBtn">香港篇</a>
       </div>
     </div>
   </header>
@@ -453,9 +453,9 @@
         <div class="filter-row">
           <div class="pill-group" id="regionFilters">
             <span class="filter-label">区域</span>
-            <button class="filter-btn active" type="button" data-region="all">全部（24）</button>
-            <button class="filter-btn" type="button" data-region="sz">深圳（13）</button>
-            <button class="filter-btn" type="button" data-region="hk">香港（11）</button>
+            <button class="filter-btn active" type="button" data-region="all" id="filterAllBtn">全部</button>
+            <button class="filter-btn" type="button" data-region="sz" id="filterSzBtn">深圳</button>
+            <button class="filter-btn" type="button" data-region="hk" id="filterHkBtn">香港</button>
           </div>
           <div class="filter-search">
             <input id="tripSearch" type="search" placeholder="搜索山名、公交、地标（如 E11、梅沙尖、麦径）..." aria-label="搜索徒步路线">
@@ -472,7 +472,7 @@
             <button class="filter-btn" type="button" data-tag="古村与轻徒步">古村与轻徒步</button>
             <button class="filter-btn" type="button" data-tag="山野野路">山野野路</button>
           </div>
-          <div class="filter-status" id="filterStatus">当前展示 <strong>24</strong> 趟实走记录</div>
+          <div class="filter-status" id="filterStatus">正在加载实走记录…</div>
         </div>
       </div>
     </section>
@@ -537,7 +537,7 @@
 
   <footer>
     <div><strong><a href="../../../">温斯顿学习笔记</a> · 旅游笔记｜深港山海徒步志</strong></div>
-    <div>全部 94 张实拍均已压缩并剥离 EXIF 隐私元数据；点击任意行程拼图封面可独立浏览该趟完整相册。</div>
+    <div id="footerPhotoNote">全部实拍均已压缩并剥离 EXIF 隐私元数据；点击任意行程拼图封面可独立浏览该趟完整相册。</div>
   </footer>
 
   <!-- ==================== PER-TRIP ALBUM LIGHTBOX ==================== -->
@@ -564,6 +564,23 @@
       'use strict';
 
       const trips = Array.isArray(window.SZ_HK_TRIPS) ? window.SZ_HK_TRIPS : [];
+      const totalSz = trips.filter((t) => t.region === 'sz').length;
+      const totalHk = trips.filter((t) => t.region === 'hk').length;
+      const totalPhotos = trips.reduce((acc, t) => acc + (Array.isArray(t.photos) ? t.photos.length : 0), 0);
+
+      const setText = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+      const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+
+      setText('navSz', `深圳篇（${totalSz}）`);
+      setText('navHk', `香港篇（${totalHk}）`);
+      setHtml('heroTripStat', `<strong>${trips.length} 趟</strong> 独立行程（深圳 ${totalSz} · 香港 ${totalHk}）`);
+      setHtml('heroPhotoStat', `<strong>${totalPhotos} 张</strong> 实拍相册（均已剥离 EXIF）`);
+      setText('heroSzBtn', `深圳 ${totalSz} 趟`);
+      setText('heroHkBtn', `香港 ${totalHk} 趟`);
+      setText('filterAllBtn', `全部（${trips.length}）`);
+      setText('filterSzBtn', `深圳（${totalSz}）`);
+      setText('filterHkBtn', `香港（${totalHk}）`);
+      setText('footerPhotoNote', `全部 ${totalPhotos} 张实拍均已压缩并剥离 EXIF 隐私元数据；点击任意行程拼图封面可独立浏览该趟完整相册。`);
       const szSection = document.getElementById('sz-section');
       const hkSection = document.getElementById('hk-section');
       const szGrid = document.getElementById('szGrid');

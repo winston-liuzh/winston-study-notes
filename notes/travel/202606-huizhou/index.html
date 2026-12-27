@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c0e13">
+  <title>惠州山海志：东坡旧迹、古城与双月湾 · 温斯顿学习笔记</title>
+  <meta name="description" content="温斯顿学习笔记｜2026年端午惠州独行记：惠州空间动线图与双月湾陆连岛地貌剖面、白鹤峰东坡祠与合江楼、明代平海古城、双月湾大星山全景、惠州西湖与岭南商圈观察。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../_shared/note-base.css">
+  <style>
+    /* 惠州专属章节主题色：东江金 / 平海砖红 / 双湾海青 / 西湖荷绿 / 暮色靛 */
+    .ch-dongpo { --accent: #dbb674; }
+    .ch-pinghai { --accent: #cc584c; }
+    .ch-shuangyue { --accent: #48a2c0; }
+    .ch-westlake { --accent: #52ad8d; }
+    .ch-epilogue { --accent: #8fa6dc; }
+
+    .hero-bg img {
+      object-position: center 48%;
+      filter: brightness(0.76) contrast(1.06);
+    }
+
+    /* 首屏简介四联速览图条：同一维度呈现四大地域气象光影 */
+    .preview-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    @media (min-width: 720px) {
+      .preview-strip { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    }
+
+    .preview-tile {
+      position: relative;
+      display: block;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #07090d;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .preview-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .preview-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .preview-tile:hover img {
+      transform: scale(1.05);
+    }
+
+    .preview-tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 42%, rgba(8, 10, 15, 0.9) 100%);
+      pointer-events: none;
+    }
+
+    .preview-cap {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 9px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .preview-cap strong {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      color: #fffbf2;
+      line-height: 1.3;
+    }
+
+    .preview-cap span {
+      font-size: 0.72rem;
+      color: var(--gold);
+    }
+
+    /* 提亮视角 01-04 实拍底图，左暗护字、右透高光 */
+    .lens-card.photo-card-bg > .card-bg-img {
+      opacity: 0.62;
+      filter: brightness(1.1) saturate(1.1) contrast(1.05);
+    }
+
+    .lens-card.photo-card-bg:hover > .card-bg-img {
+      opacity: 0.74;
+    }
+
+    .lens-card.photo-card-bg::before {
+      background: linear-gradient(
+        108deg,
+        rgba(11, 13, 19, 0.86) 0%,
+        rgba(12, 15, 22, 0.62) 54%,
+        rgba(12, 15, 22, 0.30) 100%
+      );
+    }
+
+    .lens-card h3,
+    .lens-card p {
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72);
+    }
+
+    /* ---------- 地图与地貌剖面可视化容器 ---------- */
+    .viz-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      margin: 26px 0 8px;
+    }
+
+    .viz-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background:
+        radial-gradient(ellipse at 18% 0%, rgba(82, 173, 141, 0.08), transparent 55%),
+        radial-gradient(ellipse at 92% 100%, rgba(219, 182, 116, 0.09), transparent 55%),
+        linear-gradient(180deg, #161b24, #10141c);
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+    }
+
+    .viz-head {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(219, 182, 116, 0.05);
+    }
+
+    .viz-head h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      color: var(--gold);
+    }
+
+    .viz-head span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .viz-body {
+      padding: 16px 18px 18px;
+      overflow-x: auto;
+    }
+
+    .atlas-svg,
+    .bay-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-width: 680px;
+    }
+
+    .viz-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 10px 20px 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .viz-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .viz-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .todo-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .todo-chip {
+      font-size: 0.82rem;
+      color: #f3ecdc;
+      background: rgba(219, 182, 116, 0.12);
+      border: 1px solid rgba(219, 182, 116, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <nav class="top-nav" aria-label="章节导航">
+    <div class="top-nav-inner">
+      <a class="nav-brand" href="../../../">温斯顿学习笔记</a>
+      <div class="nav-links">
+        <a href="../../../">← 总目录</a>
+        <a href="#prologue">鹅城四察</a>
+        <a href="#huizhou-atlas">空间动线</a>
+        <a href="#dongpo-river">东坡与江岸</a>
+        <a href="#pinghai-city">平海古卫所</a>
+        <a href="#shuangyue-bay">双月湾看海</a>
+        <a href="#west-lake">惠城与西湖</a>
+        <a href="#epilogue">交通与食记</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <header class="hero" id="top">
+    <div class="hero-bg">
+      <img src="assets/images/00-hero-shuangyue.webp" alt="大星山观景台俯瞰惠东双月湾对称双海湾全景" fetchpriority="high">
+    </div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">温斯顿学习笔记 · 旅游笔记｜广东惠州</div>
+      <h1>惠州山海志<br>东坡旧迹、古城与双月湾</h1>
+      <p class="hero-sub">端午周末乘绿皮车独行鹅城，从白鹤峰东坡故居与夜色合江楼出发，搭跨区快线一路南下稔平半岛，穿过六百年前的平海古卫所，在双月湾的渔村与空楼之间登顶大星山，最后回到端午白日空无一人的惠州西湖与老城街巷。</p>
+      <div class="hero-stats">
+        <span class="stat-pill"><strong>34 张</strong> 实拍精选（含 4 张鹅城遗珠）</span>
+        <span class="stat-pill"><strong>惠城江岸 × 平海古城 × 双月湾 × 西湖</strong></span>
+        <span class="stat-pill"><strong>路线海湾图 × 城市观察 × 出行参考</strong></span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#prologue">顺江翻看 ↓</a>
+        <a class="btn btn-ghost" href="#huizhou-atlas">惠州空间动线</a>
+        <a class="btn btn-ghost" href="#dongpo-river">四段行纪主线</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 引子与空间双湾图 ==================== -->
+    <section class="chapter ch-dongpo" id="prologue">
+      <div class="chapter-head reveal">
+        <div class="chapter-kicker">PROLOGUE</div>
+        <h2>鹅城四察</h2>
+        <div class="chapter-meta">东坡九百年余韵 · 明代海防古卫所 · 海岸地产周期 · 岭南老城昼夜</div>
+      </div>
+
+      <!-- 沿途四联速览图条：同一维度呈现四大地域气象光影 -->
+      <div class="preview-strip reveal" aria-label="惠州沿途光影速览">
+        <a class="preview-tile" href="#dongpo-river">
+          <img style="object-position:50% 48%" src="assets/images/06-hejiang-tower.webp" alt="深蓝暮色下亮灯倒映东江的惠州合江楼" loading="lazy" decoding="async">
+          <span class="preview-cap"><strong>东江楼影</strong><span>九层合江楼与江畔夜色 →</span></span>
+        </a>
+        <a class="preview-tile" href="#pinghai-city">
+          <img src="assets/images/11-pinghai-gate.webp" alt="挂满红灯笼的平海古城厚重砖石拱门" loading="lazy" decoding="async">
+          <span class="preview-cap"><strong>平海红灯</strong><span>六百年古卫所与石拱门 →</span></span>
+        </a>
+        <a class="preview-tile" href="#shuangyue-bay">
+          <img src="assets/images/17-shuangyue-cancun.webp" alt="大星山观景台俯瞰双月湾对称海湾弧线" loading="lazy" decoding="async">
+          <span class="preview-cap"><strong>双湾暮海</strong><span>大星山俯瞰对称双月弧线 →</span></span>
+        </a>
+        <a class="preview-tile" href="#west-lake">
+          <img src="assets/images/26-fengzhu-garden.webp" alt="晴空下的惠州丰渚园亭台水榭与绿树" loading="lazy" decoding="async">
+          <span class="preview-cap"><strong>西湖荷风</strong><span>端午午后的安静湖亭与荷影 →</span></span>
+        </a>
+      </div>
+
+      <div class="lens-grid reveal">
+        <div class="lens-card photo-card-bg">
+          <img class="card-bg-img" style="object-position:58% 45%" src="assets/images/04-dongpo-temple.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="lens-tag">视角 01</span>
+          <h3>东坡九百年余韵</h3>
+          <p>苏轼在惠州只住了四年，像打工人去一座城市租房几年就离开，才华却溢出纸面；九百年过去，从白鹤峰、合江楼到西湖，这座城的生活与名片依然绕不开他。</p>
+        </div>
+
+        <div class="lens-card photo-card-bg">
+          <img class="card-bg-img" style="object-position:62% 48%" src="assets/images/16-fishing-village.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="lens-tag">视角 02</span>
+          <h3>古卫所与海景空城</h3>
+          <p>稔平半岛把两种截然不同的面貌摆在同一片海岸：一边是几无香火的明代平海古城，一边是目测上万户空置的高层海景楼与紧邻其旁的内海渔村，落差直观而强烈。</p>
+        </div>
+
+        <div class="lens-card photo-card-bg">
+          <img class="card-bg-img" style="object-position:60% 50%" src="assets/images/24-west-lake.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="lens-tag">视角 03</span>
+          <h3>空调商圈与老城清静</h3>
+          <p>端午白天的西湖、老公园和街边小店几乎看不到人，人潮全都集中在华贸与港惠这样有空调的大商场里，冷清与沸腾只隔着一道商场大门。</p>
+        </div>
+
+        <div class="lens-card photo-card-bg">
+          <img class="card-bg-img" style="object-position:58% 42%" src="assets/images/12-pinghai-street.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="lens-tag">视角 04</span>
+          <h3>慢行与防坑实录</h3>
+          <p>搭绿皮车、跨区快线与电话小巴慢慢走，既能看清大环境下的实体卖场与地产反差，也在惠东车站与摩的套路里摸出了实打实的防坑原则。</p>
+        </div>
+      </div>
+
+      <!-- ==================== SVG 可视化：惠州空间动线（含准确大亚湾/红海湾与双月湾双弧轮廓） ==================== -->
+      <div class="viz-stack reveal" id="huizhou-atlas">
+        <div class="viz-card">
+          <div class="viz-head">
+            <h3>惠州空间动线</h3>
+            <span>陆地与海域实景拓扑 · 直观呈现大亚湾、红海湾与稔平半岛南端的双月湾双弧轮廓</span>
+          </div>
+          <div class="viz-body">
+            <svg class="atlas-svg" viewBox="0 0 920 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="惠州城区至稔平半岛双月湾海陆空间动线图">
+              <defs>
+                <linearGradient id="seaBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0b1522"/>
+                  <stop offset="100%" stop-color="#08101a"/>
+                </linearGradient>
+                <linearGradient id="landBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1e2633"/>
+                  <stop offset="100%" stop-color="#151b25"/>
+                </linearGradient>
+                <radialGradient id="hcHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#dbb674" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#dbb674" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="syHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#48a2c0" stop-opacity="0.34"/>
+                  <stop offset="100%" stop-color="#48a2c0" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- 底层：南海海域 -->
+              <rect x="0" y="0" width="920" height="420" rx="8" fill="url(#seaBg)"/>
+
+              <!-- 经纬网格 -->
+              <g stroke="rgba(122,208,235,0.06)" stroke-width="1">
+                <line x1="0" y1="84" x2="920" y2="84"/>
+                <line x1="0" y1="168" x2="920" y2="168"/>
+                <line x1="0" y1="252" x2="920" y2="252"/>
+                <line x1="0" y1="336" x2="920" y2="336"/>
+                <line x1="184" y1="0" x2="184" y2="420"/>
+                <line x1="368" y1="0" x2="368" y2="420"/>
+                <line x1="552" y1="0" x2="552" y2="420"/>
+                <line x1="736" y1="0" x2="736" y2="420"/>
+              </g>
+
+              <!-- 广东沿海陆地轮廓：
+                   左侧深圳/大鹏半岛 → 中部大亚湾凹入 → 东侧稔平半岛南伸 → 南端明确勾出「双月湾」左右双弯月内凹 + 狭长连岛沙洲 + 南端大星山岬角 → 右侧红海湾外海 -->
+              <path d="
+                M 0 0 L 920 0 L 920 156
+                Q 845 162, 792 186
+                Q 754 202, 738 228
+                C 726 248, 706 254, 682 268
+                C 666 278, 668 294, 686 306
+                C 700 315, 702 332, 684 342
+                C 666 352, 636 348, 624 334
+                C 612 320, 620 306, 636 296
+                C 650 288, 650 274, 632 262
+                C 604 244, 578 242, 558 264
+                Q 538 282, 520 264
+                Q 502 246, 488 220
+                Q 432 204, 368 224
+                Q 328 240, 314 276
+                Q 296 310, 260 302
+                Q 232 294, 212 270
+                Q 142 292, 62 308
+                L 0 322 Z"
+                fill="url(#landBg)" stroke="rgba(219,182,116,0.42)" stroke-width="1.6"/>
+
+              <!-- 高亮双月湾左右两轮弯月海岸弧线 -->
+              <path d="M 558 264 C 584 242, 620 250, 646 274 C 654 282, 650 292, 636 298" fill="none" stroke="#52ad8d" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M 738 228 C 724 252, 688 260, 672 276 C 664 284, 670 296, 686 306" fill="none" stroke="#48a2c0" stroke-width="2.6" stroke-linecap="round"/>
+
+              <!-- 东江干流 -->
+              <path d="M 52 128 Q 190 120, 310 108 T 540 72 Q 655 56, 780 42" fill="none" stroke="rgba(82,173,141,0.52)" stroke-width="3" stroke-linecap="round"/>
+              <text x="564" y="62" fill="rgba(82,173,141,0.88)" font-size="11">东江干流</text>
+
+              <!-- 惠州西湖小水域 -->
+              <ellipse cx="294" cy="126" rx="14" ry="8" fill="rgba(72,162,192,0.45)" stroke="rgba(122,208,235,0.6)" stroke-width="1"/>
+
+              <!-- 区域光晕 -->
+              <ellipse cx="322" cy="112" rx="108" ry="58" fill="url(#hcHalo)"/>
+              <ellipse cx="660" cy="294" rx="88" ry="62" fill="url(#syHalo)"/>
+
+              <!-- 海域与半岛名称 -->
+              <text x="430" y="294" fill="#6fb3cc" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="2">大 亚 湾</text>
+              <text x="430" y="311" fill="#648399" font-size="10" text-anchor="middle">（西侧平静内湾）</text>
+
+              <text x="836" y="286" fill="#6fb3cc" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="2">红 海 湾</text>
+              <text x="836" y="303" fill="#648399" font-size="10" text-anchor="middle">（东侧开阔外海）</text>
+
+              <text x="614" y="182" fill="#9fb0c4" font-size="11" font-weight="600" text-anchor="end">稔平半岛</text>
+              <text x="274" y="286" fill="#8292a6" font-size="10" text-anchor="middle">大鹏半岛</text>
+
+              <!-- 交通动线 -->
+              <!-- 深圳东 → 惠城（绿皮列车） -->
+              <path d="M 148 258 Q 220 194, 304 124" fill="none" stroke="#8fa6dc" stroke-width="2.2" stroke-dasharray="6 4"/>
+              <rect x="128" y="182" width="114" height="22" rx="4" fill="rgba(12,14,19,0.88)" stroke="rgba(143,166,220,0.42)"/>
+              <text x="185" y="197" fill="#d7e3ff" font-size="10.5" text-anchor="middle">绿皮车 16.5 元</text>
+
+              <!-- 惠城 → 惠东 → 平海 → 双月湾 → 大星山 -->
+              <path d="M 342 110 Q 492 126, 616 174 Q 656 196, 658 234 L 660 286 L 660 326" fill="none" stroke="#dbb674" stroke-width="2.4" stroke-dasharray="6 4"/>
+              <rect x="444" y="114" width="166" height="22" rx="4" fill="rgba(12,14,19,0.88)" stroke="rgba(219,182,116,0.42)"/>
+              <text x="527" y="129" fill="#f5e3ba" font-size="10.5" text-anchor="middle">8 号快线 60km · 26 元</text>
+
+              <!-- 节点标注 -->
+              <circle cx="148" cy="258" r="6" fill="#8fa6dc" stroke="#fff" stroke-width="1.3"/>
+              <text x="148" y="244" fill="#dce6ff" font-size="11.5" font-weight="700" text-anchor="middle">深圳东 / 罗湖</text>
+
+              <circle cx="304" cy="124" r="6.5" fill="#52ad8d" stroke="#fff" stroke-width="1.4"/>
+              <text x="288" y="146" fill="#a8e6cf" font-size="11.5" font-weight="700" text-anchor="end">惠州西湖 · 老城</text>
+              <text x="288" y="160" fill="#8fb3a5" font-size="9.5" text-anchor="end">朝京门 / 丰渚园 / 准提寺</text>
+
+              <circle cx="342" cy="110" r="7.5" fill="#dbb674" stroke="#fff" stroke-width="1.5"/>
+              <text x="358" y="96" fill="#fff1cf" font-size="12" font-weight="700">江北 × 东坡江岸</text>
+              <text x="358" y="110" fill="#d9c69e" font-size="9.5">博物馆 / 白鹤峰东坡祠 / 合江楼 / 华贸</text>
+
+              <circle cx="658" cy="234" r="6" fill="#cc584c" stroke="#fff" stroke-width="1.3"/>
+              <line x1="652" y1="234" x2="588" y2="218" stroke="rgba(204,88,76,0.75)" stroke-width="1"/>
+              <text x="582" y="216" fill="#ffb8b0" font-size="11.5" font-weight="700" text-anchor="end">平海古城</text>
+              <text x="582" y="229" fill="#d9a6a0" font-size="9.5" text-anchor="end">明代海防卫所 · 城隍庙</text>
+
+              <!-- 双月湾狭长沙洲标注 -->
+              <circle cx="660" cy="286" r="6" fill="#48a2c0" stroke="#fff" stroke-width="1.4"/>
+              <line x1="668" y1="282" x2="742" y2="226" stroke="rgba(72,162,192,0.8)" stroke-width="1"/>
+              <text x="748" y="222" fill="#9be4fa" font-size="11.5" font-weight="700">双月湾连岛沙洲</text>
+              <text x="748" y="236" fill="#8cbcd0" font-size="9.5">左静右动两轮对称弯月</text>
+
+              <!-- 大星山岬角制高点 -->
+              <circle cx="660" cy="326" r="6.5" fill="#dbb674" stroke="#fff" stroke-width="1.6"/>
+              <line x1="668" y1="328" x2="736" y2="342" stroke="rgba(219,182,116,0.8)" stroke-width="1"/>
+              <text x="742" y="340" fill="#fffbf2" font-size="12" font-weight="700">★ 大星山观景台</text>
+              <text x="742" y="354" fill="#e6c88a" font-size="9.5">半岛最南制高点俯瞰双湾</text>
+
+              <rect x="24" y="382" width="872" height="26" rx="6" fill="rgba(255,255,255,0.035)" stroke="rgba(219,182,116,0.16)"/>
+              <text x="460" y="399" fill="#d8d2c6" font-size="11" text-anchor="middle">空间格局：深圳与惠城分处西南与西北，稔平半岛向南海探出，最南端由连岛沙洲在大亚湾与红海湾之间夹出对称双月湾。</text>
+            </svg>
+          </div>
+          <div class="viz-legend">
+            <span class="viz-legend-item"><span class="viz-dot" style="background:#dbb674;"></span>Day 1 东坡江岸与江北</span>
+            <span class="viz-legend-item"><span class="viz-dot" style="background:#cc584c;"></span>Day 2 平海古卫所</span>
+            <span class="viz-legend-item"><span class="viz-dot" style="background:#48a2c0;"></span>Day 2 双月湾与大星山</span>
+            <span class="viz-legend-item"><span class="viz-dot" style="background:#52ad8d;"></span>惠城商圈与西湖老城</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第一章：东坡与江岸（10张，偶数） ==================== -->
+    <section class="chapter ch-dongpo" id="dongpo-river">
+      <div class="chapter-head reveal">
+        <div class="chapter-kicker">CHAPTER 01</div>
+        <h2>东坡与江岸</h2>
+        <div class="chapter-meta">绿皮车入惠、白马商城、惠州博物馆、白鹤峰东坡祠、合江楼、鹅桥与甘蔗冰</div>
+      </div>
+
+      <p class="prose reveal">迎着阵雨从深圳东站搭 16.5 元绿皮车入惠，出站时天已放晴。先在江北走过冷清的白马商城、惠州博物馆与黑门咖啡；午后跨过东江登上白鹤峰东坡祠，去水东街吃一顿牛肉锅，再沿着九层合江楼与鹅城大桥步行七公里回到酒店，点一杯外地少见的兴记甘蔗冰收尾第一天。</p>
+
+      <div class="exhibit-grid">
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-01 · 深圳东站绿皮车">
+          <div class="photo-frame">
+            <img style="object-position:50% 48%" src="assets/images/01-green-train.webp" alt="深圳东站站台停靠的墨绿色普速旅客列车" loading="lazy" decoding="async">
+            <span class="photo-badge">深圳东 → 惠州 · 16.5 元</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">16.5 元的绿皮列车</h4>
+            <div class="cap-meta">普速站票 · 听播客顺便查吃玩</div>
+            <p class="cap-desc">站票体验确实很差，唯一优点就是票价极便宜。找个角落站好听播客、顺便查查吃什么玩什么，一个多小时晃进老旧的惠州站，再搭公交进城。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-02 · 白马商城空扶梯">
+          <div class="photo-frame">
+            <img src="assets/images/02-baima-mall.webp" alt="招商冷清人迹罕至的惠州白马商城室内扶梯" loading="lazy" decoding="async">
+            <span class="photo-badge">商业观察 · 白马商城</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">空转冷气的白马商城</h4>
+            <div class="cap-meta">义乌小商品片区 · 招商不顺却不敢关停</div>
+            <p class="cap-desc">商城里冷气开足、商户寥寥，明显在亏钱却不能关掉——一旦停业，物业估值会继续下跌，银行贷款利率也可能上调，业主只能一边还贷一边在别处找门路填补。在大环境消费偏弱、实体商业供过于求的背景下，这恐怕不是个别商场的孤例，很多城市的小型卖场都困在类似的僵局里。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-03 · 惠州博物馆中庭">
+          <div class="photo-frame">
+            <img src="assets/images/02b-huizhou-museum.webp" alt="惠州博物馆通透的多层中庭与惠州历史大型青铜浮雕墙" loading="lazy" decoding="async">
+            <span class="photo-badge">江北文化中心 · 惠州博物馆</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">小巧的惠州博物馆</h4>
+            <div class="cap-meta">秦代「傅罗」古地名 · 惠州音乐三杰</div>
+            <p class="cap-desc">馆体不大、人不多、展品相对常规，但记住了两件事：博罗秦代就已建制（原称「傅罗」，西晋改博罗）；另外认识了「惠州音乐三杰」陈紫、青主与廖辅叔，都是留洋回来创立学派的人物。由此想到，直到今天我们似乎仍没摆脱去西方学东西回来卖的模式，只是更刻苦地去卷细节、卷产量，原创突破还是跟不上。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-04 · 本土黑门咖啡">
+          <div class="photo-frame">
+            <img src="assets/images/03-black-door-coffee.webp" alt="惠州江北会展中心旁简洁安静的本土品牌黑门咖啡" loading="lazy" decoding="async">
+            <span class="photo-badge">本地品牌 · 黑门咖啡</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">安静清爽的黑门咖啡</h4>
+            <div class="cap-meta">会展中心旁 · 燕麦拿铁 22 元 · 本土连锁</div>
+            <p class="cap-desc">很不错的当地品牌，干净人少，燕麦拿铁 22 元味道不错。旁边就是会展中心与江北住宅区，顺手查了一下周边房价约一万七千五。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-05 · 白鹤峰东坡祠">
+          <div class="photo-frame">
+            <img src="assets/images/04-dongpo-temple.webp" alt="晴空绿树掩映下的惠州白鹤峰东坡祠重檐木构主殿" loading="lazy" decoding="async">
+            <span class="photo-badge">白鹤峰 · 苏东坡故居</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">白鹤峰上的东坡祠</h4>
+            <div class="cap-meta">临江高地两进院 · 后进两层书楼</div>
+            <p class="cap-desc">史料常说他被贬后手头拮据，但站在白鹤峰高台望向东江，这片临江小山头其实是当时惠州极好的地段，绝不像穷酸住处。他在这里住了四年，像打工人到一个城市租房几年就离开，才华却溢出纸面，六十年人生让人怀念千年，去世九百年仍在影响这里的生活。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-06 · 白鹤峰东坡井">
+          <div class="photo-frame">
+            <img src="assets/images/05-dongpo-well.webp" alt="惠州白鹤峰东坡故居院内六角石栏古井东坡井" loading="lazy" decoding="async">
+            <span class="photo-badge">故居遗迹 · 东坡井</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">白鹤峰故居东坡井</h4>
+            <div class="cap-meta">山顶凿石取水 · 每日回家皆须爬坡</div>
+            <p class="cap-desc">白鹤峰高出平地不少，苏轼当年每天回家都要爬一段台阶，在院中凿井以解取水之难。宅院内部其实不大：一处看江景的小园、正中厅堂会客、后进两层书楼起居读书。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-07 · 东江夜色合江楼">
+          <div class="photo-frame">
+            <img style="object-position:50% 48%" src="assets/images/06-hejiang-tower.webp" alt="深蓝暮色中灯火辉煌倒映东江的九层合江楼" loading="lazy" decoding="async">
+            <span class="photo-badge">东江地标 · 九层合江楼</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">夜幕点亮的合江楼</h4>
+            <div class="cap-meta">九层高楼不可入内 · 宋代官员驿馆旧址</div>
+            <p class="cap-desc">合江楼原是朝廷官员驿馆，苏东坡正是从这里搬家去了白鹤峰。如今重建的九层楼体很高，不能进入参观，但夜色里亮灯映江非常醒目。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-08 · 水东街惠街牛锅">
+          <div class="photo-frame">
+            <img src="assets/images/07-beef-hotpot.webp" alt="水东街惠街牛锅清汤锅底与鲜切黄牛肉" loading="lazy" decoding="async">
+            <span class="photo-badge">水东街 · 惠街牛锅</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">水东街的惠街牛锅</h4>
+            <div class="cap-meta">单人 60 元 · 五分满无需排队</div>
+            <p class="cap-desc">逛完老厂房改造的网红小镇（几乎只有小红书推荐的店有人吃），转到水东街吃当地口碑最好的惠街牛锅。一个人六十元吃得很饱，店内保持五分满、完全不用排队。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-09 · 东江鹅城大桥">
+          <div class="photo-frame">
+            <img src="assets/images/08-goose-bridge.webp" alt="夜色中造型如展翅天鹅的惠州鹅城大桥与江面倒影" loading="lazy" decoding="async">
+            <span class="photo-badge">江岸夜行 · 鹅城大桥</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">江风里的鹅城大桥</h4>
+            <div class="cap-meta">沿东江运动公园步行七公里回住处</div>
+            <p class="cap-desc">沿着东江慢慢走了七公里，岸边停着不少聊天吹风的电动车，鹅桥造型醒目，走到哪儿都能看见。桥上明明分了人行道与非机动车道，电动车照样骑在人行道上，大概也是为了贴近江边看风景。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-10 · 兴记甘蔗冰">
+          <div class="photo-frame">
+            <img src="assets/images/08b-sugarcane-ice.webp" alt="惠州特色兴记甘蔗冰沙配三小盒清凉配料" loading="lazy" decoding="async">
+            <span class="photo-badge">惠州特色 · 甘蔗冰</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">清甜解渴的兴记甘蔗冰</h4>
+            <div class="cap-meta">外地少见的地方冰品 · 配料分盒单装</div>
+            <p class="cap-desc">七公里拉练回到酒店，顺手点的兴记甘蔗冰外卖刚好同时送达。配料单盒分装，入口清甜好喝——平时在其他城市很少能点到甘蔗冰，算是惠州很值得一试的本地特色。</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="curiosity-grid reveal">
+        <div class="curiosity-item photo-card-bg">
+          <img class="card-bg-img" src="assets/images/04-dongpo-temple.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h4 class="curiosity-q">古代与现代的成才门槛</h4>
+          <p class="curiosity-a">顺着苏轼与清末留洋举人一路想下去：古代没有互联网与检索工具，要靠极强记忆力才能成大儒，成才门槛更严苛，但受限于科技，先天上限其实偏低（不太认同盲目「远古吹」）。反过来，清末那批留洋举人进士出国照样拿学位、带回新学——<strong>真正优秀的人不管生在哪个时代，总有办法找到破局之道</strong>。</p>
+        </div>
+
+        <div class="curiosity-item photo-card-bg">
+          <img class="card-bg-img" src="assets/images/06-hejiang-tower.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h4 class="curiosity-q">城轨与江北天际线</h4>
+          <p class="curiosity-a">云山站一条城轨绵延 139 公里直连广州，大湾区的轨道基建密度着实惊人；而义乌旁 160 米的写字楼在惠州显得鹤立鸡群（全市最高为 288 米佳兆业中心），放到深圳超高层集群里却完全不起眼——<strong>建筑显不显高，全看周围有没有参照</strong>。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第二章：平海古卫所（6张，偶数） ==================== -->
+    <section class="chapter ch-pinghai" id="pinghai-city">
+      <div class="chapter-head reveal">
+        <div class="chapter-kicker">CHAPTER 02</div>
+        <h2>平海古卫所</h2>
+        <div class="chapter-meta">仁香肠粉、60 公里 8 号快线、明代海防古城四门与空荡城隍庙</div>
+      </div>
+
+      <p class="prose reveal">次日阳光明媚，先在街头吃一盘超大份的仁香肠粉，随即搭 8 号快线一路六十多公里向惠东海岸驶去。转车走进建于明洪武年间的平海古城，昔日如钟形的城墙早已不存，只剩四座砖石门楼、十字老街与几座没有香火的古庙——正因尚未商业翻修，整座古城看起来仍像一片安静的普通居民区。</p>
+
+      <div class="insight-quote photo-card-bg reveal">
+        <img class="card-bg-img" src="assets/images/11-pinghai-gate.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <div class="insight-label">平海古城一瞬</div>
+        <blockquote>「凝视人迹罕至的不起眼的雕塑，仿佛在和某个默默无名的工匠跨时空对视而笑。」</blockquote>
+        <p>整个古城空荡荡的，连咖啡店都没生意——当时觉得真应该走进去喝一杯，或是买包烟，和老板聊聊天。</p>
+      </div>
+
+      <div class="exhibit-grid">
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-01 · 仁香肠粉早点">
+          <div class="photo-frame">
+            <img src="assets/images/09-renxiang-cheongfun.webp" alt="淋满酱汁分量十足的惠州仁香广式肠粉" loading="lazy" decoding="async">
+            <span class="photo-badge">早点碳水 · 仁香肠粉</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">超大份的仁香肠粉</h4>
+            <div class="cap-meta">12 元一份 · 本地人与游客都很多</div>
+            <p class="cap-desc">出发惠东前先来一盘仁香肠粉，店里生意很好，本地街坊和游客都不少。十二元端上来超大一盘，实惠顶饱。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-02 · 8号快线沿途空楼">
+          <div class="photo-frame">
+            <img src="assets/images/10-route8-unfinished.webp" alt="蓝天绿地尽头一排孤零零矗立的未完工高层住宅楼" loading="lazy" decoding="async">
+            <span class="photo-badge">60 公里跨区 · 8 号快线</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">快线窗外的空置楼群</h4>
+            <div class="cap-meta">市区至惠东 60 余公里 · 票价 26 元</div>
+            <p class="cap-desc">8 号快线保持四分满、一路有人上上下下，窗外从城区过渡到田野，隔一段就能看到成排停工或空置的烂尾楼，前些年过度开发的痕迹一路随处可见。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-03 · 平海古城砖拱城门">
+          <div class="photo-frame">
+            <img src="assets/images/11-pinghai-gate.webp" alt="挂着红灯笼历经六百年风霜的平海古城厚重砖石城门" loading="lazy" decoding="async">
+            <span class="photo-badge">明洪武十八年 · 守御千户所</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">六百年的平海石拱门</h4>
+            <div class="cap-meta">始建于 1385 年 · 与大鹏所城同属明代海防体系</div>
+            <p class="cap-desc">始建于明洪武十八年，历史上与深圳大鹏所城同属海防卫所，不过并未发生过著名大战。昔日连绵城墙虽已拆毁，四座砖石门楼仍固守在十字老街四端。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-04 · 十字古街红灯笼">
+          <div class="photo-frame">
+            <img style="object-position:50% 42%" src="assets/images/12-pinghai-street.webp" alt="平海古城红灯笼垂挂、偶有摩托穿行的安静老街" loading="lazy" decoding="async">
+            <span class="photo-badge">原生态老街 · 无商业翻修</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">未商业化的十字古街</h4>
+            <div class="cap-meta">普通居民区风貌 · 与双月湾联动的设想</div>
+            <p class="cap-desc">整条老街没有商业翻修，看不到千篇一律的淀粉肠与手抓饼。若未来做文旅开发，其实不必硬抄网红古镇模板——只要和邻近双月湾做成「住海边＋半日访古」联动，交通偏远和客流问题或许都能一并缓解。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-05 · 古城斑驳老门楣">
+          <div class="photo-frame">
+            <img src="assets/images/13-pinghai-lintel.webp" alt="平海古城青砖老屋上褪色红联与木雕门檐" loading="lazy" decoding="async">
+            <span class="photo-badge">古镇细节 · 工匠留痕</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">斑驳春联与老木门檐</h4>
+            <div class="cap-meta">青砖灰瓦与无名雕塑 · 未经翻修的旧貌</div>
+            <p class="cap-desc">无人驻足的巷角里，褪色春联、老木门檐与屋檐下不起眼的小雕饰都还保留着原样，没有被刷成簇新的仿古景区。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-06 · 寂静平海城隍庙">
+          <div class="photo-frame">
+            <img src="assets/images/14-chenghuang-temple.webp" alt="惠东平海古城西南侧空无一人却保留古旧神像的城隍庙" loading="lazy" decoding="async">
+            <span class="photo-badge">平海城隍庙 · 古旧神像</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">空荡却古旧的城隍庙</h4>
+            <div class="cap-meta">平日空无一人 · 节庆方见戏班与舞龙队</div>
+            <p class="cap-desc">平日空无一人，走进去甚至有点可怕；听说节庆时这里会有戏班演戏和舞龙队，落差感很大——当时还冒出个念头：没人的时候去拜拜，会不会灵一点？比起很多新修庙宇里做工粗糙的新神像，这里的旧塑明显更有年代感。</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================== 第三章：双月湾看海（4张，偶数） ==================== -->
+    <section class="chapter ch-shuangyue" id="shuangyue-bay">
+      <div class="chapter-head reveal">
+        <div class="chapter-kicker">CHAPTER 03</div>
+        <h2>双月湾看海</h2>
+        <div class="chapter-meta">万科海景空楼、内海渔村反差、双湾地貌剖面、大星山与摩的避坑</div>
+      </div>
+
+      <p class="prose reveal">离开平海拐进双月湾，景象立刻换了一副面孔：成片高耸的海景楼沿海岸排开，目测空置户数上万起步；绕过跨海大桥，低矮破旧的内海渔村与密密麻麻的小渔船就紧挨着摩天楼。傍晚在龙山观搭摩的省下半程山路（也亲历了经典的半途加价套路），终究登上大星山观景台——配合陆连岛地貌剖面俯瞰左右一静一动的双月海湾，才真正看懂这里为什么能对标墨西哥坎昆。</p>
+
+      <!-- 双月湾陆连岛地貌剖面：紧贴双月湾实景图对照阅读 -->
+      <div class="viz-stack reveal" style="margin:18px 0 26px;">
+        <div class="viz-card">
+          <div class="viz-head">
+            <h3>双月湾陆连岛地貌剖面</h3>
+            <span>全球罕见「连岛沙洲＋一静一动对称双湾」｜北纬 22° 对标墨西哥坎昆</span>
+          </div>
+          <div class="viz-body">
+            <svg class="bay-svg" viewBox="0 0 920 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="双月湾左静右动双海湾与大星山制高点地貌示意图">
+              <rect x="0" y="0" width="920" height="265" rx="8" fill="#0d1118"/>
+
+              <!-- 左湾：大亚湾（平静内湾） -->
+              <path d="M 36 44 Q 210 112, 336 168 L 336 226 L 36 226 Z" fill="rgba(82,173,141,0.14)"/>
+              <path d="M 36 44 Q 210 112, 336 168" fill="none" stroke="#52ad8d" stroke-width="2.4"/>
+              <g stroke="rgba(82,173,141,0.38)" stroke-width="1.3">
+                <line x1="74" y1="142" x2="146" y2="142"/>
+                <line x1="96" y1="162" x2="192" y2="162"/>
+                <line x1="68" y1="184" x2="168" y2="184"/>
+              </g>
+              <text x="152" y="106" fill="#8de3c4" font-size="13.5" font-weight="700" text-anchor="middle">左湾 · 大亚湾（静）</text>
+              <text x="152" y="124" fill="#a2c4b8" font-size="10.5" text-anchor="middle">半封闭内湾 · 背风水平浪微</text>
+              <text x="152" y="206" fill="#8fb3a5" font-size="10" text-anchor="middle">内海渔村与百余条木船泊港</text>
+
+              <!-- 右湾：红海湾（汹涌外海） -->
+              <path d="M 884 44 Q 710 112, 584 168 L 584 226 L 884 226 Z" fill="rgba(72,162,192,0.16)"/>
+              <path d="M 884 44 Q 710 112, 584 168" fill="none" stroke="#48a2c0" stroke-width="2.4"/>
+              <g fill="none" stroke="rgba(122,208,235,0.52)" stroke-width="1.5">
+                <path d="M 696 144 Q 712 134, 728 144 T 760 144 T 792 144"/>
+                <path d="M 714 168 Q 730 158, 746 168 T 778 168 T 810 168"/>
+                <path d="M 686 192 Q 702 182, 718 192 T 750 192 T 782 192"/>
+              </g>
+              <text x="768" y="106" fill="#8fdbf2" font-size="13.5" font-weight="700" text-anchor="middle">右湾 · 红海湾（动）</text>
+              <text x="768" y="124" fill="#9bc2d1" font-size="10.5" text-anchor="middle">直面南海外海 · 涛声绵延浪涌</text>
+              <text x="768" y="206" fill="#8cb4c4" font-size="10" text-anchor="middle">长弧形外海沙滩与度假楼群</text>
+
+              <!-- 中央连岛沙洲与大星山制高点 -->
+              <path d="M 336 168 Q 396 146, 460 64 Q 524 146, 584 168 L 584 226 L 336 226 Z" fill="rgba(219,182,116,0.16)" stroke="#dbb674" stroke-width="2"/>
+              <circle cx="460" cy="64" r="6" fill="#dbb674" stroke="#fff" stroke-width="1.6"/>
+              <text x="460" y="34" fill="#fff4d6" font-size="13" font-weight="700" text-anchor="middle">★ 大星山观景台（制高点）</text>
+              <text x="460" y="50" fill="#d9c69e" font-size="10" text-anchor="middle">一处俯瞰左右两片截然不同的海</text>
+
+              <text x="460" y="156" fill="#f5e3ba" font-size="11.5" font-weight="700" text-anchor="middle">连岛沙洲地峡</text>
+              <text x="460" y="174" fill="#b8b2a6" font-size="10" text-anchor="middle">沿岸流泥沙淤积连接孤岛与半岛</text>
+              <text x="460" y="194" fill="#c7b590" font-size="9.5" text-anchor="middle">高耸度假楼群 × 传统滨海小镇并置</text>
+
+              <rect x="24" y="232" width="872" height="24" rx="5" fill="rgba(255,255,255,0.035)" stroke="rgba(219,182,116,0.16)"/>
+              <text x="460" y="248" fill="#d8d2c6" font-size="10.5" text-anchor="middle">地貌注记：同处北纬 22°、由连岛沙坝隔出「内湾平静、外湾汹涌」双月弧线的奇观，全球最具知名度的对标便是墨西哥坎昆。</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="exhibit-grid">
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-01 · 万科双月湾海景楼">
+          <div class="photo-frame">
+            <img src="assets/images/15-vanke-towers.webp" alt="双月湾海岸线上成排高耸却空置率极高的现代滨海住宅楼" loading="lazy" decoding="async">
+            <span class="photo-badge">滨海地产 · 供过于求</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">海岸上的高耸度假楼</h4>
+            <div class="cap-meta">万科双月湾 · 西侧沙滩闸门已无人值守</div>
+            <p class="cap-desc">空置海景房目测上万户起步，供过于求根本抬不起价——周末六人间六百元以内就有，比深圳桔钓沙便宜不少。当年以「独享沙滩」为卖点，如今闸门敞开成了公共海滩，再往远看几十年后还面临海滩侵蚀风险；一期二层小别墅片区倒挺适合度假。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-02 · 内海渔村与高楼">
+          <div class="photo-frame">
+            <img src="assets/images/16-fishing-village.webp" alt="双月湾跨海大桥旁破旧低矮的内海渔村渔船与背后高耸住宅楼形成强烈对比" loading="lazy" decoding="async">
+            <span class="photo-badge">海岸反差 · 渔村 × 高楼</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">内海渔村与高耸楼群</h4>
+            <div class="cap-meta">跨海大桥旁 · 平静内海与破旧矮房</div>
+            <p class="cap-desc">跨海大桥下的内海渔村停着许多小船，破旧矮房就挤在旁边拔地而起的高耸空楼脚下，两种景象摆在同一画面里，对比非常鲜明。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-03 · 大星山俯瞰双月湾">
+          <div class="photo-frame">
+            <img src="assets/images/17-shuangyue-cancun.webp" alt="从大星山制高点俯瞰左右对称如弯月的双月湾与连岛沙洲城镇" loading="lazy" decoding="async">
+            <span class="photo-badge">大星山 · 对标坎昆双湾</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">俯瞰对称双月弧线</h4>
+            <div class="cap-meta">左大亚湾静水 × 右红海湾外浪 · 陆连岛沙洲</div>
+            <p class="cap-desc">经龙山观一路上山走得面红耳赤，想着来都来了终究登顶。望见细长连岛沙洲把海面劈成左右两轮对称弯月，确实是对标墨西哥坎昆的魅力景色。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-04 · 大星山观景台与摩的实录">
+          <div class="photo-frame">
+            <img src="assets/images/18-daxingshan-deck.webp" alt="傍晚蓝天白云下站满眺望双月湾游人的大星山观景台剪影" loading="lazy" decoding="async">
+            <span class="photo-badge">登顶与交通 · 摩的套路</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">大星山顶与上山插曲</h4>
+            <div class="cap-meta">步行全程 210 分钟 · 搭摩的压到 100 分钟</div>
+            <p class="cap-desc">从跨海大桥上山再下到小巴上车点全程步行约 210 分钟，为了省时间搭了摩的，压缩到 100 分钟完成。途中碰上典型摩的套路：原本报价 15 元送到山顶，开口「优惠」算 10 元，开到半路却改口只能送到这里。好在最后顺利登顶，回程电话叫来 25 元乡间小巴，司机一路用听不懂的学佬话和粤语交替接单，舒服送回惠东站。</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="curiosity-grid reveal">
+        <div class="curiosity-item photo-card-bg">
+          <img class="card-bg-img" src="assets/images/15-vanke-towers.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h4 class="curiosity-q">惠东出行避坑原则</h4>
+          <p class="curiosity-a">大埔屯公交站连站牌都没有，网约车疑似被垄断故意不接单，专门把人引流去坐黑车拼车；龙山观的摩的又玩「先降价、再半途停靠」的套路。核心经验就一句：<strong>套路百百种，抓住原则，财务主动权不要丢失</strong>（未到约定终点不提前结清）；回程直接电话约惠东本地 25 元小巴，随叫随走反而靠谱。</p>
+        </div>
+
+        <div class="curiosity-item photo-card-bg">
+          <img class="card-bg-img" src="assets/images/17-shuangyue-cancun.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h4 class="curiosity-q">惠东学佬话的渊源</h4>
+          <p class="curiosity-a">小巴司机一路说的「学佬话」（福佬话）属<strong>闽南语系分支</strong>，历史上随闽南与潮汕先民沿海迁入惠东平海、港口一带落地生根，与客家话、粤语在同一座半岛共存，听起来既陌生又带着几分闽南腔调。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第四章：惠城与西湖（10张，偶数） ==================== -->
+    <section class="chapter ch-westlake" id="west-lake">
+      <div class="chapter-head reveal">
+        <div class="chapter-kicker">CHAPTER 04</div>
+        <h2>惠城与西湖</h2>
+        <div class="chapter-meta">江北华贸、横沥汤粉、循州梌井、朝京门、惠州西湖、丰渚园与陈炯明史料馆</div>
+      </div>
+
+      <p class="prose reveal">从惠东折返惠城区，才把这座城市的冷热反差看全：晚间的江北华贸天地像深圳壹方城一样人潮汹涌，次日退房后的老城却静得出奇——从意来横沥汤粉、中山公园、朝京门一路走到惠州西湖、丰渚园、陈炯明史料馆和芳记甘蔗汁，端午周末的白天几乎处处空无一人，直到走进港惠购物中心才重新撞进人海。</p>
+
+      <div class="exhibit-grid">
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-01 · 江北华贸天地">
+          <div class="photo-frame">
+            <img src="assets/images/19-huamao-plaza.webp" alt="夜晚灯火通明人流如织的惠州江北华贸天地商业中庭" loading="lazy" decoding="async">
+            <span class="photo-badge">惠城商圈 · 江北华贸</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">夜间沸腾的华贸天地</h4>
+            <div class="cap-meta">次日晚返抵江北 · 多区块大型商业体</div>
+            <p class="cap-desc">很热闹，仿佛深圳壹方城地下街，各楼层刻意隔成多个片区，制造出别有洞天、逛不完的感觉。西贝没人吃已经在收拾，隔壁火锅店还在排队。看着满场人群不禁感叹：大家努力打工赚来的钱，节假日又在这些大商业体里花没了，大头利润最终都流进了大资本的口袋。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-02 · 意来横沥汤粉">
+          <div class="photo-frame">
+            <img src="assets/images/20-hengli-noodles.webp" alt="铺满猪脚卤蛋与青葱的惠州特色横沥汤粉" loading="lazy" decoding="async">
+            <span class="photo-badge">地方风味 · 横沥汤粉</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">卤菜出彩的意来横沥汤粉</h4>
+            <div class="cap-meta">第三日午间 · 22 元 · 卤菜很好吃</div>
+            <p class="cap-desc">退房后吃的意来横沥汤粉，卤菜很好吃，一碗 22 元，但店里几乎没什么人，只碰到一对专程从东莞开车过来的夫妻。（第一天在小商品站附近也吃过一碗 20 元的汤粉，同样不错，顺便好奇这个价位对本地人来说会不会偏贵。）</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-03 · 循州梌井府衙遗址">
+          <div class="photo-frame">
+            <img src="assets/images/21-tujing-museum.webp" alt="惠州中山公园内展示古代惠州府衙与循州梌井历史的小型博物馆" loading="lazy" decoding="async">
+            <span class="photo-badge">中山公园 · 古代府衙</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">惠州府衙与循州梌井</h4>
+            <div class="cap-meta">梌山旧址 · 历代惠州府治核心</div>
+            <p class="cap-desc">中山公园冷清无人、纪念堂也没开，旁边藏着一座展示旧惠州府衙与循州梌井原址的小博物馆。整座馆里除了一个保安与一只猫，就只剩我一个访客，空调开得很凉。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-04 · 展馆窗台橘猫">
+          <div class="photo-frame">
+            <img src="assets/images/22-museum-cat.webp" alt="蜷在博物馆木质窗台享受阳光与空调的慵懒橘猫" loading="lazy" decoding="async">
+            <span class="photo-badge">午间片刻 · 展馆橘猫</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">吹空调晒太阳的橘猫</h4>
+            <div class="cap-meta">府衙小馆窗台 · 全馆唯二常驻</div>
+            <p class="cap-desc">外头烈日灼人，这只橘猫舒舒服服趴在展馆窗台里一面蹭冷气、一面晒着斜阳，神态松弛，完全不怕人。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-05 · 重建朝京门城墙">
+          <div class="photo-frame">
+            <img src="assets/images/23-chaojing-gate.webp" alt="晴空下沿东江岸重建的惠州朝京门仿古城楼与石砖城墙" loading="lazy" decoding="async">
+            <span class="photo-badge">朝京门 · 民国拆城往事</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">东江畔的朝京门城楼</h4>
+            <div class="cap-meta">现代重建城楼 · 民国二十年拆城墙</div>
+            <p class="cap-desc">如今见到的两层朝京门完全是现代重建，端午午后同样没人。旧城墙在民国二十年前后为卫生、交通与筑屋被大规模拆除，站在文化保护与经济民生两端回看，既觉得可惜，又很难简单否定。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-06 · 端午午后惠州西湖">
+          <div class="photo-frame">
+            <img src="assets/images/24-west-lake.webp" alt="浓荫碧水、游人稀少的端午午后惠州西湖湖景" loading="lazy" decoding="async">
+            <span class="photo-badge">惠州西湖 · 六湖相连</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">端午无人的惠州西湖</h4>
+            <div class="cap-meta">免费开放 · 与杭州西湖截然不同</div>
+            <p class="cap-desc">端午周末几乎没人，听说惠州人这个时间都在喝早茶。这里和游人挤爆的杭州西湖完全不是一个概念，更像是本地街坊早晚散步的城市大公园。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-07 · 西湖泗洲塔">
+          <div class="photo-frame">
+            <img style="object-position:50% 24%" src="assets/images/25-sizhou-pagoda.webp" alt="高耸在惠州西湖孤山浓密绿树之上的古朴砖砌泗洲塔" loading="lazy" decoding="async">
+            <span class="photo-badge">孤山古塔 · 泗洲塔</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">孤山上的泗洲塔</h4>
+            <div class="cap-meta">始建于唐、明万历重修 · 邻近王朝云墓</div>
+            <p class="cap-desc">浓荫深处的七层八角古砖塔，塔下不远便是苏轼爱妾王朝云的六如亭与墓园——专门查了一下，墓体历代只修整过外观，仍保留着原有古迹。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-08 · 丰渚园水榭">
+          <div class="photo-frame">
+            <img src="assets/images/26-fengzhu-garden.webp" alt="晴空下惠州西湖丰渚园精致的岭南水榭亭台与池塘" loading="lazy" decoding="async">
+            <span class="photo-badge">丰渚园 · 荷花与水鸟</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">丰渚园荷池与水榭</h4>
+            <div class="cap-meta">西湖平湖一角 · 摄影长焦常驻地</div>
+            <p class="cap-desc">三面环水的小园子，夏天的荷花与水鸟是这里的主要卖点，池边聚着不少架起长焦大炮耐心蹲守的摄影人。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-09 · 准提寺檐下红灯">
+          <div class="photo-frame">
+            <img style="object-position:50% 28%" src="assets/images/27-zhunti-temple.webp" alt="红灯笼高挂的惠州西湖准提寺飞檐与匾额" loading="lazy" decoding="async">
+            <span class="photo-badge">准提寺 · 苏曼殊故迹</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">西湖畔的准提寺</h4>
+            <div class="cap-meta">清末诗僧苏曼殊出家旧地 · 重修中轴格局</div>
+            <p class="cap-desc">虽是清末诗僧苏曼殊出家处，如今的装修、大雄宝殿配钟鼓楼与中轴对称格局，已经很像各地重修后的现代寺庙——走得多了会发现，国内许多原本小而简陋的古寺，重修后几乎都套用了同一套明清宅院范本。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-10 · 陈炯明史料馆">
+          <div class="photo-frame">
+            <img src="assets/images/28-chen-jiongming.webp" alt="惠州西湖旁静谧整洁的陈炯明史料馆展厅入口" loading="lazy" decoding="async">
+            <span class="photo-badge">近代史切片 · 史料馆</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">静谧的陈炯明史料馆</h4>
+            <div class="cap-meta">紫薇山旁 · 重读民初革命往事</div>
+            <p class="cap-desc">同样空无一人。顺着展陈重新认识了一段革命年代往事——当年苏联神通广大、远隔几千里来「送温暖」，陈炯明却选择了拒绝，背后折射出民初联省自治与政局路线的激烈分歧。</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="curiosity-grid reveal">
+        <div class="curiosity-item photo-card-bg">
+          <img class="card-bg-img" src="assets/images/24-west-lake.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h4 class="curiosity-q">中国为何遍地西湖</h4>
+          <p class="curiosity-a">从杭州、惠州到福州、颍州，全国叫「西湖」的多达三十余处——古人筑城多顺地形引水蓄湖于城西，再借杭州西湖与苏轼诗词的盛名雅称之。惠州西湖古称丰湖，正是因苏轼连写佳句而以「西湖」闻名。</p>
+        </div>
+
+        <div class="curiosity-item photo-card-bg">
+          <img class="card-bg-img" src="assets/images/19-huamao-plaza.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h4 class="curiosity-q">端午空城与空调商场</h4>
+          <p class="curiosity-a">第三天从中山公园、朝京门、西湖、陈炯明馆一路走到芳记甘蔗汁全都冷冷清清（芳记坐了半小时只卖两杯、斑斓粉也没卖），实在纳闷端午周末都没人那平时怎么活？直到走进港惠购物中心才看见人山人海——<strong>大热天大概只有有空调的地方才有人</strong>，人多到奶茶都不想排队，直接去车站回深圳。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 终章：交通与食记 ==================== -->
+    <section class="chapter ch-epilogue" id="epilogue">
+      <div class="chapter-head reveal">
+        <div class="chapter-kicker">EPILOGUE</div>
+        <h2>交通与食记</h2>
+        <div class="chapter-meta">深惠交通对照表、惠州风物备忘与 4 张鹅城遗珠</div>
+      </div>
+
+      <div class="table-wrap reveal" id="transit-matrix">
+        <div class="table-head">
+          <h3>实走交通对照</h3>
+          <span>票价、耗时与实操体验速查</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>路段</th><th>方式与票价</th><th>实测体感与建议</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>深圳东 → 惠州站</td><td>普速绿皮车 · 16.5 元</td><td>极便宜但站票局促，提前买座或选高铁/大巴更从容</td></tr>
+              <tr><td>惠城 → 惠东 / 平海</td><td>8 号快线 · 26 元（60km）</td><td>性价比高、沿途停靠方便；下车后接驳避免轻信漫天要价黑车</td></tr>
+              <tr><td>双月湾 → 惠东站</td><td>本地预约小巴 · 25 元</td><td>可微信预约并电话确认，随叫随走、空调舒适，比盲等网约车靠谱</td></tr>
+              <tr><td>惠州汽车站 → 罗湖</td><td>城际大巴 · 65 元</td><td>车况舒适、直达罗湖口岸附近，票价偏贵但省去换乘折腾</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="feature-box photo-card-bg reveal">
+        <img class="card-bg-img" src="assets/images/08-goose-bridge.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <h3>鹅城风物与重游备忘</h3>
+        <p>三天把惠城江岸、稔平半岛与西湖老城摸了一遍，也顺手把实测稳妥的吃住与留待下次补上的地方记在一起：</p>
+        <div class="todo-chips">
+          <span class="todo-chip">丽呈宋韵酒店（江北会展旁，性价比高）</span>
+          <span class="todo-chip">意来横沥汤粉 ＋ 仁香大份肠粉</span>
+          <span class="todo-chip">水东街惠街牛锅 ＋ 兴记 / 芳记甘蔗冰</span>
+          <span class="todo-chip">本土品牌：黑门咖啡、森茶（下次补尝）</span>
+          <span class="todo-chip">下次深游：罗浮山循苏轼旧径登飞云顶</span>
+          <span class="todo-chip">小众备选：惠东大南山与傍晚水东街夜市</span>
+        </div>
+      </div>
+
+      <details class="backup-section reveal" id="backups">
+        <summary>附录｜4 张鹅城遗珠（点开看大图）</summary>
+        <div class="backup-body">
+          <div class="backup-grid">
+            <figure class="exhibit-card" data-lightbox data-code="遗珠 · 东坡祠门廊红灯">
+              <div class="photo-frame">
+                <img style="object-position:50% 42%" src="assets/images/b1-dongpo-lanterns.webp" alt="深色木框与两盏红灯笼框住的白鹤峰东坡祠庭院" loading="lazy" decoding="async">
+                <span class="photo-badge">白鹤峰 · 框景红灯</span>
+              </div>
+              <figcaption>
+                <h4 class="cap-title">东坡祠门廊与红灯</h4>
+                <div class="cap-meta">白鹤峰故居庭院 · 门框构图</div>
+                <p class="cap-desc">透过深色木门框望向院外晴空，两盏红灯挂在东坡祠门廊两侧。</p>
+              </figcaption>
+            </figure>
+
+            <figure class="exhibit-card" data-lightbox data-code="遗珠 · 内海归航渔船">
+              <div class="photo-frame">
+                <img src="assets/images/b2-inner-bay-boats.webp" alt="深蓝海面上静静停泊在青山脚下的双月湾内海渔船群" loading="lazy" decoding="async">
+                <span class="photo-badge">大亚湾侧 · 静水渔港</span>
+              </div>
+              <figcaption>
+                <h4 class="cap-title">青山脚下的内海渔船</h4>
+                <div class="cap-meta">双月湾内海侧 · 平静泊港</div>
+                <p class="cap-desc">避开高楼视线后，大亚湾内海侧就是一片安静停满渔船的传统港湾。</p>
+              </figcaption>
+            </figure>
+
+            <figure class="exhibit-card" data-lightbox data-code="遗珠 · 丰渚园初绽荷花">
+              <div class="photo-frame">
+                <img src="assets/images/b3-fengzhu-lotus.webp" alt="惠州丰渚园浓绿荷叶间含苞初绽的粉色荷花" loading="lazy" decoding="async">
+                <span class="photo-badge">丰渚园 · 夏日荷花</span>
+              </div>
+              <figcaption>
+                <h4 class="cap-title">绿叶间的初绽荷花</h4>
+                <div class="cap-meta">端午午后 · 丰渚园荷池</div>
+                <p class="cap-desc">满池荷叶间的一枝粉色花苞，正午阳光下看着清亮。</p>
+              </figcaption>
+            </figure>
+
+            <figure class="exhibit-card" data-lightbox data-code="遗珠 · 晴空校车阵列">
+              <div class="photo-frame">
+                <img src="assets/images/b4-yellow-buses.webp" alt="湛蓝晴空下整齐排成一排的明黄色惠州校车" loading="lazy" decoding="async">
+                <span class="photo-badge">归程偶遇 · 明黄校车</span>
+              </div>
+              <figcaption>
+                <h4 class="cap-title">晴空下的明黄校车阵</h4>
+                <div class="cap-meta">前往惠州汽车站途中</div>
+                <p class="cap-desc">去汽车站搭返深大巴途中偶遇的一排亮黄色校车，在蓝天下很醒目。</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong><a href="../../../">温斯顿学习笔记</a> · 旅游笔记｜惠州山海志：东坡旧迹、古城与双月湾</strong></div>
+    <div>所有照片均已压缩并剥离 EXIF 隐私元数据；点击任意照片可全屏查看完整原比例大图，手机端左右滑动切换。</div>
+  </footer>
+
+  <!-- ==================== FULLSCREEN LIGHTBOX ==================== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="摄影大图预览">
+    <div class="lb-header">
+      <span id="lbCounter">01 / 34</span>
+      <button class="lb-close" id="lbClose" type="button" aria-label="关闭预览">×</button>
+    </div>
+    <div class="lb-stage">
+      <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="上一张">‹</button>
+      <img id="lbImg" src="" alt="">
+      <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="下一张">›</button>
+    </div>
+    <div class="lb-footer">
+      <h4 class="lb-title" id="lbTitle"></h4>
+      <p class="lb-caption" id="lbCaption"></p>
+    </div>
+  </div>
+
+  <script src="../../../_shared/note-base.js"></script>
+</body>
+</html>

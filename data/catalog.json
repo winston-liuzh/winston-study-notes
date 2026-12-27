@@ -32,6 +32,16 @@
       "tags": ["历史地理", "互动地图", "时间轴"]
     },
     {
+      "id": "202606-huizhou",
+      "title": "惠州山海志：东坡旧迹、古城与双月湾",
+      "category": "travel",
+      "visibility": "public",
+      "path": "./notes/travel/202606-huizhou/",
+      "cover": "./notes/travel/202606-huizhou/assets/images/00-hero-shuangyue.webp",
+      "summary": "含惠州空间动线与双月湾陆连岛地貌剖面：白鹤峰东坡祠、合江楼夜色、明代平海古城、双月湾大星山全景、惠州西湖与岭南商圈观察。",
+      "tags": ["惠州", "苏东坡", "双月湾", "平海古城", "惠州西湖", "城市观察"]
+    },
+    {
       "id": "202510-yubeng",
       "title": "雨崩转山：梅里徒步志",
       "category": "travel",
@@ -43,7 +53,7 @@
     },
     {
       "id": "202409-italy",
-      "title": "意大利纵贯侧记：在几百年的石头城里，看文明与松弛",
+      "title": "意大利纵贯：穿越五城，领略亚平宁光影",
       "category": "travel",
       "visibility": "public",
       "path": "./notes/travel/202409-italy/",
@@ -53,12 +63,12 @@
     },
     {
       "id": "sz-hk-hiking",
-      "title": "深港山海徒步志：24 趟实走攻略与山野相册",
+      "title": "深港山海徒步志：实走攻略与山野相册",
       "category": "travel",
       "visibility": "public",
       "path": "./notes/travel/sz-hk-hiking/",
       "cover": "./notes/travel/sz-hk-hiking/assets/albums/hero/01.webp",
-      "summary": "深圳 13 趟＋香港 11 趟独立行程攻略卡：每趟含年月、起止时段、交通、耗时、装备与专属多图相册，支持一键筛选。",
+      "summary": "深圳与香港独立行程攻略卡（持续更新）：每趟含年月、起止时段、交通、耗时、装备与专属多图相册，支持一键筛选。",
       "tags": ["深港徒步", "路线攻略", "麦理浩径", "七娘山", "梧桐山", "亚婆髻"]
     },
     {
