@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c0e13">
+  <title>越南漫游：从西贡街头到富国岛 · 温斯顿学习笔记</title>
+  <meta name="description" content="温斯顿学习笔记｜越南南行四日纪行：胡志明市摩托车潮、1886 年法式中央邮局、粉色教堂与双层夜游巴士、清晨阳台朝霞、富国岛 25 分钟跨海缆车与调色盘海面、海洋之吻水舞秀与战争遗迹博物馆。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../_shared/note-base.css">
+  <style>
+    /* 越南专属章节主题色：西贡琥珀 / 暮色霓虹 / 富国海青 / 越战深红 / 返程靛蓝 */
+    .ch-saigon-day { --accent: #dbb674; }
+    .ch-saigon-night { --accent: #e59a54; }
+    .ch-phuquoc { --accent: #48a2c0; }
+    .ch-finale { --accent: #cc584c; }
+    .ch-epilogue { --accent: #52ad8d; }
+
+    .hero-bg img {
+      object-position: center 54%;
+      filter: brightness(0.76) contrast(1.06);
+    }
+
+    /* 首屏简介四联速览图条 */
+    .preview-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    @media (min-width: 720px) {
+      .preview-strip { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    }
+
+    .preview-tile {
+      position: relative;
+      display: block;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #07090d;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .preview-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .preview-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .preview-tile:hover img {
+      transform: scale(1.05);
+    }
+
+    .preview-tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 42%, rgba(8, 10, 15, 0.9) 100%);
+      pointer-events: none;
+    }
+
+    .preview-cap {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 9px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .preview-cap strong {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      color: #fffbf2;
+      line-height: 1.3;
+    }
+
+    .preview-cap span {
+      font-size: 0.72rem;
+      color: var(--gold);
+    }
+
+    /* 提亮视角 01-04 实拍底图 */
+    .lens-card.photo-card-bg > .card-bg-img {
+      opacity: 0.6;
+      filter: brightness(1.08) saturate(1.08) contrast(1.05);
+    }
+
+    .lens-card.photo-card-bg:hover > .card-bg-img {
+      opacity: 0.72;
+    }
+
+    .lens-card.photo-card-bg::before {
+      background: linear-gradient(
+        108deg,
+        rgba(11, 13, 19, 0.87) 0%,
+        rgba(12, 15, 22, 0.64) 55%,
+        rgba(12, 15, 22, 0.32) 100%
+      );
+    }
+
+    .lens-card h3,
+    .lens-card p {
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72);
+    }
+
+    /* 路线图 & 富国岛格局 SVG 卡片 */
+    .viz-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .viz-card {
+      background: linear-gradient(180deg, rgba(22, 27, 36, 0.95), rgba(15, 19, 27, 0.96));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    .viz-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 15px 20px;
+      border-bottom: 1px solid rgba(219, 182, 116, 0.14);
+      background: rgba(219, 182, 116, 0.05);
+    }
+
+    .viz-head h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      color: #faf6ee;
+    }
+
+    .viz-head span {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    .viz-body {
+      padding: 14px 16px 16px;
+      overflow-x: auto;
+    }
+
+    .atlas-svg,
+    .island-svg {
+      display: block;
+      width: 100%;
+      min-width: 640px;
+      height: auto;
+    }
+
+    .viz-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 10px 20px 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .viz-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .viz-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .todo-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .todo-chip {
+      font-size: 0.82rem;
+      color: #f3ecdc;
+      background: rgba(219, 182, 116, 0.12);
+      border: 1px solid rgba(219, 182, 116, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <nav class="top-nav" aria-label="章节导航">
+    <div class="top-nav-inner">
+      <a class="nav-brand" href="../../../">温斯顿学习笔记</a>
+      <div class="nav-links">
+        <a href="../../../">← 总目录</a>
+        <a href="#prologue">南越四记</a>
+        <a href="#vietnam-atlas">航线动线</a>
+        <a href="#saigon-day">西贡白昼</a>
+        <a href="#saigon-night">夜色朝霞</a>
+        <a href="#phu-quoc">富国山海</a>
+        <a href="#saigon-finale">返城尾声</a>
+        <a href="#epilogue">出行备忘</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <header class="hero" id="top">
+    <div class="hero-bg">
+      <img src="assets/images/00-hero-vietnam-sunset.webp" alt="富国岛西岸傍晚漫天晚霞与海面木桩剪影" fetchpriority="high">
+    </div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">温斯顿学习笔记 · 旅游笔记｜越南胡志明市 × 富国岛</div>
+      <h1>越南漫游<br>从西贡街头到富国岛</h1>
+      <p class="hero-sub">红眼直飞西贡，在密集的摩托车流、1886 年法式中央邮局、咖啡公寓与双层夜游巴士里读懂胡志明市；随后短飞泰国湾富国岛，乘 25 分钟跨海缆车越过调色盘般的海水，再回到西贡战争遗迹博物馆与深夜越南粉收尾。</p>
+      <div class="hero-stats">
+        <span class="stat-pill"><strong>34 张</strong> 实拍精选（含 4 张南越遗珠）</span>
+        <span class="stat-pill"><strong>胡志明市 × 富国岛 × 香岛</strong></span>
+        <span class="stat-pill"><strong>南越航线图 × 城市观察 × 避坑速查</strong></span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#prologue">一路南行 ↓</a>
+        <a class="btn btn-ghost" href="#vietnam-atlas">南越空间航线</a>
+        <a class="btn btn-ghost" href="#saigon-day">四段行纪主线</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 引子与南越航线图 ==================== -->
+    <section class="chapter ch-saigon-day" id="prologue">
+      <div class="chapter-head reveal">
+        <div class="chapter-kicker">PROLOGUE</div>
+        <h2>南越四记</h2>
+        <div class="chapter-meta">西贡摩托车潮 · 1886 年邮局与旧城 · 富国岛晴空缆车 · 四日实测与防坑</div>
+      </div>
+
+      <!-- 沿途四联速览图条 -->
+      <div class="preview-strip reveal" aria-label="越南南行光影速览">
+        <a class="preview-tile" href="#saigon-day">
+          <img style="object-position:50% 42%" src="assets/images/06-central-post-office.webp" alt="胡志明市 1886 年法国兴建的中央邮局铁艺拱顶大厅" loading="lazy" decoding="async">
+          <span class="preview-cap"><strong>中央邮局</strong><span>1886 年法建穹顶与手绘地图 →</span></span>
+        </a>
+        <a class="preview-tile" href="#saigon-night">
+          <img src="assets/images/09-saigon-night-bus.webp" alt="双层夜游巴士顶层俯瞰胡志明市夜间车河" loading="lazy" decoding="async">
+          <span class="preview-cap"><strong>西贡夜流</strong><span>双层巴士俯瞰车海与朝霞 →</span></span>
+        </a>
+        <a class="preview-tile" href="#phu-quoc">
+          <img src="assets/images/17-cablecar-soaring.webp" alt="富国岛跨海缆车凌空飞越碧蓝海峡与热带岛屿" loading="lazy" decoding="async">
+          <span class="preview-cap"><strong>跨海缆车</strong><span>25 分钟飞越调色盘海水 →</span></span>
+        </a>
+        <a class="preview-tile" href="#phu-quoc">
+          <img src="assets/images/23-phuquoc-fiery-sunset.webp" alt="富国岛西岸火烧云落日与海中木桩剪影" loading="lazy" decoding="async">
+          <span class="preview-cap"><strong>富国晚霞</strong><span>泰国湾日落与海洋之吻 →</span></span>
+        </a>
+      </div>
+
+      <div class="lens-grid reveal">
+        <div class="lens-card photo-card-bg">
+          <img class="card-bg-img" style="object-position:55% 48%" src="assets/images/01-motorbike-stream.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="lens-tag">视角 01</span>
+          <h3>摩托车与街头生态</h3>
+          <p>胡志明市两车道直贴马路边，摩托车硬占一车道半，格局很像桃园但规模大得多；过马路摩托车不怎么让行人，要脸皮厚一点才过得去。出租车几乎车均观音神像，司机主动下车搬行李却不讨小费。</p>
+        </div>
+
+        <div class="lens-card photo-card-bg">
+          <img class="card-bg-img" style="object-position:50% 42%" src="assets/images/06-central-post-office.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="lens-tag">视角 02</span>
+          <h3>法式旧迹与消费分层</h3>
+          <p>1886 年的中央邮局、粉色教堂和美术馆保留着浓郁的法属印支底色，但美术馆窗户敞开对流，文物保护规格明显偏低。街头消费跨度极大：一杯盐咖啡两万盾也有、二十万盾也有。</p>
+        </div>
+
+        <div class="lens-card photo-card-bg">
+          <img class="card-bg-img" style="object-position:56% 50%" src="assets/images/19-palette-sea.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="lens-tag">视角 03</span>
+          <h3>晴空决定富国岛上限</h3>
+          <p>离开胡志明时天正下雨，落地富国岛却晴空万里、洁白云朵下缘齐刷刷排开。25 分钟跨海缆车下，海水从浅绿过渡到深蓝像调色盘里的颜料——这种海岛，天气好不好直接决定整趟观感。</p>
+        </div>
+
+        <div class="lens-card photo-card-bg">
+          <img class="card-bg-img" style="object-position:52% 45%" src="assets/images/29-war-museum.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="lens-tag">视角 04</span>
+          <h3>四日实测与防坑细节</h3>
+          <p>一路下来竟全程没有肠胃不适，治安也比预期平稳，只在公园遇上主动搭讪顺手刷鞋的套路。消费记得看清是否含税和服务费，寄存行李与超时费也留有商量余地。</p>
+        </div>
+      </div>
+
+      <!-- ==================== SVG #1：南越航线与空间动线 ==================== -->
+      <div class="viz-stack reveal" id="vietnam-atlas">
+        <div class="viz-card">
+          <div class="viz-head">
+            <h3>南越航线与空间动线</h3>
+            <span>深圳红眼直飞胡志明市 → 短飞泰国湾富国岛 → 返西贡补逛后回深</span>
+          </div>
+          <div class="viz-body">
+            <svg class="atlas-svg" viewBox="0 0 920 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="南越航线与胡志明市至富国岛空间动线图">
+              <defs>
+                <linearGradient id="vnSea" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0b1522"/>
+                  <stop offset="100%" stop-color="#070f19"/>
+                </linearGradient>
+                <linearGradient id="vnLand" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#202836"/>
+                  <stop offset="100%" stop-color="#151b26"/>
+                </linearGradient>
+                <radialGradient id="sgnGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#e59a54" stop-opacity="0.34"/>
+                  <stop offset="100%" stop-color="#e59a54" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="pqcGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#48a2c0" stop-opacity="0.36"/>
+                  <stop offset="100%" stop-color="#48a2c0" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <rect x="0" y="0" width="920" height="420" rx="8" fill="url(#vnSea)"/>
+
+              <!-- 经纬暗格 -->
+              <g stroke="rgba(122,208,235,0.06)" stroke-width="1">
+                <line x1="0" y1="84" x2="920" y2="84"/>
+                <line x1="0" y1="168" x2="920" y2="168"/>
+                <line x1="0" y1="252" x2="920" y2="252"/>
+                <line x1="0" y1="336" x2="920" y2="336"/>
+                <line x1="184" y1="0" x2="184" y2="420"/>
+                <line x1="368" y1="0" x2="368" y2="420"/>
+                <line x1="552" y1="0" x2="552" y2="420"/>
+                <line x1="736" y1="0" x2="736" y2="420"/>
+              </g>
+
+              <!-- 中南半岛南端陆地（柬越边境 + 南越 + 湄公河三角洲 + 金瓯角） -->
+              <path d="
+                M 0 0 L 642 0
+                Q 636 62, 622 114
+                Q 604 166, 566 204
+                Q 520 242, 466 266
+                Q 426 284, 396 318
+                Q 374 342, 344 352
+                Q 318 358, 306 336
+                Q 296 314, 312 284
+                Q 322 260, 300 242
+                Q 266 218, 224 206
+                Q 176 190, 128 168
+                Q 66 140, 0 118 Z"
+                fill="url(#vnLand)" stroke="rgba(219,182,116,0.4)" stroke-width="1.6"/>
+
+              <!-- 湄公河三角洲水系 -->
+              <g fill="none" stroke="rgba(82,173,141,0.44)" stroke-width="2" stroke-linecap="round">
+                <path d="M 332 108 Q 378 162, 418 206 Q 442 232, 468 258"/>
+                <path d="M 358 144 Q 388 198, 422 254"/>
+                <path d="M 418 112 Q 448 156, 478 214"/>
+              </g>
+              <text x="412" y="242" fill="#7ec4ab" font-size="10" text-anchor="middle">湄公河三角洲</text>
+
+              <!-- 富国岛与香岛 -->
+              <path d="M 218 228 L 244 232 Q 250 254, 240 282 L 228 298 Q 214 276, 212 248 Z"
+                    fill="#273545" stroke="#48a2c0" stroke-width="1.8"/>
+              <circle cx="232" cy="312" r="4" fill="#273545" stroke="#dbb674" stroke-width="1.3"/>
+
+              <!-- 区域光晕 -->
+              <ellipse cx="486" cy="176" rx="92" ry="56" fill="url(#sgnGlow)"/>
+              <ellipse cx="232" cy="264" rx="74" ry="54" fill="url(#pqcGlow)"/>
+
+              <!-- 海域与周边标注 -->
+              <text x="116" y="302" fill="#6fb3cc" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="2">泰 国 湾</text>
+              <text x="116" y="319" fill="#648399" font-size="10" text-anchor="middle">（富国岛西岸面海看落日）</text>
+
+              <text x="774" y="286" fill="#6fb3cc" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="2">南 海</text>
+              <text x="774" y="303" fill="#648399" font-size="10" text-anchor="middle">（深越直飞航路）</text>
+
+              <text x="232" y="138" fill="#8fa0b5" font-size="11" text-anchor="middle">柬埔寨方向</text>
+              <text x="536" y="96" fill="#9fb0c4" font-size="11" text-anchor="middle">越南中南部海岸</text>
+
+              <!-- 东北角：深圳出发/返程锚点 -->
+              <circle cx="818" cy="54" r="7" fill="#8fa6dc" stroke="#fff" stroke-width="1.4"/>
+              <text x="818" y="36" fill="#dce6ff" font-size="12" font-weight="700" text-anchor="middle">深圳宝安（起止）</text>
+
+              <!-- 航线 1：深圳 ⇄ 胡志明市 -->
+              <path d="M 812 58 Q 674 96, 494 172" fill="none" stroke="#8fa6dc" stroke-width="2.4" stroke-dasharray="7 5"/>
+              <rect x="614" y="114" width="168" height="24" rx="4" fill="rgba(12,14,19,0.9)" stroke="rgba(143,166,220,0.45)"/>
+              <text x="698" y="130" fill="#dce6ff" font-size="10.5" text-anchor="middle">红眼直飞 ⇄ 约 2.5 小时</text>
+
+              <!-- 航线 2：胡志明市 ⇄ 富国岛 -->
+              <path d="M 480 180 Q 368 202, 248 256" fill="none" stroke="#dbb674" stroke-width="2.6" stroke-dasharray="6 4"/>
+              <rect x="296" y="176" width="144" height="24" rx="4" fill="rgba(12,14,19,0.9)" stroke="rgba(219,182,116,0.48)"/>
+              <text x="368" y="192" fill="#f5e3ba" font-size="10.5" text-anchor="middle">内陆短飞 ⇄ 约 1 小时</text>
+
+              <!-- 节点：胡志明市（西贡） -->
+              <circle cx="486" cy="176" r="8" fill="#e59a54" stroke="#fff" stroke-width="1.6"/>
+              <line x1="494" y1="178" x2="578" y2="206" stroke="rgba(229,154,84,0.75)" stroke-width="1.1"/>
+              <text x="584" y="204" fill="#ffe4c4" font-size="12.5" font-weight="700">胡志明市（西贡）</text>
+              <text x="584" y="219" fill="#d9c2a3" font-size="9.8">Day 1 昼夜 ＋ Day 2 朝霞 ＋ Day 4 返城</text>
+              <text x="584" y="233" fill="#b8a995" font-size="9.5">中央邮局 / 粉教堂 / 咖啡公寓 / 战争博物馆</text>
+
+              <!-- 节点：富国岛（标签避开陆地轮廓线，落在下方开阔海面） -->
+              <circle cx="232" cy="264" r="7.5" fill="#48a2c0" stroke="#fff" stroke-width="1.6"/>
+              <line x1="242" y1="274" x2="386" y2="338" stroke="rgba(72,162,192,0.8)" stroke-width="1.1"/>
+              <text x="394" y="334" fill="#a2e6fa" font-size="12.5" font-weight="700">富国岛 × 香岛</text>
+              <text x="394" y="349" fill="#9bc2d1" font-size="9.8">Day 2 暮色 ＋ Day 3 全岛山海</text>
+              <text x="394" y="363" fill="#8cb4c4" font-size="9.5">Seashell 泳池 / 25 分钟跨海缆车 / 海洋之吻</text>
+
+              <rect x="24" y="382" width="872" height="26" rx="6" fill="rgba(255,255,255,0.035)" stroke="rgba(219,182,116,0.16)"/>
+              <text x="460" y="399" fill="#d8d2c6" font-size="11" text-anchor="middle">行程节奏：深圳红眼直飞西贡 → 城市昼夜与清晨朝霞 → 短飞泰国湾富国岛两天看海 → 返西贡补逛历史地标后红眼回深。</text>
+            </svg>
+          </div>
+          <div class="viz-legend">
+            <span class="viz-legend-item"><span class="viz-dot" style="background:#dbb674;"></span>Day 1 西贡白昼</span>
+            <span class="viz-legend-item"><span class="viz-dot" style="background:#e59a54;"></span>Day 1–2 西贡夜色与朝霞</span>
+            <span class="viz-legend-item"><span class="viz-dot" style="background:#48a2c0;"></span>Day 2–3 富国岛与香岛</span>
+            <span class="viz-legend-item"><span class="viz-dot" style="background:#cc584c;"></span>Day 4 返西贡与尾声</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第一章：西贡白昼（8张，偶数） ==================== -->
+    <section class="chapter ch-saigon-day" id="saigon-day">
+      <div class="chapter-head reveal">
+        <div class="chapter-kicker">CHAPTER 01</div>
+        <h2>西贡白昼</h2>
+        <div class="chapter-meta">新山一凌晨入境、摩托车潮、米其林越南粉、美术馆、咖啡公寓、中央邮局与粉色教堂</div>
+      </div>
+
+      <p class="prose reveal">凌晨落地新山一机场，入境大厅电脑不灵、监控不多，队排得极长——打印好的 e-visa 问了三个人都说不用换另纸签，直接排队便过了关。清晨睡几个小时起身进城，胡志明市的太阳亮得刺眼，从一碗米其林肋排越南粉开始，一路穿过法式旧建筑、小巷鸡蛋咖啡与收费搭电梯的咖啡公寓。</p>
+
+      <div class="exhibit-grid">
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-01 · 西贡摩托车潮">
+          <div class="photo-frame">
+            <img src="assets/images/01-motorbike-stream.webp" alt="胡志明市街头红灯前密集排开的摩托车车队" loading="lazy" decoding="async">
+            <span class="photo-badge">第一印象 · 摩托车流</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">占满一车道半的摩托车</h4>
+            <div class="cap-meta">两车道直贴马路边缘 · 格局像桃园但规模大得多</div>
+            <p class="cap-desc">一早出门立刻被西贡的交通形态震撼：两车道直贴着路沿，摩托车硬是挤出一车道半，整体很像台湾桃园但城市规模大得多。出租车几乎车均摆一尊观音神像，司机还会主动下车开后备箱、服务很好也不讨小费。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-02 · 米其林越南粉">
+          <div class="photo-frame">
+            <img src="assets/images/02-michelin-pho.webp" alt="配鲜绿香草与大块肋排的胡志明市米其林越南粉" loading="lazy" decoding="async">
+            <span class="photo-badge">西贡第一餐 · 肋排粉</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">艳阳下的米其林越南粉</h4>
+            <div class="cap-meta">8.5 万盾一碗粉 · 3 万盾冰沙</div>
+            <p class="cap-desc">窗外晴空万里，一碗带大块肋排的米其林越南粉端上来很扎实，肋排炖得好吃，配上一杯 3 万盾的冰沙，瞬间把红眼航班的疲惫压下去一半。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-03 · 胡志明市美术馆">
+          <div class="photo-frame">
+            <img src="assets/images/03-art-museum.webp" alt="晴空下的鹅黄色法式老建筑胡志明市美术馆" loading="lazy" decoding="async">
+            <span class="photo-badge">法式老建筑 · 美术馆</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">敞窗对流的美术馆</h4>
+            <div class="cap-meta">门票 3 万盾 · 展品与说明偏少</div>
+            <p class="cap-desc">鹅黄色殖民老楼外观抢眼，里头展品与文字介绍不算多，而且窗户直接敞开和室外空气对流——联想到此前在岘港占婆雕刻博物馆也是类似做法，越南对文物保护的环境规格确实偏低。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-04 · Little Hanoi 鸡蛋咖啡">
+          <div class="photo-frame">
+            <img style="object-position:50% 48%" src="assets/images/04-egg-coffee.webp" alt="Little Hanoi 小巷咖啡馆里浓稠挂壁的热鸡蛋咖啡" loading="lazy" decoding="async">
+            <span class="photo-badge">小巷咖啡 · 鸡蛋咖啡</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">像一碗粥的热鸡蛋咖啡</h4>
+            <div class="cap-meta">Little Hanoi · 人均约 20 元 · 藏在精致小巷里</div>
+            <p class="cap-desc">店面藏在小巷里，装修颇精致。因为感冒没敢点冰饮，点了杯热的鸡蛋咖啡——端上来浓稠绵厚，喝起来仿佛一碗热粥，完全没有任何解渴功能。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-05 · 咖啡公寓电梯收费牌">
+          <div class="photo-frame">
+            <img src="assets/images/05-cafe-apartment.webp" alt="胡志明市咖啡公寓内标注抵扣电梯费的咖啡店招牌" loading="lazy" decoding="async">
+            <span class="photo-badge">网红老楼 · 咖啡公寓</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">转钥匙才能按的收费电梯</h4>
+            <div class="cap-meta">电梯费 3000 盾 · Saigon Oi 喝奶茶</div>
+            <p class="cap-desc">上咖啡公寓搭电梯一人要交 3000 越南盾，一位阿姨一边吃午餐一边收钱，必须转一下钥匙才能按楼层，属于自己给自己创造就业机会。楼上 Saigon Oi 风景很好，窗外成群的鸟按队形飞来飞去，不过珍珠奶茶偏甜、珍珠不够弹（查了下说是本地豆子品质一般，习惯靠重糖掩盖）。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-06 · 1886 年中央邮局">
+          <div class="photo-frame">
+            <img style="object-position:50% 42%" src="assets/images/06-central-post-office.webp" alt="胡志明市 1886 年法国兴建的中央邮局对称铁艺拱顶大厅" loading="lazy" decoding="async">
+            <span class="photo-badge">1886 年法建 · 中央邮局</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">1886 年的法式中央邮局</h4>
+            <div class="cap-meta">邮票 6 万盾两组 · 墙藏法国手绘大地图</div>
+            <p class="cap-desc">踏进高耸对称的铁艺拱顶大厅，一百多年前的法式老建筑质感立刻显现，两侧墙上还留着法国地理学家手绘的大幅西贡地图。买邮票时发现个冷知识：寄往中国大陆、台湾甚至意大利，竟然全都是同一档邮资。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-07 · 耶稣圣心堂粉色教堂">
+          <div class="photo-frame">
+            <img src="assets/images/07-pink-church.webp" alt="从街对面咖啡馆二楼木窗框望出去的胡志明市粉色教堂" loading="lazy" decoding="async">
+            <span class="photo-badge">网红地标 · 粉色教堂</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">木窗框里的粉色教堂</h4>
+            <div class="cap-meta">对面观景位消费 · 标价不含 8% 税与 5% 服务费</div>
+            <p class="cap-desc">粉色教堂算典型网红点，不来可惜，从街对面咖啡馆二楼木窗望过去构图极好。不过这类游客热点消费要留个心眼：菜单标价不含 8% 税和 5% 服务费，结账前没看清很容易当场用英文吵一架。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-08 · 蓝墙下的西贡小板凳">
+          <div class="photo-frame">
+            <img src="assets/images/08-saigon-street-coffee.webp" alt="胡志明市蓝色卷帘门前坐在塑料小凳上喝冰咖啡聊天的本地大叔" loading="lazy" decoding="async">
+            <span class="photo-badge">街头日常 · 塑料凳咖啡</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">蓝墙与塑料凳上的日常</h4>
+            <div class="cap-meta">西贡老街一角 · 供神咖啡与街边慢聊</div>
+            <p class="cap-desc">走过满街卖衣鞋磁铁的 Duong Le Loi 纪念品街区（有的店禁止拍照挺搞笑的），拐进小巷到处是摆几张矮塑料凳就能坐一下午的街边咖啡摊；不少小店门口地上还会给神明摆一杯喝了一半的咖啡，是西贡街头很有意思的小细节。</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================== 第二章：夜色朝霞（6张，偶数） ==================== -->
+    <section class="chapter ch-saigon-night" id="saigon-night">
+      <div class="chapter-head reveal">
+        <div class="chapter-kicker">CHAPTER 02</div>
+        <h2>夜色与朝霞</h2>
+        <div class="chapter-meta">Pizza 4P's、双层夜游巴士、70 米龙脑香树、市政厅夜景与清晨阳台朝霞</div>
+      </div>
+
+      <p class="prose reveal">傍晚先去米其林推荐的 Pizza 4P's 吃一顿极重效率的晚餐——迟到还会主动道歉，双拼披萨十分钟就出炉。入夜在 REX 酒店旁花 42 元登上双层夜游巴士，伴着高耸入云的龙脑香树穿行灯火通明的一郡夜色；次日清晨自然醒来，竟正好在阳台躺着撞见漫天朝霞。</p>
+
+      <div class="exhibit-grid">
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-01 · 夜游巴士俯瞰车海">
+          <div class="photo-frame">
+            <img src="assets/images/09-saigon-night-bus.webp" alt="从双层敞篷夜游巴士顶层俯瞰胡志明市晚高峰红灯车流与摩托车群" loading="lazy" decoding="async">
+            <span class="photo-badge">夜游巴士 · 42 元</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">双层巴士俯瞰西贡车海</h4>
+            <div class="cap-meta">REX 酒店旁登车 · 配耳机多语讲解</div>
+            <p class="cap-desc">四十二元的双层夜游巴士性价比极高，坐在敞篷二层居高临下穿行在摩托车与出租车的红色尾灯河里，胡志明市的夜景远比想象中华丽。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-02 · 龙脑香树与夜色穹顶">
+          <div class="photo-frame">
+            <img src="assets/images/10-saigon-night-trees.webp" alt="夜色中胡志明市亮灯的穹顶建筑、现代高楼与高大热带行道树" loading="lazy" decoding="async">
+            <span class="photo-badge">城市树冠 · 龙脑香树</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">高耸的龙脑香树与夜色</h4>
+            <div class="cap-meta">街头随处可见的参天古木 · 可长至七十米</div>
+            <p class="cap-desc">车行途中满眼都是极其高大的行道树，一查叫龙脑香，据说能长到七十米高，把法式穹顶与玻璃幕墙全都裹在浓密树影里。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-03 · 市政厅夜灯">
+          <div class="photo-frame">
+            <img style="object-position:50% 38%" src="assets/images/11-city-hall-night.webp" alt="夜幕下金光璀璨、顶悬红旗的胡志明市市政厅法式建筑" loading="lazy" decoding="async">
+            <span class="photo-badge">阮惠大道 · 市政厅</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">灯火通明的市政厅</h4>
+            <div class="cap-meta">阮惠步行街北端 · 西贡标志性法式地标</div>
+            <p class="cap-desc">入夜后的胡志明市市政厅通体打上暖金灯光，整座广场人来人往，是整条夜游线路上最耀眼的一站。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-04 · 路边塑料凳夜宵摊">
+          <div class="photo-frame">
+            <img src="assets/images/12-saigon-sidewalk-stall.webp" alt="胡志明市老旧卷帘门前坐满食客的街头塑料凳夜宵摊" loading="lazy" decoding="async">
+            <span class="photo-badge">街头夜宵 · 食安观察</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">热闹又让人犹豫的路边摊</h4>
+            <div class="cap-meta">小板凳烤饼与夜宵 · 便利店十点便关门</div>
+            <p class="cap-desc">市政厅外围不少路边小板凳烤饼人气很旺，只是露天摆着的肉类看起来不知放了多久，食安多少让人捏把汗。另外便利店居然十点就关门，半夜买牙刷还得靠 Grab 外卖。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-05 · 清晨西贡朝霞">
+          <div class="photo-frame">
+            <img src="assets/images/13-saigon-dawn-skyline.webp" alt="清晨胡志明市高楼天际线上燃烧的橙红朝霞" loading="lazy" decoding="async">
+            <span class="photo-badge">清晨微亮 · 阳台朝霞</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">躺着看满天西贡朝霞</h4>
+            <div class="cap-meta">次日清晨 · 公寓阳台绝佳视角</div>
+            <p class="cap-desc">天刚蒙蒙亮自然醒来，拉开窗帘整个西贡天际线烧成一片橙红与绛紫——不用起早赶景点，直接躺着欣赏这幅朝霞，运气极好。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-06 · 晨光初亮的一郡天际线">
+          <div class="photo-frame">
+            <img src="assets/images/14-saigon-dawn-pastel.webp" alt="清晨粉紫晨光中逐渐苏醒的胡志明市高楼与低矮民居" loading="lazy" decoding="async">
+            <span class="photo-badge">清晨微光 · 新旧并置</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">晨光里的新旧屋顶</h4>
+            <div class="cap-meta">高楼剪影 × 密密麻麻的低矮铁皮屋</div>
+            <p class="cap-desc">天色转成柔和的粉蓝紫，前景低矮密集的老屋顶与远处笔直的现代高楼叠在一起，白日喧嚣还没启动，是西贡一天里最安静的十分钟。</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="curiosity-grid reveal">
+        <div class="curiosity-item photo-card-bg">
+          <img class="card-bg-img" src="assets/images/09-saigon-night-bus.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h4 class="curiosity-q">西贡服务体验的两极</h4>
+          <p class="curiosity-a">前一天晚上在 <strong>Pizza 4P's</strong> 见识到极好的服务——重视时间、迟到道歉、半半披萨十分钟出炉；次日午间去做 <strong>22 SPA</strong> 按摩却是另一番体验：脖子肩膀按得生疼，反复确认是不是 medium 强度，技师一边下手极重一边轻声细语问「OK？」，反差颇大。</p>
+        </div>
+
+        <div class="curiosity-item photo-card-bg">
+          <img class="card-bg-img" src="assets/images/13-saigon-dawn-skyline.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h4 class="curiosity-q">新山一机场内陆安检记</h4>
+          <p class="curiosity-a">下午从新山一机场飞富国岛，国内线安检要求<strong>脱鞋过检</strong>但不搜身，化妆品检查则翻得格外仔细。起飞时胡志明正落雨，航程一小时多一点，落地富国岛竟瞬间切换成万里无云的大晴天。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第三章：富国山海（10张，偶数） ==================== -->
+    <section class="chapter ch-phuquoc" id="phu-quoc">
+      <div class="chapter-head reveal">
+        <div class="chapter-kicker">CHAPTER 03</div>
+        <h2>富国山海</h2>
+        <div class="chapter-meta">Seashell 深水泳池、炭火鱿鱼火锅、25 分钟跨海缆车、香岛、日落小镇与海洋之吻</div>
+      </div>
+
+      <p class="prose reveal">落地富国岛第一眼便是极好的天气，一朵朵洁白的云下缘齐刷刷排开。两天时间把西岸与南端串了个完整：先泡进 Seashell 酒店够深的无边泳池、吃一顿真木炭煮的鱿鱼火锅、逛满是韩国游客的夜市；次日乘 25 分钟世界最长跨海缆车飞越调色盘般的海面登上香岛，傍晚回到西岸日落小镇看漫天火烧云与暴雨后照常开演的《海洋之吻》。</p>
+
+      <!-- SVG #2：富国岛东西岸与跨海缆车格局（紧贴富国岛实景对照） -->
+      <div class="viz-stack reveal" style="margin:18px 0 26px;">
+        <div class="viz-card">
+          <div class="viz-head">
+            <h3>富国岛东西岸与跨海缆车格局</h3>
+            <span>西岸看晚霞与海洋之吻 · 东岸酒店看晨海 · 南端安泰 25 分钟跨海直达香岛</span>
+          </div>
+          <div class="viz-body">
+            <svg class="island-svg" viewBox="0 0 920 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="富国岛东西岸与南端跨海缆车至香岛空间示意图">
+              <defs>
+                <linearGradient id="pqSea" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0b1a29"/>
+                  <stop offset="100%" stop-color="#08121d"/>
+                </linearGradient>
+                <linearGradient id="pqIsland" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#22343f"/>
+                  <stop offset="100%" stop-color="#192531"/>
+                </linearGradient>
+              </defs>
+
+              <rect x="0" y="0" width="920" height="340" rx="8" fill="url(#pqSea)"/>
+
+              <!-- 渐变浅绿→深蓝海域层次（香岛海峡） -->
+              <ellipse cx="468" cy="242" rx="135" ry="52" fill="rgba(72,162,192,0.16)"/>
+              <ellipse cx="468" cy="242" rx="76" ry="30" fill="rgba(82,173,141,0.18)"/>
+
+              <!-- 富国岛倒三角主岛轮廓 -->
+              <path d="
+                M 378 28 Q 456 22, 538 38
+                Q 556 76, 536 122
+                Q 514 166, 488 214
+                L 468 226
+                Q 446 212, 434 176
+                Q 412 132, 392 84
+                Q 372 52, 378 28 Z"
+                fill="url(#pqIsland)" stroke="rgba(219,182,116,0.52)" stroke-width="1.8"/>
+
+              <path d="M 432 108 Q 454 148, 466 218" fill="none" stroke="rgba(219,182,116,0.32)" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <text x="458" y="66" fill="#9fb8c7" font-size="11.5" font-weight="700" text-anchor="middle">富国岛主岛</text>
+              <text x="458" y="82" fill="#7c96a8" font-size="9.5" text-anchor="middle">（南北长约 50 km）</text>
+
+              <!-- 跨海缆车虚线：安泰/日落小镇 → 香岛 -->
+              <path d="M 464 218 L 468 284" fill="none" stroke="#dbb674" stroke-width="2.8" stroke-dasharray="5 3"/>
+
+              <!-- 南部群岛 + 香岛 -->
+              <ellipse cx="468" cy="288" rx="22" ry="11" fill="#233a3c" stroke="#52ad8d" stroke-width="1.8"/>
+              <circle cx="436" cy="252" r="5" fill="#20323a" stroke="rgba(82,173,141,0.6)" stroke-width="1"/>
+              <circle cx="496" cy="256" r="6" fill="#20323a" stroke="rgba(82,173,141,0.6)" stroke-width="1"/>
+
+              <!-- 左侧：西岸 -->
+              <circle cx="426" cy="118" r="6.5" fill="#48a2c0" stroke="#fff" stroke-width="1.4"/>
+              <line x1="418" y1="118" x2="314" y2="96" stroke="rgba(72,162,192,0.8)" stroke-width="1.1"/>
+              <text x="306" y="92" fill="#9be4fa" font-size="12" font-weight="700" text-anchor="end">西岸 · 阳东镇 / Seashell 酒店</text>
+              <text x="306" y="108" fill="#a2c4d4" font-size="9.8" text-anchor="end">深水泳池与私人海滩 · 炭火鱿鱼火锅 · 富国夜市</text>
+
+              <circle cx="458" cy="212" r="7" fill="#e59a54" stroke="#fff" stroke-width="1.5"/>
+              <line x1="450" y1="212" x2="314" y2="196" stroke="rgba(229,154,84,0.85)" stroke-width="1.1"/>
+              <text x="306" y="190" fill="#ffd9ad" font-size="12" font-weight="700" text-anchor="end">西南岸 · 日落小镇（安泰）</text>
+              <text x="306" y="206" fill="#d9be9c" font-size="9.8" text-anchor="end">地中海彩屋 · RuNam 咖啡 · 海洋之吻水舞烟火</text>
+              <text x="306" y="220" fill="#b8a48c" font-size="9.5" text-anchor="end">跨海缆车起点站（朝西直面晚霞）</text>
+
+              <!-- 右侧：机场 + 东岸 + 香岛 -->
+              <circle cx="478" cy="136" r="5.5" fill="#8fa6dc" stroke="#fff" stroke-width="1.2"/>
+              <line x1="484" y1="136" x2="604" y2="96" stroke="rgba(143,166,220,0.75)" stroke-width="1.1"/>
+              <text x="612" y="94" fill="#dce6ff" font-size="11.5" font-weight="700">富国岛国际机场</text>
+              <text x="612" y="109" fill="#9fb0c8" font-size="9.5">胡志明市直飞 1 小时抵达</text>
+
+              <circle cx="496" cy="196" r="6.5" fill="#52ad8d" stroke="#fff" stroke-width="1.4"/>
+              <line x1="504" y1="196" x2="604" y2="176" stroke="rgba(82,173,141,0.85)" stroke-width="1.1"/>
+              <text x="612" y="174" fill="#9ef0d2" font-size="12" font-weight="700">东岸 · 雅高 Premier 酒店</text>
+              <text x="612" y="190" fill="#a2c4b8" font-size="9.8">房间宽阔、大泳池面朝东海看日出</text>
+              <text x="612" y="204" fill="#89aba0" font-size="9.5">与西岸日落小镇一东一西隔岬相望</text>
+
+              <line x1="474" y1="252" x2="604" y2="252" stroke="rgba(219,182,116,0.85)" stroke-width="1.1"/>
+              <text x="612" y="248" fill="#fff0cc" font-size="12" font-weight="700">★ 25 分钟跨海缆车 → 香岛乐园</text>
+              <text x="612" y="264" fill="#d9c69e" font-size="9.8">高空俯瞰渔船湾与浅绿→深蓝「调色盘海水」</text>
+              <text x="612" y="278" fill="#b8aa8c" font-size="9.5">65 万盾套票含过山车、水上世界与大杯啤酒</text>
+
+              <rect x="24" y="308" width="872" height="24" rx="5" fill="rgba(255,255,255,0.035)" stroke="rgba(219,182,116,0.16)"/>
+              <text x="460" y="324" fill="#d8d2c6" font-size="10.5" text-anchor="middle">海岛格局：西岸（Seashell／日落小镇）看晚霞与海洋之吻烟火，东岸（雅高 Premier）看清晨海景，南端乘 25 分钟跨海缆车直达香岛。</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="exhibit-grid">
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-01 · Seashell 深水无边泳池">
+          <div class="photo-frame">
+            <img src="assets/images/15-seashell-pool.webp" alt="富国岛 Seashell 酒店椰影环绕、直面晚霞海面的无边泳池" loading="lazy" decoding="async">
+            <span class="photo-badge">西岸落脚 · Seashell</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">椰影与深水无边泳池</h4>
+            <div class="cap-meta">私人海滩 · 泳池够深无小孩打闹 · 不要求戴泳帽</div>
+            <p class="cap-desc">视野极佳的海滨酒店，有私人海滩，泳池够深所以几乎没有调皮小孩喧闹，也不强制戴泳帽；水面上飘着几朵吹落的鸡蛋花，傍晚泡在水里看海实在舒服。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-02 · Nha Xua 68 炭火鱿鱼火锅">
+          <div class="photo-frame">
+            <img src="assets/images/16-squid-hotpot.webp" alt="富国岛座无虚席的 Nha Xua 68 蓝色木墙餐厅与炭火鱿鱼火锅" loading="lazy" decoding="async">
+            <span class="photo-badge">本地热店 · 鱿鱼火锅</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">真木炭煮的鱿鱼火锅</h4>
+            <div class="cap-meta">Nha Xua 68 · 人均约 36 元 · 座无虚席</div>
+            <p class="cap-desc">很火的当地小馆，进门座无虚席，人均三十多块就能吃得满足。用真木炭在桌边慢煮，粉条涮进鱿鱼汤底格外鲜香——唯一顾虑是在室内烧炭，总隐隐担心通风问题。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-03 · 25 分钟跨海缆车">
+          <div class="photo-frame">
+            <img src="assets/images/17-cablecar-soaring.webp" alt="富国岛跨海缆车车厢凌空飞越碧蓝海峡与青翠岛屿" loading="lazy" decoding="async">
+            <span class="photo-badge">高空跨海 · 25 分钟</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">包下一节跨海大缆车</h4>
+            <div class="cap-meta">65 万盾套票 · 含过山车、水上世界与大杯啤酒</div>
+            <p class="cap-desc">车厢极大，坐满目测能装二十多个人，这趟正好包了整节车厢。全程 25 分钟凌空跨越海峡，落地再喝完套票送的一大杯冰啤酒，晕头转向间前两天的感冒居然不知不觉好了。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-04 · 缆车俯瞰百船渔湾">
+          <div class="photo-frame">
+            <img src="assets/images/18-cablecar-fishing-boats.webp" alt="从跨海缆车高空俯瞰富国岛南端密密麻麻停满渔船的翡翠海湾" loading="lazy" decoding="async">
+            <span class="photo-badge">安泰港湾 · 百船泊港</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">缆车下的百船安泰湾</h4>
+            <div class="cap-meta">富国岛南端渔港 · 碧绿海面星罗棋布</div>
+            <p class="cap-desc">缆车刚离站不久，脚下就是密密麻麻停满木头渔船的安泰海湾，越过翠绿山岬便是开阔外海，渔港、青山与蓝海一路铺开。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-05 · 调色盘般的浅绿与深蓝">
+          <div class="photo-frame">
+            <img src="assets/images/19-palette-sea.webp" alt="富国岛跨海缆车垂直俯瞰由浅绿渐变至深蓝的海面与漂浮渔排" loading="lazy" decoding="async">
+            <span class="photo-badge">晴天红利 · 调色盘海水</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">像调色盘一样的海水</h4>
+            <div class="cap-meta">浅绿礁盘 → 深蓝海沟 · 天气决定一切</div>
+            <p class="cap-desc">垂直望下去，海水从浅绿一路过渡到深蓝，简直像打翻在海面上的调色盘颜料，零星渔排浮在正中。这种景观极其吃天气，要是阴雨天来，观感肯定完全不同。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-06 · 海岸木屋与渔船">
+          <div class="photo-frame">
+            <img src="assets/images/20-hon-thom-stilt-coast.webp" alt="午后斜阳洒在富国岛南岸水上木屋栈桥与白浪沙滩上" loading="lazy" decoding="async">
+            <span class="photo-badge">南岸海岸 · 水上木屋</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">斜阳下的海岸木屋</h4>
+            <div class="cap-meta">香岛乐园仍在扩建 · 全靠缆车运力支撑</div>
+            <p class="cap-desc">回程斜阳正好打在岸边成排木栈屋和白浪上。在香岛旋转观景台俯瞰时，岛上还有大片工地仍在建设，且游客不算多——全岛交通全靠这条缆车运送，如何提高上座率不至于浪费运力，确实是个难题。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-07 · 日落小镇地中海屋顶">
+          <div class="photo-frame">
+            <img src="assets/images/21-sunset-town-roofs.webp" alt="富国岛西南岸层层叠叠的日落小镇彩色地中海风格屋顶与海面" loading="lazy" decoding="async">
+            <span class="photo-badge">西南岸 · 日落小镇</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">依海而建的日落小镇</h4>
+            <div class="cap-meta">雅高酒店在东岸 · 日落小镇在西岸</div>
+            <p class="cap-desc">整片小镇照着地中海坡地村镇的模子盖在西岸海坡上。小镇里韩文招牌随处可见——听说这里有不少韩国资本投资，加上韩国综艺取景带火了客流。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-08 · RuNam 拱窗餐厅">
+          <div class="photo-frame">
+            <img src="assets/images/22-runam-cafe.webp" alt="日落小镇 RuNam 餐厅高挑法式拱窗与复古酒廊室内" loading="lazy" decoding="async">
+            <span class="photo-badge">日落小镇 · RuNam</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">拱窗与意外的失物招领</h4>
+            <div class="cap-meta">人均约 163 元 · 手机失而复得的奇迹</div>
+            <p class="cap-desc">午后躲进高挑拱窗的 RuNam 吹冷气。期间出了场大插曲：同行朋友的手机竟遗落在香岛乐园，好在靠手机定位顺利找回——领回时园区还安排填表签字合照，失物招领流程严谨得令人意外。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-09 · 富国岛火烧云晚霞">
+          <div class="photo-frame">
+            <img src="assets/images/23-phuquoc-fiery-sunset.webp" alt="富国岛西岸海面上燃烧的赤红落日与木桩剪影" loading="lazy" decoding="async">
+            <span class="photo-badge">泰国湾西岸 · 火烧云</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">泰国湾上的赤红落日</h4>
+            <div class="cap-meta">海滩人潮 × 独自站高的救生员</div>
+            <p class="cap-desc">傍晚沿着西岸海滩散步，海里人密密麻麻（高台上那位救生员估计也看不过来），太阳沉进厚云缝隙时突然烧出一片赤红，把海面木桩映得极具层次。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-10 · 海洋之吻水舞烟火">
+          <div class="photo-frame">
+            <img src="assets/images/24-kiss-of-the-sea.webp" alt="富国岛海洋之吻露天剧场巨型拱门上空盛放的双朵赤红烟火" loading="lazy" decoding="async">
+            <span class="photo-badge">日落小镇夜演 · 烟火压轴</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">暴雨后照演的《海洋之吻》</h4>
+            <div class="cap-meta">扫脸入场 · 开演前暴雨照常「no cancel」</div>
+            <p class="cap-desc">和香岛纸质机打票形成鲜明对比，海洋之吻直接扫脸入场。开演前二十分钟突降暴雨，问工作人员斩钉截铁回「no cancel」——穿好雨衣坐回看台雨又停了，热带暴雨在这里本就是常态。中段舞蹈略水，但压轴水舞配满天焰火确实够看。</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="curiosity-grid reveal">
+        <div class="curiosity-item photo-card-bg">
+          <img class="card-bg-img" src="assets/images/16-squid-hotpot.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h4 class="curiosity-q">超市夜市与酒杯巧思</h4>
+          <p class="curiosity-a"><strong>Kingkong Mart</strong> 极大，逛一个半小时基本能买齐芒果干、喉糖、冰箱贴与伴手礼；夜市里韩国游客极多，满街水果与冰沙摊。晚上在日落小镇喝红牛伏特加时还发现个商家巧思：杯底中间倒扣了一只小杯占空间，酒量瞬间看着满满当当。</p>
+        </div>
+
+        <div class="curiosity-item photo-card-bg">
+          <img class="card-bg-img" src="assets/images/15-seashell-pool.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h4 class="curiosity-q">东西岸酒店与清晨海滩</h4>
+          <p class="curiosity-a">Seashell 的西岸海景很惊艳，不过海边早餐的咖啡意外普通、荷包蛋还藏起来要开口问才给；第二晚换到东岸<strong>雅高 Premier 酒店</strong>，房间走廊极宽阔、泳池也很大。最后一天天刚蒙蒙亮起床看朝霞虽然落空，海里却已经有人在下水游泳，确实佩服。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第四章：返城尾声（6张，偶数） ==================== -->
+    <section class="chapter ch-finale" id="saigon-finale">
+      <div class="chapter-head reveal">
+        <div class="chapter-kicker">CHAPTER 04</div>
+        <h2>返城尾声</h2>
+        <div class="chapter-meta">越捷返西贡、机场存包、街头盐咖啡、统一宫公园、战争遗迹博物馆与深夜收尾</div>
+      </div>
+
+      <p class="prose reveal">清早从富国岛飞回胡志明市，把行李寄存在新山一机场，趁登机前最后十来个小时补逛老城：在三郡邮局寄出富国岛没找到邮筒的明信片，走过统一宫公园、战争遗迹博物馆与 Vincom 影院，最后二刷夜游巴士、在街头喷火与刚出生的小猫旁吃完一碗深夜米其林越南粉，搭凌晨红眼航班返回深圳。</p>
+
+      <div class="exhibit-grid">
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-01 · 返抵新山一机场">
+          <div class="photo-frame">
+            <img src="assets/images/25-airport-return.webp" alt="上午阳光洒满大厅的胡志明市新山一机场人流与行李车" loading="lazy" decoding="async">
+            <span class="photo-badge">越捷返城 · 机场存包</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">新山一机场与存包议价</h4>
+            <div class="cap-meta">寄存 10 小时 27 万盾 · 需护照 · 可商量合并计件</div>
+            <p class="cap-desc">搭服务颇随性的越捷航空飞回西贡，把行李存在机场（10 小时 27 万盾、需出示护照，两件还能跟工作人员商量算成一件；深夜来取超时被罚 8 万盾，砍到 6 万当加班费，问收不收美金对方犹豫了，大概觉得美金不方便顺路买夜宵）。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-02 · 西贡老街骑手与咖啡分层">
+          <div class="photo-frame">
+            <img src="assets/images/26-saigon-alley-riders.webp" alt="胡志明市斑驳老墙前戴斗笠骑满载摩托车的摊贩与坐塑料凳的街坊" loading="lazy" decoding="async">
+            <span class="photo-badge">消费分层 · 街头盐咖啡</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">从两万到二十万盾的盐咖啡</h4>
+            <div class="cap-meta">烈日过街不让行人 · 三郡邮局半掩门照常上班</div>
+            <p class="cap-desc">先找到半开着门其实照常营业的三郡邮局寄明信片，顺路喝杯盐咖啡。胡志明市的消费分层极其明显：同一种盐咖啡，路边两万盾有卖，精致店里二十万盾也有人买单；转角连锁则被 Katinat 与更密集的 Highlands Coffee 占领。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-03 · 统一宫公园巨树与日常">
+          <div class="photo-frame">
+            <img src="assets/images/27-palace-park-trees.webp" alt="胡志明市统一宫公园粗壮的热带板根古树与鹅黄法式亭阁" loading="lazy" decoding="async">
+            <span class="photo-badge">统一宫公园 · 刷鞋插曲</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">公园古树与刷鞋防坑</h4>
+            <div class="cap-meta">欧美游客踢毽子 × 凉亭打坐 × 警惕主动刷鞋</div>
+            <p class="cap-desc">浓荫古树下的公园氛围极佳：欧美游客一个在长椅小睡、一个和本地人踢毽子，凉亭里还有人在打坐。唯一小插曲是有个刷鞋人主动用英文攀谈，聊着聊着顺手就要直接上刷子——立刻说了句 thank you 摆手打断离开。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-04 · Bếp Mẹ Ỉn 巷弄越菜">
+          <div class="photo-frame">
+            <img src="assets/images/28-bep-me-in.webp" alt="藏在胡志明市巷弄里暖黄吊灯与复古青墙的 Bếp Mẹ Ỉn 越南菜馆" loading="lazy" decoding="async">
+            <span class="photo-badge">巷弄口碑 · Bếp Mẹ Ỉn</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">四天零不适的安心越菜</h4>
+            <div class="cap-meta">Bếp Mẹ Ỉn · 人均约 64 元 · 藏在市集巷内</div>
+            <p class="cap-desc">出发前其实有点担心东南亚路边饮食闹肚子，结果在 Bếp Mẹ Ỉn 吃下最后一顿正餐时才反应过来：四天行程从街边冰沙、炭火火锅到路边盐咖啡，竟全程零肠胃不适，食物卫生比想象中靠谱得多。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-05 · 战争遗迹博物馆">
+          <div class="photo-frame">
+            <img src="assets/images/29-war-museum.webp" alt="雨后胡志明市战争遗迹博物馆院内停放的美军战机与装甲车" loading="lazy" decoding="async">
+            <span class="photo-badge">历史直击 · 战争博物馆</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">雨中的战争遗迹博物馆</h4>
+            <div class="cap-meta">门票 4 万盾 · 院停美军战机 · 大量欧美访客</div>
+            <p class="cap-desc">一场午后暴雨过后走进战争遗迹博物馆，院内停满缴获的美军战机，室内陈列着大量直面法美战争罪行、生化武器与战地纪实的震撼照片——意外的是馆里挤满了不少神情凝重的欧美游客。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-06 · 西贡歌剧院与深夜收尾">
+          <div class="photo-frame">
+            <img src="assets/images/30-opera-house-finale.webp" alt="夜色中灯火辉煌的胡志明市西贡歌剧院正面建筑" loading="lazy" decoding="async">
+            <span class="photo-badge">压轴夜色 · 歌剧院</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">歌剧院夜色与红眼收官</h4>
+            <div class="cap-meta">CGV 豪华厅电影 × 二刷夜游巴士 × 深夜越南粉</div>
+            <p class="cap-desc">傍晚在 Vincom CGV 花 20 万盾进 Premier 豪华厅看场《碟中谍》（送汽水、不让带外食却允许开演前喝完），再二刷一次夜游巴士看亮灯的西贡歌剧院；深夜在米其林越南粉店外摆桌吃收尾一碗——街头喷火艺人没人理睬，一只刚出生的小猫在脚边溜达，随后赶往机场乘凌晨红眼航班回深。</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================== 终章：出行备忘与南越遗珠 ==================== -->
+    <section class="chapter ch-epilogue" id="epilogue">
+      <div class="chapter-head reveal">
+        <div class="chapter-kicker">EPILOGUE</div>
+        <h2>出行备忘与遗珠</h2>
+        <div class="chapter-meta">南越四日实测花费与避坑速查、实测清单及 4 张街拍遗珠</div>
+      </div>
+
+      <div class="table-wrap reveal" id="vietnam-matrix">
+        <div class="table-head">
+          <h3>南越实测交通与体验对照</h3>
+          <span>基于本次实走记录（汇率参考：约 3500 VND ≈ 1 RMB）</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>项目</th><th>实测价格</th><th>体感与避坑备忘</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>胡志明入境（e-visa）</td><td>打印件直排</td><td>无需去落地签柜台换另纸签；夜间入境排队长，预留 1 小时以上</td></tr>
+              <tr><td>胡志明双层夜游巴士</td><td>42 RMB（携程）</td><td>REX 酒店旁登车、亮订单拍照即可上车，夜景与高树视角极值</td></tr>
+              <tr><td>富国岛跨海缆车套票</td><td>650,000 VND</td><td>全程 25 分钟，含过山车、水上世界与大杯啤酒，务必挑晴天坐</td></tr>
+              <tr><td>新山一机场行李寄存</td><td>270,000 VND / 10h</td><td>需查验护照，多件或小幅超时可礼貌协商；尽量备越南盾现金</td></tr>
+              <tr><td>市内消费与防坑</td><td>粉 8.5 万盾 / 馆 3–4 万盾</td><td>网红咖啡看清税费（+8% 税 +5% 服务费）；公园遇主动刷鞋果断拒绝</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="feature-box photo-card-bg reveal">
+        <img class="card-bg-img" src="assets/images/17-cablecar-soaring.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <h3>南越实测清单与下回备忘</h3>
+        <p>四天把胡志明市的旧城夜色和富国岛的晴空海湾都体验了一遍，顺手把值得推荐的店与实用经验归在一起：</p>
+        <div class="todo-chips">
+          <span class="todo-chip">米其林肋排越南粉（8.5 万盾）</span>
+          <span class="todo-chip">Pizza 4P's（效率与服务在线）</span>
+          <span class="todo-chip">Bếp Mẹ Ỉn（巷弄口碑越菜）</span>
+          <span class="todo-chip">Seashell 酒店（深水泳池＋私人海滩）</span>
+          <span class="todo-chip">Nha Xua 68（木炭鱿鱼火锅）</span>
+          <span class="todo-chip">Kingkong Mart（伴手礼一站买齐）</span>
+          <span class="todo-chip">富国岛机场无邮筒（明信片留西贡寄）</span>
+        </div>
+      </div>
+
+      <details class="backup-section reveal" id="backups">
+        <summary>附录｜4 张南越遗珠（点开看大图）</summary>
+        <div class="backup-body">
+          <div class="backup-grid">
+            <figure class="exhibit-card" data-lightbox data-code="遗珠 · 推香蕉车的西贡斗笠客">
+              <div class="photo-frame">
+                <img src="assets/images/b1-banana-cart.webp" alt="胡志明市街头烈日下戴斗笠推着满车明黄香蕉穿行的摊贩" loading="lazy" decoding="async">
+                <span class="photo-badge">西贡街头 · 明黄香蕉车</span>
+              </div>
+              <figcaption>
+                <h4 class="cap-title">烈日下的香蕉手推车</h4>
+                <div class="cap-meta">胡志明一郡街头 · 斗笠与斑马线光影</div>
+                <p class="cap-desc">正午强光把阴影切得很硬，一车亮黄色香蕉推过灰色路口格外显眼。</p>
+              </figcaption>
+            </figure>
+
+            <figure class="exhibit-card" data-lightbox data-code="遗珠 · 中央邮局法绘老地图">
+              <div class="photo-frame">
+                <img style="object-position:50% 42%" src="assets/images/b2-post-office-map.webp" alt="胡志明市中央邮局拱门壁画下的法属时期西贡手绘地图" loading="lazy" decoding="async">
+                <span class="photo-badge">中央邮局 · 手绘地图</span>
+              </div>
+              <figcaption>
+                <h4 class="cap-title">拱廊下的法国手绘地图</h4>
+                <div class="cap-meta">1886 年邮局大厅侧壁</div>
+                <p class="cap-desc">挂在拱门壁龛里的法属时期西贡手绘地图，细节保存得相当完整。</p>
+              </figcaption>
+            </figure>
+
+            <figure class="exhibit-card" data-lightbox data-code="遗珠 · 沉海赤日">
+              <div class="photo-frame">
+                <img src="assets/images/b3-phuquoc-sun-drop.webp" alt="富国岛西岸一轮赤红落日沉入深蓝海平面的瞬间" loading="lazy" decoding="async">
+                <span class="photo-badge">泰国湾 · 落日入海</span>
+              </div>
+              <figcaption>
+                <h4 class="cap-title">贴着海面沉下的红日</h4>
+                <div class="cap-meta">富国岛西岸傍晚 · 太阳触海瞬间</div>
+                <p class="cap-desc">一轮暗红落日刚好从厚云底端钻出来，紧贴着海平面缓缓沉下去。</p>
+              </figcaption>
+            </figure>
+
+            <figure class="exhibit-card" data-lightbox data-code="遗珠 · 涂鸦巷惊飞的群鸽">
+              <div class="photo-frame">
+                <img src="assets/images/b4-pigeons-alley.webp" alt="胡志明市涂鸦卷帘门前突然振翅起飞的一群白鸽" loading="lazy" decoding="async">
+                <span class="photo-badge">西贡小巷 · 涂鸦惊鸽</span>
+              </div>
+              <figcaption>
+                <h4 class="cap-title">涂鸦卷帘门前的群鸽</h4>
+                <div class="cap-meta">返西贡最后一日街头抓拍</div>
+                <p class="cap-desc">走过一条画满涂鸦的安静小巷，路边一群鸽子正好擦着卷帘门扑棱棱起飞。</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong><a href="../../../">温斯顿学习笔记</a> · 旅游笔记｜越南漫游：从西贡街头到富国岛</strong></div>
+    <div>所有照片均已压缩并剥离 EXIF 隐私元数据；点击任意照片可全屏查看完整原比例大图，手机端左右滑动切换。</div>
+  </footer>
+
+  <!-- ==================== FULLSCREEN LIGHTBOX ==================== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="摄影大图预览">
+    <div class="lb-header">
+      <span id="lbCounter">01 / 34</span>
+      <button class="lb-close" id="lbClose" type="button" aria-label="关闭预览">×</button>
+    </div>
+    <div class="lb-stage">
+      <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="上一张">‹</button>
+      <img id="lbImg" src="" alt="">
+      <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="下一张">›</button>
+    </div>
+    <div class="lb-footer">
+      <h4 class="lb-title" id="lbTitle"></h4>
+      <p class="lb-caption" id="lbCaption"></p>
+    </div>
+  </div>
+
+  <script src="../../../_shared/note-base.js"></script>
+</body>
+</html>

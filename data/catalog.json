@@ -52,13 +52,23 @@
       "tags": ["雨崩", "梅里雪山", "高原徒步", "冰湖", "神瀑", "日照金山"]
     },
     {
+      "id": "202505-vietnam",
+      "title": "越南漫游：从西贡街头到富国岛",
+      "category": "travel",
+      "visibility": "public",
+      "path": "./notes/travel/202505-vietnam/",
+      "cover": "./notes/travel/202505-vietnam/assets/images/00-hero-vietnam-sunset.webp",
+      "summary": "含南越航线图与富国岛跨海缆车格局：胡志明市摩托车流、1886 年中央邮局、粉色教堂、双层夜游巴士与清晨朝霞、富国岛 25 分钟跨海缆车、海洋之吻水舞与战争遗迹博物馆。",
+      "tags": ["越南", "胡志明市", "富国岛", "跨海缆车", "城市观察", "街头摄影"]
+    },
+    {
       "id": "202409-italy",
       "title": "意大利纵贯：穿越五城，领略亚平宁光影",
       "category": "travel",
       "visibility": "public",
       "path": "./notes/travel/202409-italy/",
       "cover": "./notes/travel/202409-italy/assets/images/01-florence-hero.webp",
-      "summary": "从阿尔卑斯与米兰百年长廊、加尔达湖松弛感，到威尼斯水城、佛罗伦萨天际线、托斯卡纳修道院雾晨、锡耶纳斜阳与罗马石头城。",
+      "summary": "从阿尔卑斯与米兰百年长廊、加尔达湖慢游，到威尼斯水城、佛罗伦萨天际线、托斯卡纳修道院雾晨、锡耶纳斜阳与罗马石头城。",
       "tags": ["意大利", "城市观察", "建筑与光影", "威尼斯", "佛罗伦萨", "罗马"]
     },
     {
