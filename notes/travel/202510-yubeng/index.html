@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c0e13">
+  <title>雨崩转山：梅里徒步志 · 温斯顿学习笔记</title>
+  <meta name="description" content="温斯顿学习笔记｜2025年10月云南梅里雪山与雨崩徒步游记：滇西北路线分布图、海拔爬升剖面、尼农峡谷入山、3900米冰湖冲顶、神瀑洗礼、离村日照金山与白沙古镇慢收尾。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../_shared/note-base.css">
+  <style>
+    /* 雨崩专属章节主题色：雪山金 / 峡谷翡翠 / 冰湖青 / 经幡红 / 暮色靛 */
+    .ch-lijiang { --accent: #dbb674; }
+    .ch-ninong { --accent: #52ad8d; }
+    .ch-icelake { --accent: #48a2c0; }
+    .ch-shenpu { --accent: #d8914b; }
+    .ch-baisha { --accent: #8fa6dc; }
+    .ch-epilogue { --accent: #cc584c; }
+
+    .hero-bg img {
+      object-position: center 44%;
+      filter: brightness(0.76) contrast(1.06);
+    }
+
+    /* 首屏简介四联速览图条：同一维度呈现四大地域气象光影 */
+    .preview-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    @media (min-width: 720px) {
+      .preview-strip { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    }
+
+    .preview-tile {
+      position: relative;
+      display: block;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #07090d;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .preview-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .preview-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .preview-tile:hover img {
+      transform: scale(1.05);
+    }
+
+    .preview-tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 42%, rgba(8, 10, 15, 0.9) 100%);
+      pointer-events: none;
+    }
+
+    .preview-cap {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 9px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .preview-cap strong {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      color: #fffbf2;
+      line-height: 1.3;
+    }
+
+    .preview-cap span {
+      font-size: 0.72rem;
+      color: var(--gold);
+    }
+
+    /* 提亮视角 01-04 实拍底图，左暗护字、右透高光 */
+    .lens-card.photo-card-bg > .card-bg-img {
+      opacity: 0.62;
+      filter: brightness(1.1) saturate(1.1) contrast(1.05);
+    }
+
+    .lens-card.photo-card-bg:hover > .card-bg-img {
+      opacity: 0.74;
+    }
+
+    .lens-card.photo-card-bg::before {
+      background: linear-gradient(
+        108deg,
+        rgba(11, 13, 19, 0.86) 0%,
+        rgba(12, 15, 22, 0.62) 54%,
+        rgba(12, 15, 22, 0.30) 100%
+      );
+    }
+
+    .lens-card h3,
+    .lens-card p {
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72);
+    }
+
+    /* ---------- 地图与海拔剖面可视化容器 ---------- */
+    .viz-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      margin: 26px 0 8px;
+    }
+
+    .viz-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background:
+        radial-gradient(ellipse at 18% 0%, rgba(82, 173, 141, 0.08), transparent 55%),
+        radial-gradient(ellipse at 92% 100%, rgba(219, 182, 116, 0.09), transparent 55%),
+        linear-gradient(180deg, #161b24, #10141c);
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+    }
+
+    .viz-head {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(219, 182, 116, 0.05);
+    }
+
+    .viz-head h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      color: var(--gold);
+    }
+
+    .viz-head span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .viz-body {
+      padding: 16px 18px 18px;
+      overflow-x: auto;
+    }
+
+    .atlas-svg,
+    .profile-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-width: 680px;
+    }
+
+    .viz-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 10px 20px 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .viz-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .viz-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .todo-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .todo-chip {
+      font-size: 0.82rem;
+      color: #f3ecdc;
+      background: rgba(219, 182, 116, 0.12);
+      border: 1px solid rgba(219, 182, 116, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <nav class="top-nav" aria-label="章节导航">
+    <div class="top-nav-inner">
+      <a class="nav-brand" href="../../../">温斯顿学习笔记</a>
+      <div class="nav-links">
+        <a href="../../../">← 总目录</a>
+        <a href="#prologue">转山四记</a>
+        <a href="#route-profile">路线与海拔</a>
+        <a href="#lijiang-shangrila">丽江与滇藏线</a>
+        <a href="#ninong-entry">尼农入雨崩</a>
+        <a href="#ice-lake">冰湖冲顶</a>
+        <a href="#shenpu-sunrise">神瀑与金山</a>
+        <a href="#baisha-finale">白沙慢收尾</a>
+        <a href="#epilogue">攻略复盘</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <header class="hero" id="top">
+    <div class="hero-bg">
+      <img src="assets/images/00-hero-meili-gold.webp" alt="清晨梅里雪山峰顶日照金山实拍" fetchpriority="high">
+    </div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">温斯顿学习笔记 · 旅游笔记｜滇西北梅里雪山</div>
+      <h1>雨崩转山<br>梅里徒步志</h1>
+      <p class="hero-sub">在海拔 1900 到 3900 米之间反复爬升与下撤，从丽江古城、214 国道与雾浓顶出发，沿尼农峡谷踏进梅里腹地的上下雨崩，完成冰湖冲顶与神瀑洗礼，在离村清晨撞见日照金山，最后落回白沙古镇的慢时光。</p>
+      <div class="hero-stats">
+        <span class="stat-pill"><strong>38 张</strong> 实拍精选（含 4 张山野遗珠）</span>
+        <span class="stat-pill"><strong>海拔 1900–3900m</strong> 尼农 · 冰湖 · 神瀑</span>
+        <span class="stat-pill"><strong>路线海拔图 × 徒步实录 × 高原攻略</strong></span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#prologue">入山翻看 ↓</a>
+        <a class="btn btn-ghost" href="#route-profile">路线与海拔剖面</a>
+        <a class="btn btn-ghost" href="#lijiang-shangrila">五段行纪主线</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 引子与路线海拔图 ==================== -->
+    <section class="chapter ch-lijiang" id="prologue">
+      <div class="chapter-head reveal">
+        <div class="chapter-kicker">PROLOGUE</div>
+        <h2>转山四记</h2>
+        <div class="chapter-meta">丽江 · 香格里拉 · 飞来寺 · 尼农峡谷 · 上下雨崩 · 冰湖 · 神瀑 · 白沙</div>
+      </div>
+
+      <!-- 沿途四联速览图条：同一维度呈现四大地域气象光影 -->
+      <div class="preview-strip reveal" aria-label="雨崩沿途光影速览">
+        <a class="preview-tile" href="#lijiang-shangrila">
+          <img src="assets/images/01-qingxi-mirror.webp" alt="丽江清溪水库清晨倒影与彩云" loading="lazy" decoding="async">
+          <span class="preview-cap"><strong>清溪晨镜</strong><span>丽江清晨与三年雪山约 →</span></span>
+        </a>
+        <a class="preview-tile" href="#ninong-entry">
+          <img src="assets/images/11-yubeng-mist-ridge.webp" alt="浓雾笼罩的雨崩冷杉山脊" loading="lazy" decoding="async">
+          <span class="preview-cap"><strong>雨崩云雾</strong><span>深山村落与幽暗冷杉林 →</span></span>
+        </a>
+        <a class="preview-tile" href="#ice-lake">
+          <img src="assets/images/17-ice-lake-emerald.webp" alt="海拔近3900米的梅里冰湖翡翠湖面" loading="lazy" decoding="async">
+          <span class="preview-cap"><strong>冰湖雪壁</strong><span>三千九百米冰川秘境 →</span></span>
+        </a>
+        <a class="preview-tile" href="#shenpu-sunrise">
+          <img src="assets/images/27-meili-sunrise-gold.webp" alt="离村清晨抬头撞见的梅里日照金山" loading="lazy" decoding="async">
+          <span class="preview-cap"><strong>梅里金山</strong><span>离村清晨抬头撞见奇迹 →</span></span>
+        </a>
+      </div>
+
+      <div class="lens-grid reveal">
+        <div class="lens-card photo-card-bg">
+          <img class="card-bg-img" style="object-position:60% 45%" src="assets/images/17-ice-lake-emerald.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="lens-tag">视角 01</span>
+          <h3>不为登顶，只为跨越</h3>
+          <p>转山，不为登上雪山之巅，只为跨越沿途的座座山脊，以及自己内心的座座壁垒——在海拔 1900 到 3900 米之间反复爬升，于稀薄空气中一步步抵达冰湖畔，回头才觉比从前更从容，也更勇敢了一点。</p>
+        </div>
+
+        <div class="lens-card photo-card-bg">
+          <img class="card-bg-img" style="object-position:62% 38%" src="assets/images/27-meili-sunrise-gold.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="lens-tag">视角 02</span>
+          <h3>执念落空，惊喜自来</h3>
+          <p>隔了三年重回清溪水库仍与玉龙雪山擦肩，飞来寺清晨的守望同样落空；反倒在冰湖归途恰逢中秋满月跃上山脊，离村清晨一抬头，梅里日照金山毫无防备地照亮整座山谷。</p>
+        </div>
+
+        <div class="lens-card photo-card-bg">
+          <img class="card-bg-img" style="object-position:62% 48%" src="assets/images/16-xiaonong-waterfall.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="lens-tag">视角 03</span>
+          <h3>高原适应与补给账</h3>
+          <p>从丽江到梅里，一路体会到海拔递升带来的轻微不适与身体逐渐适应的过程；也从山谷里的食宿物价与翻山货运中，真切看见高寒孤村背后并不轻松的补给成本。</p>
+        </div>
+
+        <div class="lens-card photo-card-bg">
+          <img class="card-bg-img" style="object-position:60% 50%" src="assets/images/12-yubeng-valley-view.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="lens-tag">视角 04</span>
+          <h3>通车前最后的原生态</h3>
+          <p>山坡上的民宿正悄然增多，部分步道也已修起水泥路面，或许再过几年汽车便能直抵村口。趁原始林道、手凿崖壁与澄澈夜空仍在，把这一段徒步记忆完整留存下来。</p>
+        </div>
+      </div>
+
+      <!-- ==================== 双 SVG 可视化：滇西北路线分布 + 海拔剖面 ==================== -->
+      <div class="viz-stack reveal" id="route-profile">
+        <!-- 图 1：滇西北转山空间路线分布图 -->
+        <div class="viz-card">
+          <div class="viz-head">
+            <h3>滇西北转山路线分布</h3>
+            <span>丽江 → 214 国道 → 飞来寺 → 尼农峡谷入雨崩 → 冰湖 / 神瀑 → 白沙古镇</span>
+          </div>
+          <div class="viz-body">
+            <svg class="atlas-svg" viewBox="0 0 920 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="滇西北丽江香格里拉至梅里雪山雨崩转山路线示意图">
+              <defs>
+                <radialGradient id="meiliHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#dbb674" stop-opacity="0.34"/>
+                  <stop offset="100%" stop-color="#dbb674" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="yubengHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#48a2c0" stop-opacity="0.30"/>
+                  <stop offset="100%" stop-color="#48a2c0" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="ljHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#52ad8d" stop-opacity="0.24"/>
+                  <stop offset="100%" stop-color="#52ad8d" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <rect x="0" y="0" width="920" height="390" rx="8" fill="#0d1118"/>
+              <g stroke="rgba(219,182,116,0.06)" stroke-width="1">
+                <line x1="0" y1="78" x2="920" y2="78"/>
+                <line x1="0" y1="156" x2="920" y2="156"/>
+                <line x1="0" y1="234" x2="920" y2="234"/>
+                <line x1="0" y1="312" x2="920" y2="312"/>
+                <line x1="184" y1="0" x2="184" y2="390"/>
+                <line x1="368" y1="0" x2="368" y2="390"/>
+                <line x1="552" y1="0" x2="552" y2="390"/>
+                <line x1="736" y1="0" x2="736" y2="390"/>
+              </g>
+
+              <!-- 澜沧江与金沙江水系示意 -->
+              <path d="M 192 26 Q 214 140, 244 236 T 278 366" fill="none" stroke="rgba(72,162,192,0.42)" stroke-width="3.2" stroke-linecap="round"/>
+              <text x="200" y="348" fill="rgba(72,162,192,0.82)" font-size="11">澜沧江大峡谷</text>
+
+              <path d="M 416 26 Q 438 110, 480 128 Q 520 142, 474 176 Q 430 206, 520 264 T 664 364" fill="none" stroke="rgba(219,182,116,0.34)" stroke-width="3" stroke-linecap="round"/>
+              <text x="536" y="138" fill="rgba(219,182,116,0.78)" font-size="11">金沙江大弯（月亮湾）</text>
+
+              <!-- 区域光晕 -->
+              <ellipse cx="164" cy="148" rx="110" ry="78" fill="url(#meiliHalo)"/>
+              <ellipse cx="192" cy="192" rx="68" ry="52" fill="url(#yubengHalo)"/>
+              <ellipse cx="728" cy="296" rx="108" ry="58" fill="url(#ljHalo)"/>
+
+              <!-- 梅里雪山山脉脊线 -->
+              <path d="M 52 108 L 78 72 L 106 102 L 136 58 L 168 98 L 194 78 L 216 112" fill="none" stroke="rgba(255,248,232,0.52)" stroke-width="2" stroke-linejoin="round"/>
+              <text x="136" y="46" fill="#fff4d6" font-size="12.5" font-weight="700" text-anchor="middle">梅里雪山主峰 · 卡瓦格博 (6740m)</text>
+
+              <!-- 玉龙 & 哈巴雪山示意 -->
+              <path d="M 624 238 L 648 206 L 672 238 M 748 242 L 774 204 L 800 242" fill="none" stroke="rgba(239,236,228,0.38)" stroke-width="1.8" stroke-linejoin="round"/>
+              <text x="648" y="198" fill="#c7d5e8" font-size="10.5" text-anchor="middle">哈巴雪山</text>
+              <text x="774" y="196" fill="#c7d5e8" font-size="10.5" text-anchor="middle">玉龙雪山</text>
+
+              <!-- 214 国道自驾/包车线（丽江 → 飞来寺） -->
+              <path d="M 736 300 Q 674 274, 622 254 Q 560 226, 526 198 Q 478 158, 424 148 Q 348 136, 286 138" fill="none" stroke="#dbb674" stroke-width="2.2" stroke-dasharray="6 4"/>
+
+              <!-- 徒步实走线（飞来寺 → 尼农 → 雨崩 → 冰湖 & 神瀑） -->
+              <path d="M 286 138 L 246 196 L 188 188" fill="none" stroke="#52ad8d" stroke-width="2.8"/>
+              <path d="M 188 188 L 116 144" fill="none" stroke="#48a2c0" stroke-width="2.6"/>
+              <path d="M 188 188 L 114 232" fill="none" stroke="#d8914b" stroke-width="2.6"/>
+
+              <!-- 节点标注 -->
+              <!-- 丽江 & 白沙 -->
+              <circle cx="736" cy="300" r="8" fill="#52ad8d" stroke="#ffffff" stroke-width="1.5"/>
+              <text x="752" y="296" fill="#ffffff" font-size="12.5" font-weight="700">丽江古城 / 白沙古镇</text>
+              <text x="752" y="311" fill="#a8e6cf" font-size="10">起点与慢收尾 · 清溪水库 / 木府</text>
+
+              <!-- 小中甸/香格里拉 -->
+              <circle cx="536" cy="204" r="6" fill="#dbb674" stroke="#ffffff" stroke-width="1.3"/>
+              <text x="550" y="200" fill="#f5e3ba" font-size="11.5" font-weight="600">香格里拉 / 纳帕海</text>
+              <text x="550" y="214" fill="#b8b2a6" font-size="9.5">214 国道 · 小中甸草原</text>
+
+              <!-- 飞来寺 / 雾浓顶 -->
+              <circle cx="286" cy="138" r="6.5" fill="#dbb674" stroke="#ffffff" stroke-width="1.4"/>
+              <text x="300" y="132" fill="#fff1cf" font-size="12" font-weight="700">飞来寺 / 雾浓顶</text>
+              <text x="300" y="146" fill="#cbb994" font-size="9.5">3400m · 夜空与守望金山</text>
+
+              <!-- 尼农峡谷起点 -->
+              <circle cx="246" cy="196" r="5.5" fill="#52ad8d" stroke="#ffffff" stroke-width="1.2"/>
+              <text x="258" y="200" fill="#a8e8d0" font-size="11" font-weight="600">尼农峡谷起点 (2050m)</text>
+              <text x="258" y="214" fill="#8fb3a5" font-size="9.5">进山约 8h · 下撤仅 3.5h</text>
+
+              <!-- 上下雨崩 -->
+              <circle cx="188" cy="188" r="8.5" fill="rgba(82,173,141,0.32)" stroke="#7ce6be" stroke-width="2"/>
+              <circle cx="188" cy="188" r="4" fill="#ffffff"/>
+              <text x="192" y="172" fill="#ffffff" font-size="13" font-weight="700">上下雨崩村</text>
+
+              <!-- 冰湖 -->
+              <circle cx="116" cy="144" r="6.5" fill="#48a2c0" stroke="#ffffff" stroke-width="1.4"/>
+              <text x="104" y="140" fill="#9be4fa" font-size="12" font-weight="700" text-anchor="end">冰湖 (3860m)</text>
+              <text x="104" y="154" fill="#8cbcd0" font-size="9.5" text-anchor="end">全线最高 · 10h 高原往返</text>
+
+              <!-- 神瀑 -->
+              <circle cx="114" cy="232" r="6.5" fill="#d8914b" stroke="#ffffff" stroke-width="1.4"/>
+              <text x="102" y="229" fill="#f7c894" font-size="12" font-weight="700" text-anchor="end">神瀑 (3660m)</text>
+              <text x="102" y="243" fill="#c7a583" font-size="9.5" text-anchor="end">8h 往返 · 隆达风马洗礼</text>
+
+              <!-- 底部总结条 -->
+              <rect x="24" y="346" width="872" height="30" rx="6" fill="rgba(255,255,255,0.035)" stroke="rgba(219,182,116,0.16)"/>
+              <text x="460" y="365" fill="#d8d2c6" font-size="11" text-anchor="middle">空间格局：从丽江乘车翻越滇藏 214 国道直抵梅里东麓，弃车由尼农大峡谷徒步切入深山村落，再以雨崩为大本营双线放射转山。</text>
+            </svg>
+          </div>
+          <div class="viz-legend">
+            <span class="viz-legend-item"><span class="viz-dot" style="background:#dbb674;"></span>214 国道公路段</span>
+            <span class="viz-legend-item"><span class="viz-dot" style="background:#52ad8d;"></span>尼农进出雨崩线</span>
+            <span class="viz-legend-item"><span class="viz-dot" style="background:#48a2c0;"></span>冰湖冰川冲顶线</span>
+            <span class="viz-legend-item"><span class="viz-dot" style="background:#d8914b;"></span>神瀑朝圣洗离线</span>
+          </div>
+        </div>
+
+        <!-- 图 2：海拔爬升与高原体能剖面 -->
+        <div class="viz-card">
+          <div class="viz-head">
+            <h3>海拔爬升与耗时剖面</h3>
+            <span>海拔 1900m — 3900m 上下反复折返 · 实走轻度高反节奏参考</span>
+          </div>
+          <div class="viz-body">
+            <svg class="profile-svg" viewBox="0 0 920 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="雨崩转山全程海拔爬升与耗时剖面图">
+              <defs>
+                <linearGradient id="altFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#48a2c0" stop-opacity="0.38"/>
+                  <stop offset="65%" stop-color="#52ad8d" stop-opacity="0.14"/>
+                  <stop offset="100%" stop-color="#0d1118" stop-opacity="0.02"/>
+                </linearGradient>
+              </defs>
+
+              <rect x="0" y="0" width="920" height="310" rx="8" fill="#0d1118"/>
+
+              <!-- Y 轴：1800m -> y=250, 4000m -> y=40 (每 1000m ≈ 95.5px) -->
+              <!-- 4000m:40 | 3500m:88 | 3000m:135 | 2500m:183 | 2000m:231 -->
+              <!-- 高反警戒区 (>3000m) 淡红底带 -->
+              <rect x="68" y="40" width="826" height="95" fill="rgba(204,88,76,0.08)"/>
+              <text x="886" y="56" fill="#eb998f" font-size="10" text-anchor="end">▲ 3000m 以上：高反易发区（慢步吸氧）</text>
+
+              <g stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="3 4">
+                <line x1="68" y1="40" x2="894" y2="40"/>
+                <line x1="68" y1="88" x2="894" y2="88"/>
+                <line x1="68" y1="135" x2="894" y2="135" stroke="rgba(204,88,76,0.38)"/>
+                <line x1="68" y1="183" x2="894" y2="183"/>
+                <line x1="68" y1="231" x2="894" y2="231"/>
+              </g>
+
+              <g fill="#8f897e" font-size="10.5" text-anchor="end">
+                <text x="60" y="44">4000m</text>
+                <text x="60" y="92">3500m</text>
+                <text x="60" y="139" fill="#eb998f">3000m</text>
+                <text x="60" y="187">2500m</text>
+                <text x="60" y="235">2000m</text>
+              </g>
+
+              <!-- 折线面积：
+                   丽江 2400 (96,193) -> 香格里拉 3280 (186,109) -> 雾浓顶 3400 (274,97) -> 尼农起点 2050 (366,226)
+                   -> 上雨崩 3150 (460,121) -> 冰湖 3860 (556,53) -> 下雨崩 3050 (648,131)
+                   -> 神瀑 3660 (730,72) -> 尼农出山 2050 (806,226) -> 白沙 2450 (874,188) -->
+              <path d="M 96 193 L 186 109 L 274 97 L 366 226 L 460 121 L 556 53 L 648 131 L 730 72 L 806 226 L 874 188 L 874 252 L 96 252 Z" fill="url(#altFill)"/>
+              <path d="M 96 193 L 186 109 L 274 97 L 366 226 L 460 121 L 556 53 L 648 131 L 730 72 L 806 226 L 874 188" fill="none" stroke="#dbb674" stroke-width="2.6" stroke-linejoin="round"/>
+
+              <!-- 关键点圆点与标注 -->
+              <g font-size="10.5" text-anchor="middle">
+                <circle cx="96" cy="193" r="4.5" fill="#52ad8d" stroke="#fff" stroke-width="1.2"/>
+                <text x="96" y="212" fill="#e5dfd3" font-weight="600">丽江</text>
+                <text x="96" y="226" fill="#9e988c" font-size="9.5">2400m</text>
+
+                <circle cx="186" cy="109" r="4.5" fill="#dbb674" stroke="#fff" stroke-width="1.2"/>
+                <text x="186" y="96" fill="#f3dfb6">香格里拉</text>
+                <text x="186" y="126" fill="#9e988c" font-size="9.5">3280m</text>
+
+                <circle cx="274" cy="97" r="5" fill="#dbb674" stroke="#fff" stroke-width="1.3"/>
+                <text x="274" y="83" fill="#fff1cf" font-weight="600">雾浓顶/飞来寺</text>
+                <text x="274" y="114" fill="#c7b590" font-size="9.5">3400m 守望</text>
+
+                <circle cx="366" cy="226" r="5" fill="#52ad8d" stroke="#fff" stroke-width="1.3"/>
+                <text x="366" y="244" fill="#a8e8d0" font-weight="600">尼农入山</text>
+                <text x="366" y="257" fill="#8fb3a5" font-size="9.5">2050m · 8h爬升</text>
+
+                <circle cx="460" cy="121" r="5" fill="#52ad8d" stroke="#fff" stroke-width="1.3"/>
+                <text x="460" y="108" fill="#d9fff0" font-weight="600">上雨崩</text>
+                <text x="460" y="138" fill="#9ec4b6" font-size="9.5">3150m</text>
+
+                <circle cx="556" cy="53" r="6.5" fill="#48a2c0" stroke="#fff" stroke-width="1.8"/>
+                <text x="556" y="34" fill="#9be4fa" font-size="11.5" font-weight="700">★ 冰湖 3860m</text>
+                <text x="556" y="72" fill="#bae4f2" font-size="9.5">10h往返·吸氧冲顶</text>
+
+                <circle cx="648" cy="131" r="5" fill="#52ad8d" stroke="#fff" stroke-width="1.3"/>
+                <text x="648" y="149" fill="#d9fff0" font-weight="600">下雨崩</text>
+                <text x="648" y="162" fill="#9ec4b6" font-size="9.5">3050m 中秋夜</text>
+
+                <circle cx="730" cy="72" r="5.5" fill="#d8914b" stroke="#fff" stroke-width="1.5"/>
+                <text x="730" y="58" fill="#f7c894" font-size="11" font-weight="700">神瀑 3660m</text>
+                <text x="730" y="90" fill="#e6be90" font-size="9.5">8h往返·轻松</text>
+
+                <circle cx="806" cy="226" r="5" fill="#52ad8d" stroke="#fff" stroke-width="1.3"/>
+                <text x="806" y="244" fill="#a8e8d0" font-weight="600">尼农出山</text>
+                <text x="806" y="257" fill="#8fb3a5" font-size="9.5">3.5h轻松出山</text>
+
+                <circle cx="874" cy="188" r="4.5" fill="#8fa6dc" stroke="#fff" stroke-width="1.2"/>
+                <text x="874" y="175" fill="#dce6ff" font-weight="600">白沙古镇</text>
+                <text x="874" y="206" fill="#9e988c" font-size="9.5">2450m</text>
+              </g>
+
+              <rect x="24" y="272" width="872" height="28" rx="6" fill="rgba(255,255,255,0.035)" stroke="rgba(219,182,116,0.16)"/>
+              <text x="460" y="290" fill="#d8d2c6" font-size="11" text-anchor="middle">实测体感：尼农进山反差最大（去程上坡淋雨 8 小时，回程下坡晴天仅 3.5 小时）；真正考验体能与高原适应的是 3860m 冰湖冲顶日。</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-quote photo-card-bg reveal">
+        <img class="card-bg-img" src="assets/images/00-hero-meili-gold.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <div class="insight-label">行前题记</div>
+        <blockquote>「转山，不为登上雪山之巅，只为跨越沿途的座座山脊，以及自己内心的座座壁垒。」</blockquote>
+        <p>进山前删掉手机里的游戏，只带相机、徒步鞋与一点对雪山的念想。这趟在海拔 1900 到 3900 米之间反复拉扯的高原徒步，前半程满是泥雨、喘息与落空的守望，后半程却被满月、神瀑、繁星与一记日照金山彻底治愈。</p>
+      </div>
+    </section>
+
+    <!-- ==================== 第一章：丽江与滇藏线（6张，偶数） ==================== -->
+    <section class="chapter ch-lijiang" id="lijiang-shangrila">
+      <div class="chapter-head reveal">
+        <div class="chapter-kicker">CHAPTER 01</div>
+        <h2>丽江与滇藏线</h2>
+        <div class="chapter-meta">清溪水库、木府瓦檐、214 国道哈巴雪山、金沙江大弯与雾浓顶蓝调</div>
+      </div>
+
+      <p class="prose reveal">落地丽江已是深夜，山城降温到十四度，直奔三年前吃过的老建水烧烤——店铺早已从十桌扩到三十桌，依然烟火升腾。次日清晨赴三年之约重回清溪水库，玉龙雪山仍藏在厚云后，倒是把海拔 2400 米的轻度高反先领教了一遍：莫名睡不沉、胃口大开。休整一天晃过木府与四方街，随后沿着更贴近山河的 214 国道一路向北，翻过哈巴雪山、小中甸与金沙江大弯，直抵海拔 3400 米的雾浓顶。</p>
+
+      <div class="exhibit-grid">
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-01 · 清溪水库晨镜">
+          <div class="photo-frame">
+            <img src="assets/images/01-qingxi-mirror.webp" alt="丽江清溪水库清晨湖面彩云与远山倒影" loading="lazy" decoding="async">
+            <span class="photo-badge">清溪水库 · 三年之约</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">清溪水库晨镜</h4>
+            <div class="cap-meta">丽江 · 海拔 2400m · 清晨冷空气与湖面倒影</div>
+            <p class="cap-desc">三年前在这里发抖蹲了一小时日照金山无果，三年后清晨再来，玉龙雪山依旧躲在云层里。好在湖面像镜子一样接住了天光与彩云，周边的阳台浴缸民宿倒比从前盖得更密了。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-02 · 木府俯瞰古城">
+          <div class="photo-frame">
+            <img src="assets/images/02-mufu-overview.webp" alt="从丽江木府高处俯瞰连绵黛瓦与远处群山" loading="lazy" decoding="async">
+            <span class="photo-badge">丽江木府 · 南有木府</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">木府瓦檐与古城</h4>
+            <div class="cap-meta">「北有故宫，南有木府」· 西高东低的古城格局</div>
+            <p class="cap-desc">登高才看清丽江古城西高东低的地势，黛色瓦顶一路铺向远山。木氏土司在元明清三代世袭统治丽江长达 470 年，极度推崇汉文化，也留下了 1996 年震后「修旧如旧」重生的古镇肌理。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-03 · 哈巴雪山梯田">
+          <div class="photo-frame">
+            <img src="assets/images/03-haba-terraces.webp" alt="214国道哈巴雪山观景台层次分明的梯田与雪峰" loading="lazy" decoding="async">
+            <span class="photo-badge">214 国道 · 哈巴雪山</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">哈巴雪山与梯田</h4>
+            <div class="cap-meta">丽江至香格里拉段 · 沿江老国道风景层次</div>
+            <p class="cap-desc">北上德钦有高速也有老 214 国道，走 214 虽慢却能随时靠边停看山河层次。这天紫外线极强、通透度拉满，近处农田梯级一路叠上远方的雪岭。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-04 · 木府朱柱飞檐">
+          <div class="photo-frame">
+            <img src="assets/images/04-feilai-stupa.webp" alt="丽江木府朱红立柱与青绿彩绘重檐飞阁" loading="lazy" decoding="async">
+            <span class="photo-badge">木府彩绘 · 纳西建筑</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">木府朱柱与重檐</h4>
+            <div class="cap-meta">明清官式彩绘融合纳西匠艺 · 震后修旧如旧</div>
+            <p class="cap-desc">凑近细看木府檐角，朱柱配青绿斗拱既有中原宫殿的威仪，又带着滇西北山城的清朗气象。古城四方街夜晚人声鼎沸，白日里的木府檐下倒藏着片刻清静。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-05 · 金沙江大弯全景">
+          <div class="photo-frame">
+            <img src="assets/images/05-jinsha-river-bend.webp" alt="214国道俯瞰壮阔的金沙江大弯全景" loading="lazy" decoding="async">
+            <span class="photo-badge">金沙江大弯 · 月亮湾</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">金沙江大弯全景</h4>
+            <div class="cap-meta">滇川藏交界峡谷 · 奔腾江水绕山回折</div>
+            <p class="cap-desc">奔涌的金沙江在干热河谷里硬生生拧出一道巨大的「Ω」形回湾，把赭红山体切得棱角分明——站在观景台俯瞰，才真切体会什么叫横断山脉的雄浑尺度。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch1-06 · 雾浓顶蓝调梅里">
+          <div class="photo-frame">
+            <img src="assets/images/06-feilai-blue-hour.webp" alt="蓝调暮色下的梅里雪山群峰与雾浓顶灯火" loading="lazy" decoding="async">
+            <span class="photo-badge">雾浓顶 · 蓝调初见</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">雾浓顶蓝调与梅里</h4>
+            <div class="cap-meta">海拔 3400m · 错过日落却迎来星空前奏</div>
+            <p class="cap-desc">抵达德钦时虽刚好错过日落，深蓝天幕下梅里群峰的冷峻轮廓却已清晰浮现。夜里顶着十度寒风与轻微高反在屋外拍下星空——幸好当晚留了影，次日清晨观景台的日出守望终究被厚云遮蔽。</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="curiosity-grid reveal">
+        <div class="curiosity-item photo-card-bg">
+          <img class="card-bg-img" src="assets/images/02-mufu-overview.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h4 class="curiosity-q">丽江木姓与纳西古制</h4>
+          <p class="curiosity-a">在十目文学馆涨了知识：丽江古代<strong>官姓木（土司）、民姓和</strong>；明太祖赐「木」姓，取「朱」字去头去尾之意。木氏土司世袭 22 代、近五百年，崇文重教，也塑造了如今古城的建筑格调。</p>
+        </div>
+
+        <div class="curiosity-item photo-card-bg">
+          <img class="card-bg-img" src="assets/images/06-feilai-blue-hour.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h4 class="curiosity-q">为什么总和雪山擦肩</h4>
+          <p class="curiosity-a">横断山脉高海拔峰体极易截留水汽形成地形云，玉龙与梅里一年真正全天通透的清晨寥寥无几。刻意卡点蹲守往往扑空，反倒在不抱期待的清晨或转角，云隙突然放出一道奇迹。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第二章：尼农入雨崩（6张，偶数） ==================== -->
+    <section class="chapter ch-ninong" id="ninong-entry">
+      <div class="chapter-head reveal">
+        <div class="chapter-kicker">CHAPTER 02</div>
+        <h2>尼农入雨崩</h2>
+        <div class="chapter-meta">澜沧江峡谷手凿栈道、坍方泥雨爬升与初见深山上下雨崩</div>
+      </div>
+
+      <p class="prose reveal">离开飞来寺一路下坡切进澜沧江畔的尼农起点，艳阳下，真正的徒步拉开了序幕。进山前半程贴着陡峭崖壁前行，路旁是村民一锤锤凿出的水泥引水渠，单块盖板仿佛就有一吨重；过坍方路段后天公变脸下起冷雨，山道湿滑泥泞，不断与下撤的旅人擦肩。走了近八个小时、靠烤火暖了暖手脚，终于在暮色里翻进群山合抱的上下雨崩村。</p>
+
+      <div class="exhibit-grid">
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-01 · 尼农峡谷削壁">
+          <div class="photo-frame">
+            <img src="assets/images/07-ninong-peak.webp" alt="尼农峡谷起点蓝天下的险峻三角山峰" loading="lazy" decoding="async">
+            <span class="photo-badge">尼农起点 · 艳阳开拔</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">尼农峡谷晴空削壁</h4>
+            <div class="cap-meta">海拔约 2050m · 梅里雪山国家公园尼农检票口</div>
+            <p class="cap-desc">刚进山时头顶还是湛蓝晴空，干热河谷的山壁像刀削般直插云端，全然预料不到后半程会迎来数小时的冷雨与湿滑爬升。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-02 · 澜沧江支流冰溪">
+          <div class="photo-frame">
+            <img src="assets/images/08-ninong-stream.webp" alt="尼农深谷里乱石间奔涌的清澈白色激流" loading="lazy" decoding="async">
+            <span class="photo-badge">峡谷水声 · 冰川融水</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">乱石奔涌的冰川溪</h4>
+            <div class="cap-meta">梅里融水汇入澜沧江 · 一路伴行的轰鸣</div>
+            <p class="cap-desc">整条尼农峡谷都回荡着冰川融水拍击巨石的轰响，水色清冽发白，从海拔两千一路逆流往上，植被也从干热灌木渐渐切换成阴翳湿润的原始针叶林。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-03 · 深谷碧水穿林">
+          <div class="photo-frame">
+            <img src="assets/images/09-ninong-river-valley.webp" alt="高处俯瞰翠绿森林峡谷底部蜿蜒的雨崩河" loading="lazy" decoding="async">
+            <span class="photo-badge">峡谷腹地 · 持续爬升</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">穿林而过的峡谷碧流</h4>
+            <div class="cap-meta">补给点之间的山腰古道 · 蕨类与菌子密布</div>
+            <p class="cap-desc">海拔爬过两千六百米，脚下是百米深的幽暗河谷。林子里满是蕨类与野生菌，蚊蝇蚂蚁却几乎不见踪影，连空气都带着湿漉漉的松脂清香。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-04 · 林间黑牦牛">
+          <div class="photo-frame">
+            <img src="assets/images/10-valley-yak.webp" alt="深绿山林中静静凝望镜头的长角黑牦牛" loading="lazy" decoding="async">
+            <span class="photo-badge">山野原住民 · 牦牛骡马</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">密林深处的长角牦牛</h4>
+            <div class="cap-meta">沿途常遇松鼠、牛马驴骡 · 野生动物多夜间出没</div>
+            <p class="cap-desc">徒步途中的动物比想象中低调，除了林间灵动出没的松鼠，最常见便是自在啃草的牦牛与负重运货的骡马——这头黑牦牛隔着树丛静静盯过来，自带高原威仪。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-05 · 上雨崩浓雾林海">
+          <div class="photo-frame">
+            <img src="assets/images/11-yubeng-mist-ridge.webp" alt="浓雾贴着冷杉树梢翻涌的雨崩山脊" loading="lazy" decoding="async">
+            <span class="photo-badge">上雨崩 · 云雾锁峰</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">云雾翻涌的冷杉山脊</h4>
+            <div class="cap-meta">上雨崩海拔 3150m · 面向缅茨姆与冰湖山谷</div>
+            <p class="cap-desc">次日一早推开客栈门，云雾像潮水般贴着墨绿冷杉梢头缓慢流动。虽然没能露面雪峰，但从云隙里隐约透出的红蓝星光，已足够让人忘掉山村客栈的简陋硬件。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch2-06 · 俯瞰深山雨崩村">
+          <div class="photo-frame">
+            <img src="assets/images/12-yubeng-valley-view.webp" alt="从上雨崩高处俯瞰被群山与森林环抱的下雨崩村落" loading="lazy" decoding="async">
+            <span class="photo-badge">世外孤村 · 烟囱与屋舍</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">群山合抱的雨崩村落</h4>
+            <div class="cap-meta">家家带柴火烟囱 · 极度稀缺的深山平地</div>
+            <p class="cap-desc">站在高处才发现下雨崩村其实极小，不过几十栋带柴火烟囱的藏房散落在绿谷之间。感叹这里美如世外桃源时，当地向导笑言「怎么不说这里穷山恶水」——浪漫与艰辛本就一体两面。</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================== 第三章：冰湖冲顶记（8张，偶数） ==================== -->
+    <section class="chapter ch-icelake" id="ice-lake">
+      <div class="chapter-head reveal">
+        <div class="chapter-kicker">CHAPTER 03</div>
+        <h2>冰湖冲顶记</h2>
+        <div class="chapter-meta">十小时高原硬仗 · 松鼠林、次晓仁绝望坡、笑农牧场、3860m 冰湖与满月奖牌</div>
+      </div>
+
+      <p class="prose reveal">这是整趟转山最具挑战的一天。从上雨崩出发，前段平路宛如绿野仙踪，松鼠在湿滑苔藓树干间上下窜跳；一进次晓仁便化作持续的绝望爬坡，不少旅人索性雇起了骡子。翻过冰川观景栈道、在笑农牧场灌上柴火烧的热山泉水、穿过亲水瀑布后，最后四十分钟的海拔冲刺直逼 3900 米——高反渐重，走几步便得停下吸氧，全凭意志力一点点登上冰湖畔的碎石梁。</p>
+
+      <div class="insight-quote photo-card-bg reveal">
+        <img class="card-bg-img" src="assets/images/17-ice-lake-emerald.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <div class="insight-label">海拔 3900 米的独白</div>
+        <blockquote>「高反袭来，体力几近透支，只能靠意志力与吸氧一步步撑上去。但坐在冰湖边的石头上望向雪壁，觉得自己比几年前在高原时又勇敢了一点；归途刚走出森林，中秋满月正好爬上山脊，仿佛给这份勇敢挂起一面奖牌。」</blockquote>
+        <p>实走整整十小时（轻度高反配速）：去程每段都比预期慢上一小时，返程却轻松畅快得多，唯一累人的只有重返观景栈道那截回程爬坡——下山千万别急，苔藓碎石配泥坑，稳步落脚才是铁律。</p>
+      </div>
+
+      <div class="exhibit-grid">
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-01 · 绿野仙踪松鼠">
+          <div class="photo-frame">
+            <img src="assets/images/13-forest-squirrel.webp" alt="雨崩原始苔藓森林里停在树干上的可爱小松鼠" loading="lazy" decoding="async">
+            <span class="photo-badge">松鼠区 · 切勿投喂</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">苔藓森林里的小松鼠</h4>
+            <div class="cap-meta">徒步约 1 小时处 · 路面由此转入湿滑泥泞</div>
+            <p class="cap-desc">这片幽绿密林满是毛茸茸的野生松鼠，若不赶冰湖进度，光是蹲在这里拍它们就够耗上一整天。切记远远欣赏、不要投喂；脚下开始变滑，每一步都得挑稳落点。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-02 · 原始森林苔藓古木">
+          <div class="photo-frame">
+            <img src="assets/images/14-mossy-log-hikers.webp" alt="雨崩原始冷杉林里布满青苔与野生菌菇的巨型古树根部" loading="lazy" decoding="async">
+            <span class="photo-badge">原始林道 · 绿野仙踪</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">青苔古木与林下菌菇</h4>
+            <div class="cap-meta">次晓仁爬升前段 · 遮天蔽日的原始冷杉林</div>
+            <p class="cap-desc">粗壮古树根部裹满厚厚绿藓、层层钻出野生菌菇。这段幽深泥径最能懂「雨崩原生态」五个字的分量，也是后面次晓仁连续爬坡前的温柔序曲。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-03 · 云雾观景栈道">
+          <div class="photo-frame">
+            <img src="assets/images/15-xiaonong-trail-mist.webp" alt="云雾缭绕中通向笑农牧场的蜿蜒山坡小径" loading="lazy" decoding="async">
+            <span class="photo-badge">观景栈道 · 俯瞰笑农</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">云雾盘绕的笑农垭口</h4>
+            <div class="cap-meta">翻过绝望爬坡后的第一眼开阔 · 紧接陡峭下坡阶梯</div>
+            <p class="cap-desc">熬过相当于爬完整座梧桐山的次晓仁连续爬升，终于在观景栈道望见远方冰川与山谷里的笑农牧场——紧接着是一段极陡的下坡，连骑骡子的旅人都必须下来自己走。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-04 · 笑农牧场补给站">
+          <div class="photo-frame">
+            <img src="assets/images/16-xiaonong-waterfall.webp" alt="群山环抱的笑农牧场宽阔草甸、石堆与藏式亭阁" loading="lazy" decoding="async">
+            <span class="photo-badge">笑农牧场 · 补给中转</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">笑农牧场高山草甸</h4>
+            <div class="cap-meta">当年中日联合登山队大本营旧址 · 柴火热水补给点</div>
+            <p class="cap-desc">翻过陡峭栈道，山谷豁然展平为笑农牧场。这里是冲顶前的关键补给站，带保温杯能灌满干柴烧沸的山泉水；再往前过了亲水瀑布，骡子服务便告终止，最后四十分钟只能全凭双脚一步步攀登。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-05 · 3900米翡翠冰湖">
+          <div class="photo-frame">
+            <img src="assets/images/17-ice-lake-emerald.webp" alt="海拔近3900米的梅里冰湖翡翠绿色冰川湖水与陡峭雪壁" loading="lazy" decoding="async">
+            <span class="photo-badge">终极目标 · 海拔 3860m</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">卡瓦格博翡翠冰湖</h4>
+            <div class="cap-meta">梅里冰川融水积蓄 · 冰碛垄环抱的高山圣湖</div>
+            <p class="cap-desc">翻过最后一道灰白碎石梁，一汪泛着翡翠矿物质光泽的冰湖骤然摊开在巨型雪壁脚下。虽然嘴唇发干、几乎力竭，还是赖在湖边拍到快三点半才依依不舍开始下撤。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-06 · 溪畔玛尼石堆">
+          <div class="photo-frame">
+            <img src="assets/images/18-ice-lake-cairn.webp" alt="冰川急流碎石滩边徒步者亲手垒起的玛尼石堆" loading="lazy" decoding="async">
+            <span class="photo-badge">祈愿石堆 · 冰川急流</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">冰溪畔的玛尼石堆</h4>
+            <div class="cap-meta">往来转山者亲手垒起 · 乱石激流间的静默祈愿</div>
+            <p class="cap-desc">高海拔砾石滩上寸草不生，唯独冰川急流边立着无数来客顺手垒起的玛尼石堆。耳畔是隆隆融水声与高处雪风，让整座冰川山谷静得听见自己心跳。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-07 · 笑农冰川溪流">
+          <div class="photo-frame">
+            <img src="assets/images/19-ice-lake-river.webp" alt="下撤途经笑农牧场清冽分叉的冰川溪流与原始木桥" loading="lazy" decoding="async">
+            <span class="photo-badge">轻松下撤 · 雨过天晴</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">笑农牧场冰川辫流</h4>
+            <div class="cap-meta">返程脚步轻快 · 一罐十三元可乐顿消疲惫</div>
+            <p class="cap-desc">开始下撤后海拔一路降低，天也彻底放晴。回到笑农牧场开一罐冰凉可乐，望着阳光下碎银般闪烁的冰川分叉溪流，只觉先前的咬牙坚持全都值得。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch3-08 · 月亮出山挂奖牌">
+          <div class="photo-frame">
+            <img style="object-position:50% 42%" src="assets/images/20-moonrise-medal.webp" alt="冰湖返程黄昏时一轮圆月恰好升上墨黑冷杉山脊" loading="lazy" decoding="async">
+            <span class="photo-badge">归途惊喜 · 月升山脊</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">月亮出山的勋章</h4>
+            <div class="cap-meta">十小时返程尾声 · 恰逢高原圆月跃上树梢</div>
+            <p class="cap-desc">松鼠回了家，我们也踩着暮色回到村口。抬头那一瞬，一轮金黄满月正巧贴着漆黑的冷杉山脊缓缓升起——像大自然亲手给十小时硬仗挂上的一枚金色奖牌。</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="curiosity-grid reveal">
+        <div class="curiosity-item photo-card-bg">
+          <img class="card-bg-img" src="assets/images/16-xiaonong-waterfall.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h4 class="curiosity-q">雨崩物价背后的运费账</h4>
+          <p class="curiosity-a">笑农牧场泡面 28–35 元、烤肠 8 元、可乐 13 元，最初觉得贵，直到看见木牌上写着<strong>年租金 38 万、单趟西当货运运费 6000 元</strong>。全村物资全靠山外限量运进，高峰期餐馆甚至会因备货未到而停菜，看懂供应链便释怀了。</p>
+        </div>
+
+        <div class="curiosity-item photo-card-bg">
+          <img class="card-bg-img" src="assets/images/18-ice-lake-cairn.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h4 class="curiosity-q">冰湖徒步的节奏与吸氧</h4>
+          <p class="curiosity-a">前段平路可以适当提速留出余量；若打算骑骡子，务必问清终点仅到<strong>亲水瀑布</strong>而非冰湖（回程在笑农还容易一骡难求）。最后冲顶别逞强，小步慢频＋及时吸氧，护膝与防滑防水鞋会救你无数次。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第四章：神瀑与金山（8张，偶数） ==================== -->
+    <section class="chapter ch-shenpu" id="shenpu-sunrise">
+      <div class="chapter-head reveal">
+        <div class="chapter-kicker">CHAPTER 04</div>
+        <h2>神瀑与金山</h2>
+        <div class="chapter-meta">下雨崩草原、隆达风马、神瀑洗礼、中秋繁星与离村清晨的日照金山</div>
+      </div>
+
+      <p class="prose reveal">经历过冰湖的高原考验，转到下雨崩走神瀑线便显得从容许多。清晨伴着鸡鸣牛铃在草甸闲逛，慢悠悠踏上林间步道，在露天补给站吃一盘热辣炒粉，一路走到经幡蔽日、水雾漫天的神瀑脚下淋两下圣水许个愿。恰逢中秋之夜，在风景极佳的小馆里喝着藏式艾尔畅聊三个半小时，出门便撞见皎洁月色与满天繁星；次日退房离村一抬头，久违的梅里日照金山正炽烈燃烧在头顶。</p>
+
+      <div class="exhibit-grid">
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-01 · 雪山巡逻犬">
+          <div class="photo-frame">
+            <img src="assets/images/21-patrol-dog.webp" alt="雨崩木栈台上神情淡定的藏地雪山巡逻犬" loading="lazy" decoding="async">
+            <span class="photo-badge">雨崩村口 · 雪山巡逻犬</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">淡定的雪山巡逻犬</h4>
+            <div class="cap-meta">木台守望 · 与往来徒步客互不打扰的松弛</div>
+            <p class="cap-desc">村里的藏犬见惯了背大包气喘吁吁的远方来客，趴在木栈台上吹风晒太阳，神态比谁都从容，堪称雨崩最讨喜的迎宾员。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-02 · 密林五彩经幡">
+          <div class="photo-frame">
+            <img src="assets/images/22-forest-prayer-flags.webp" alt="深绿幽静原始松林中横跨拉起的五彩藏地经幡" loading="lazy" decoding="async">
+            <span class="photo-badge">神瀑步道 · 森林经幡</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">密林深处的五彩经幡</h4>
+            <div class="cap-meta">下雨崩往神瀑前段 · 幽暗松林里的一抹亮色</div>
+            <p class="cap-desc">走过平缓整洁的林间泥径，蓝白红绿黄五色经幡在深邃森林里猛地跳出来——后半程加兴崩铺设的水泥路虽方便了脚步，却也多少少了前段这份野趣。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-03 · 乃农放晴神山">
+          <div class="photo-frame">
+            <img src="assets/images/23-meili-sunlit-peaks.webp" alt="神瀑线乃农仰望彻底放晴阳光普照的梅里雪峰与绿谷" loading="lazy" decoding="async">
+            <span class="photo-badge">乃农放晴 · 雪峰全貌</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">云开见日的梅里神山</h4>
+            <div class="cap-meta">神瀑线乃农段 · 阳光刺破厚云照亮皑皑冰川</div>
+            <p class="cap-desc">前两日一直躲在厚雾里的雪山，这一刻彻底扯开面纱：蓝天、白雪与脚下苍翠山谷的强烈反差，让人恨不得站在这里放声高歌——只是高海拔之下气息仍略显局促。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-04 · 梅里神瀑飞流">
+          <div class="photo-frame">
+            <img style="object-position:50% 42%" src="assets/images/24-shenpu-waterfall.webp" alt="梅里神瀑从巨型绝壁凌空倾泻而下，崖下经幡飞舞" loading="lazy" decoding="async">
+            <span class="photo-badge">神瀑洗礼 · 海拔 3660m</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">绝壁凌空的梅里神瀑</h4>
+            <div class="cap-meta">藏传佛教转山圣水 · 顺时针绕瀑祈福</div>
+            <p class="cap-desc">雪水从数百米高的黑色绝壁直泻而下，随山风化作漫天细雾。走近水帘淋上两下许个愿，一身疲惫顺着冰凉山风全散了开去。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-05 · 漫山隆达风马">
+          <div class="photo-frame">
+            <img src="assets/images/25-lungta-prayer-flags.webp" alt="五彩斑斓印有骏马神兽图案的藏地经幡与隆达特写" loading="lazy" decoding="async">
+            <span class="photo-badge">藏地文化 · 隆达风马</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">五彩经幡与隆达风马</h4>
+            <div class="cap-meta">风吹动一次即诵经一遍 · 象征运气与生命力</div>
+            <p class="cap-desc">神瀑沿途挂满密密层层的经幡，也有不少游人漫天抛撒方形彩纸「隆达」。顺手查了渊源，方知这匹驮着宝物的风马，寄托着藏地人对天地福祉最直白的祝祷。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-06 · 中秋月夜下的雨崩雪谷">
+          <div class="photo-frame">
+            <img src="assets/images/26-yubeng-starry-sky.webp" alt="中秋明月照亮深蓝夜空与下雨崩雪山轮廓" loading="lazy" decoding="async">
+            <span class="photo-badge">中秋月夜 · 湛蓝雪谷</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">中秋月夜的雨崩雪谷</h4>
+            <div class="cap-meta">下雨崩大草原夜拍 · 皓月照亮如昼的雪峰与星幕</div>
+            <p class="cap-desc">中秋夜在小馆里喝着藏式艾尔聊完各自难忘的中秋记忆，推门步入冰冷夜色，皎洁月光把整座雪谷映成深邃宝石蓝，满天繁星清晰可辨——虽被月色盖过了银河（下次带大三脚架补齐），却已足够铭记终身。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-07 · 离村清晨日照金山">
+          <div class="photo-frame">
+            <img src="assets/images/27-meili-sunrise-gold.webp" alt="离村清晨雨崩村抬头望见的梅里雪山炽烈日照金山" loading="lazy" decoding="async">
+            <span class="photo-badge">离村晨光 · 日照金山</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">抬头撞见的日照金山</h4>
+            <div class="cap-meta">离村早晨推门一瞬 · 毫无防备的完美告别</div>
+            <p class="cap-desc">连着几天苦蹲雪山不遇，偏偏背上行囊退房准备出山的那一刻，第一缕晨光精准劈在卡瓦格博金字塔般的峰尖上，把整座山谷点成熔金——梦幻雨崩用最慷慨的方式说了再见。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch4-08 · 破云而出的金色峰顶">
+          <div class="photo-frame">
+            <img src="assets/images/28-meili-cloud-gold.webp" alt="晨光穿透流云照亮梅里雪峰锋利金边" loading="lazy" decoding="async">
+            <span class="photo-badge">流云金顶 · 难忘瞬间</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">破云金峰的告别光</h4>
+            <div class="cap-meta">日出后数分钟瞬息万变 · 金光迅速漫过冰川</div>
+            <p class="cap-desc">短短几分钟里，山顶流云被朝阳镶上炽热金边，又很快转成耀眼雪白。转完这两条线再看这一幕，后来坐回村口领徒步奖牌时竟完全平常心——因为心里早已被感动填得满满当当。</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="curiosity-grid reveal">
+        <div class="curiosity-item photo-card-bg">
+          <img class="card-bg-img" src="assets/images/25-lungta-prayer-flags.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h4 class="curiosity-q">藏区风马隆达的寓意</h4>
+          <p class="curiosity-a">神瀑漫天飞舞的方形彩纸在藏语里叫<strong>「隆达」</strong>，中央印着驮宝骏马，四角为虎、狮、鹏、龙四种神兽，象征运气与生命力。不过如今游客撒得满地皆是，环保视角下远观敬意远胜过度抛撒。</p>
+        </div>
+
+        <div class="curiosity-item photo-card-bg">
+          <img class="card-bg-img" src="assets/images/26-yubeng-starry-sky.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h4 class="curiosity-q">高原夜拍银河的小复盘</h4>
+          <p class="curiosity-a">在雨崩这样极低光害、肉眼满天繁星的环境里还没出银河大片，核心是中秋月光干扰加曝光时长与脚架稳定度不足。下次再上高原，<strong>避开满月期＋带上稳固大三脚架与大光圈定焦</strong>，把银河补齐。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第五章：白沙慢收尾（6张，偶数） ==================== -->
+    <section class="chapter ch-baisha" id="baisha-finale">
+      <div class="chapter-head reveal">
+        <div class="chapter-kicker">CHAPTER 05</div>
+        <h2>白沙慢收尾</h2>
+        <div class="chapter-meta">三小时半飞速出尼农、纳帕海、白沙限高古镇、甲马与破冰船微醺</div>
+      </div>
+
+      <p class="prose reveal">迎着晴空原路走出尼农，去时淋雨苦熬八小时的路，回程下坡竟只花三个半小时便轻松出山。回到海拔舒缓的丽江，避开喧闹的大研古城，一头扎进宁静限高两层的白沙古镇：摸猫看纳西木版画「甲马」、在安静的咖啡馆喝手冲、尝一口现煎鸡豆凉粉与花瓣烤乳扇，夜里在只有三两客人的小酒馆点一杯「破冰船」，在满天繁星的清晨向滇西北正式告别。</p>
+
+      <div class="exhibit-grid">
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch5-01 · 晴空下撤尼农">
+          <div class="photo-frame">
+            <img src="assets/images/29-ninong-exit-sun.webp" alt="晴朗蓝天下走出尼农峡谷时回望的雄伟山峰与悬崖栈道" loading="lazy" decoding="async">
+            <span class="photo-badge">下撤尼农 · 3.5 小时出山</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">晴空疾步出尼农</h4>
+            <div class="cap-meta">去程 8 小时 vs 回程 3.5 小时 · 一路阳光相送</div>
+            <p class="cap-desc">甩开步子顺着悬崖一路飞速下撤，边走边纳闷来时怎么这点距离竟熬了大半天。一路遇到背着六十升大包与越野跑下山的经验老到行者，回到尼农起点畅饮两瓶冰凉可乐，痛快至极。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch5-02 · 翡翠峡谷溪流">
+          <div class="photo-frame">
+            <img src="assets/images/30-ninong-emerald-river.webp" alt="晴空日光下尼农谷底如翡翠般清澈碧绿的河谷急流" loading="lazy" decoding="async">
+            <span class="photo-badge">出山回眸 · 碧水白石</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">日光下的翡翠河谷</h4>
+            <div class="cap-meta">尼农段下坡视角 · 晴天彻底换了一副面孔</div>
+            <p class="cap-desc">来时阴雨沉沉的深谷，在出山阳光下亮成一整条通透的翡翠河带。途中经过淹成一片汪洋的纳帕海，窗外香格里拉下起瓢泼暴雨，窝在返程车后排竟生出无比踏实的安全感。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch5-03 · 丽江边境夜宴">
+          <div class="photo-frame">
+            <img src="assets/images/31-border-feast.webp" alt="回归丽江后满桌热气腾腾的云南边境特色美食夜宴" loading="lazy" decoding="async">
+            <span class="photo-badge">回归人间 · 边境美食</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">出山后的边境夜宴</h4>
+            <div class="cap-meta">丽江云春葵 · 慢吃近三小时的丰盛一餐</div>
+            <p class="cap-desc">吃了四天山里朴素餐食与干粮，一回到丽江立刻直奔滇西边境风味馆子，把酸辣烤鱼、特色小炒与野生菌摆满一桌，慢悠悠吃了近三个小时，才算彻底洗去连日疲惫。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch5-04 · 白沙米良咖啡">
+          <div class="photo-frame">
+            <img src="assets/images/32-baisha-coffee.webp" alt="丽江白沙古镇安静木桌上的米良手冲与拿铁咖啡" loading="lazy" decoding="async">
+            <span class="photo-badge">白沙古镇 · 慢调咖啡</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">白沙古镇的慢咖啡</h4>
+            <div class="cap-meta">米良咖啡 × 甲马木版画 × 煎鸡豆凉粉与烤乳扇</div>
+            <p class="cap-desc">相比热闹的大研古城，白沙处处透着克制的安静——全镇建筑限高两层，上到二楼就能抬头望雪山。逛完民间巫俗版画「甲马」，再来份外酥里嫩的煎鸡豆凉粉与玫瑰烤乳扇，节奏慢得像按了暂停键。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch5-05 · 白沙古镇暮色">
+          <div class="photo-frame">
+            <img src="assets/images/33-baisha-dusk.webp" alt="蓝调暮色中亮起暖黄灯火的丽江白沙古镇木构老街" loading="lazy" decoding="async">
+            <span class="photo-badge">白沙暮色 · 暖灯古街</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">亮起暖灯的白沙夜街</h4>
+            <div class="cap-meta">天台发呆后步入夜色 · 耳语酒馆的「破冰船」</div>
+            <p class="cap-desc">傍晚在民宿天台看着日落云霞一点点散去，夜里钻进隐蔽的野生菌小馆与安静的耳语酒馆，点一杯以龙舌兰配西柚与盐口杯调出的盲盒「破冰船」，把整趟山野旅程温柔收口。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit-card reveal" data-lightbox data-code="Ch5-06 · 流云掠过雪山之巅">
+          <div class="photo-frame">
+            <img src="assets/images/34-yulong-aerial.webp" alt="晨光与流云掠过积雪皑皑的梅里主峰脊线" loading="lazy" decoding="async">
+            <span class="photo-badge">回望神山 · 气候之叹</span>
+            <span class="zoom-hint">点开看大图</span>
+          </div>
+          <figcaption>
+            <h4 class="cap-title">流云掠过的雪山脊</h4>
+            <div class="cap-meta">离滇回望 · 当地师傅口中「一年年在减少的积雪」</div>
+            <p class="cap-desc">返程航班舷窗下终于望见地面蹲守两回都没见着的玉龙雪山，只是山顶几乎没了厚雪；想起向导反复念叨「神山的积雪一年年在退缩」，再回看相机里定格的梅里冰川，越发珍惜当下所见。</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================== 终章：攻略与复盘 ==================== -->
+    <section class="chapter ch-epilogue" id="epilogue">
+      <div class="chapter-head reveal">
+        <div class="chapter-kicker">EPILOGUE</div>
+        <h2>攻略与复盘</h2>
+        <div class="chapter-meta">三段徒步实测对比、高原装备速查清单与 4 张山野遗珠</div>
+      </div>
+
+      <div class="table-wrap reveal" id="route-matrix">
+        <div class="table-head">
+          <h3>雨崩三线实走速查</h3>
+          <span>轻度高反实测配速 · 供下次重游或朋友出行参考</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>线路</th><th>海拔区间</th><th>实测耗时</th><th>体能强度与路况</th><th>一句话关键建议</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>尼农进山</td><td>2050m → 3150m</td><td>去程约 8h<br>回程约 3.5h</td><td>中偏高 · 崖壁土路、遇雨极滑</td><td>去程留足半天以上，下撤切记晴天也控速防滑</td></tr>
+              <tr><td>冰湖冲顶线</td><td>3150m → 3860m</td><td>往返约 10h</td><td>最高 · 泥泞松鼠林＋绝望爬坡＋高反</td><td>带保温杯在笑农接热水；骑骡子仅到亲水瀑布，最后冲顶备氧气瓶</td></tr>
+              <tr><td>神瀑洗离线</td><td>3050m → 3660m</td><td>往返约 8h</td><td>中等偏轻松 · 后半程有水泥步道</td><td>节奏最舒缓，可留足时间逛下雨崩草甸、喝咖啡与等夜空繁星</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="feature-box photo-card-bg reveal">
+        <img class="card-bg-img" src="assets/images/15-xiaonong-trail-mist.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <h3>高原行前核心装备</h3>
+        <p>实走一圈下来最值回票价的三样：<strong>已磨合的防水防滑登山鞋</strong>（踩进下雨崩泥坑敲一敲就干净）、<strong>护膝/髌骨带＋双登山杖</strong>（极大缓解陡坡下撤膝压），以及<strong>保温杯＋便携氧气瓶</strong>（3900 米高原的关键支撑）。雨崩村内无常规快递与邮政寄明信片服务，重要物资务必进山前备齐：</p>
+        <div class="todo-chips">
+          <span class="todo-chip">防水冲锋衣 ＋ 速干发热衣 ＋ 薄羽绒</span>
+          <span class="todo-chip">已磨合防水防滑登山鞋 ＋ 护膝/髌骨带</span>
+          <span class="todo-chip">30–40L 徒步包 ＋ 防雨罩 ＋ 双登山杖</span>
+          <span class="todo-chip">1L 保温杯 ＋ 便携氧气瓶 ＋ 头灯</span>
+          <span class="todo-chip">高原安 / 布洛芬 / 胃药 ＋ SPF50+ 防晒墨镜</span>
+          <span class="todo-chip">高能量零食、饮水约 2L、电解质粉</span>
+          <span class="todo-chip">相机多电池 ＋ 稳固大三脚架（拍银河必备）</span>
+          <span class="todo-chip">少量现金（山谷偶无信号）</span>
+        </div>
+      </div>
+
+      <details class="backup-section reveal" id="backups">
+        <summary>附录｜4 张山野遗珠（点开看大图）</summary>
+        <div class="backup-body">
+          <div class="backup-grid">
+            <figure class="exhibit-card" data-lightbox data-code="遗珠 · 神瀑经幡长谷">
+              <div class="photo-frame">
+                <img src="assets/images/b1-shenpu-flags-valley.webp" alt="梅里神瀑线沿途铺天盖地迎风猎猎的五彩经幡谷" loading="lazy" decoding="async">
+                <span class="photo-badge">神瀑谷 · 经幡蔽日</span>
+              </div>
+              <figcaption>
+                <h4 class="cap-title">迎风猎猎的经幡山谷</h4>
+                <div class="cap-meta">神瀑入口经幡阵 · 层叠鲜艳的藏地色彩</div>
+                <p class="cap-desc">步入神瀑前最震撼的视觉通道，万千经幡在雪山冷风里齐声作响。</p>
+              </figcaption>
+            </figure>
+
+            <figure class="exhibit-card" data-lightbox data-code="遗珠 · 上雨崩酥油茶客栈">
+              <div class="photo-frame">
+                <img src="assets/images/b2-butter-tea-inn.webp" alt="夜晚亮起暖灯的上雨崩酥油茶客栈木质招牌" loading="lazy" decoding="async">
+                <span class="photo-badge">上雨崩 · 暖灯招牌</span>
+              </div>
+              <figcaption>
+                <h4 class="cap-title">上雨崩的酥油茶客栈</h4>
+                <div class="cap-meta">进山第一晚热饭 · 寒夜里难得的好胃口</div>
+                <p class="cap-desc">淋雨八小时后走进暖哄哄的木屋喝上热茶吃饱家常菜，疲惫瞬间消了一半。</p>
+              </figcaption>
+            </figure>
+
+            <figure class="exhibit-card" data-lightbox data-code="遗珠 · 穿林而出的梅里雪峰">
+              <div class="photo-frame">
+                <img src="assets/images/b3-ice-lake-bowl.webp" alt="透过幽暗原始松枝缝隙仰望云雾缭绕的梅里雪峰" loading="lazy" decoding="async">
+                <span class="photo-badge">松林框景 · 雪峰破雾</span>
+              </div>
+              <figcaption>
+                <h4 class="cap-title">穿林而出的梅里雪峰</h4>
+                <div class="cap-meta">林间仰拍 · 深色松枝天然框住纯白雪脊</div>
+                <p class="cap-desc">走在昏暗密林里偶然抬头，漆黑松枝正好框出一座正在拨开云雾的圣洁雪峰。</p>
+              </figcaption>
+            </figure>
+
+            <figure class="exhibit-card" data-lightbox data-code="遗珠 · 临别清晨白沙繁星">
+              <div class="photo-frame">
+                <img src="assets/images/b4-baisha-stars.webp" alt="返程清晨五点半丽江白沙古镇上空的深蓝星空与薄云" loading="lazy" decoding="async">
+                <span class="photo-badge">白沙清晨 · 繁星道别</span>
+              </div>
+              <figcaption>
+                <h4 class="cap-title">临别清晨的白沙繁星</h4>
+                <div class="cap-meta">赶早班机前抬头一眼 · 扎西德勒，再会云南</div>
+                <p class="cap-desc">出发去机场前最后一次抬头，白沙古镇正睡在清冽的星光之下。</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong><a href="../../../">温斯顿学习笔记</a> · 旅游笔记｜雨崩转山：梅里徒步志</strong></div>
+    <div>所有照片均已压缩并剥离 EXIF 隐私元数据；点击任意照片可全屏查看完整原比例大图，手机端左右滑动切换。</div>
+  </footer>
+
+  <!-- ==================== FULLSCREEN LIGHTBOX ==================== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="摄影大图预览">
+    <div class="lb-header">
+      <span id="lbCounter">01 / 38</span>
+      <button class="lb-close" id="lbClose" type="button" aria-label="关闭预览">×</button>
+    </div>
+    <div class="lb-stage">
+      <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="上一张">‹</button>
+      <img id="lbImg" src="" alt="">
+      <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="下一张">›</button>
+    </div>
+    <div class="lb-footer">
+      <h4 class="lb-title" id="lbTitle"></h4>
+      <p class="lb-caption" id="lbCaption"></p>
+    </div>
+  </div>
+
+  <script src="../../../_shared/note-base.js"></script>
+</body>
+</html>

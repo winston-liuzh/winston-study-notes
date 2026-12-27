@@ -32,6 +32,16 @@
       "tags": ["历史地理", "互动地图", "时间轴"]
     },
     {
+      "id": "202510-yubeng",
+      "title": "雨崩转山：梅里徒步志",
+      "category": "travel",
+      "visibility": "public",
+      "path": "./notes/travel/202510-yubeng/",
+      "cover": "./notes/travel/202510-yubeng/assets/images/00-hero-meili-gold.webp",
+      "summary": "含滇西北路线图与海拔爬升剖面：丽江与 214 国道、尼农峡谷泥雨进山、3860m 冰湖冲顶与满月奖牌、神瀑洗礼、离村日照金山与白沙慢收尾。",
+      "tags": ["雨崩", "梅里雪山", "高原徒步", "冰湖", "神瀑", "日照金山"]
+    },
+    {
       "id": "202409-italy",
       "title": "意大利纵贯侧记：在几百年的石头城里，看文明与松弛",
       "category": "travel",
