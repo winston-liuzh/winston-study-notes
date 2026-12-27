@@ -4,6 +4,7 @@
 
 - **在线首页**：https://winston-liuzh.github.io/winston-study-notes/
 - **世界树之巅（学习笔记）**：https://winston-liuzh.github.io/winston-study-notes/notes/study/20261210-shm-world-tree/
+- **三星堆特辑（学习笔记）**：https://winston-liuzh.github.io/winston-study-notes/notes/study/20260914-sxd-sanxingdui/
 - **意大利纵贯侧记（旅游笔记）**：https://winston-liuzh.github.io/winston-study-notes/notes/travel/202409-italy/
 - **深港山海徒步志（旅游笔记）**：https://winston-liuzh.github.io/winston-study-notes/notes/travel/sz-hk-hiking/
 - **历史地图（互动工具）**：https://winston-liuzh.github.io/winston-study-notes/history-map/
