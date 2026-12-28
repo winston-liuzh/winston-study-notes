@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c0e13">
+  <title>台灣選舉百科（1994–2026）· 溫斯頓學習筆記</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./wiki.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <a class="back-home" href="../../../">← 總目錄</a>
+      <button class="back-step" id="btnBack" disabled title="尚無上一步">↩ 上一步</button>
+      <div class="brand">
+        <h1>台灣選舉百科</h1>
+        <div class="sub" id="metaSub">1994–2026 · 載入中…</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" id="navTabs" role="tablist">
+      <button class="nav-tab on" data-view="scorecard">1. 成績單與地圖</button>
+      <button class="nav-tab" data-view="person">2. 人物履歷</button>
+      <button class="nav-tab" data-view="trend">3. 地區趨勢</button>
+      <button class="nav-tab" data-view="ranking">4. 全庫排行</button>
+    </nav>
+
+    <div class="omni-wrap">
+      <input id="omniInput" class="omni-input" type="search" placeholder="快搜人名、縣市、選區、年份…" autocomplete="off">
+      <span class="omni-kbd">/</span>
+      <div id="omniDrop" class="omni-drop"></div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- ==================== VIEW 1: 扁平三欄（左目錄｜中表格｜右視覺） ==================== -->
+    <section class="view on" id="view-scorecard">
+      <div class="split split-nav">
+        <aside class="pane">
+          <div class="card grow">
+            <div class="side-filters">
+              <select id="scOfficeSel" title="職級"></select>
+              <select id="scYearSel" title="年份"><option value="">全部年份</option></select>
+              <select id="scRegionSel" title="縣市"><option value="">全部縣市</option></select>
+              <input id="scFilterInput" type="text" placeholder="篩選選區／人名">
+            </div>
+            <div class="side-meta">
+              <span>場次目錄</span>
+              <span id="scCount"></span>
+            </div>
+            <div class="list-scroll" id="scList"></div>
+          </div>
+        </aside>
+
+        <section class="pane">
+          <div class="card grow">
+            <div class="stage-top">
+              <div>
+                <div class="card-title" id="scTitle">選擇左側場次查看成績單</div>
+                <div class="stage-stats" id="scStats"></div>
+              </div>
+              <div class="tb-g">
+                <div class="seg" id="scVizMode">
+                  <button data-m="donut">環形餅圖</button>
+                  <button data-m="bar">柱狀圖</button>
+                  <button data-m="map">勝負地圖</button>
+                </div>
+                <button class="chip" id="scUnitHistBtn" style="display:none">📜 本選區歷史</button>
+                <button class="chip" id="scTrendBtn" style="display:none">📈 地區趨勢</button>
+              </div>
+            </div>
+            <div class="sc-body" id="scBody">
+              <div class="loading">載入中…</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: 人物履歷（無多餘外層工具欄） ==================== -->
+    <section class="view" id="view-person">
+      <div class="split split-ppl">
+        <aside class="pane">
+          <div class="card grow">
+            <div class="side-filters" style="grid-template-columns:1fr">
+              <input id="pplSearch" type="search" placeholder="搜尋候選人姓名（全庫 1.2 萬人）…">
+            </div>
+            <div class="tb-g" style="margin-bottom:6px;justify-content:space-between">
+              <div class="seg xs" id="pplFilter">
+                <button class="on" data-f="all">全部</button>
+                <button data-f="multi">≥3屆</button>
+                <button data-f="switch">跨黨</button>
+                <button data-f="won">當選過</button>
+              </div>
+              <span id="pplCount" style="font-size:11px;color:var(--dim)"></span>
+            </div>
+            <div class="quick-chips">
+              <button class="chip" data-ppl="賴清德">賴清德</button>
+              <button class="chip" data-ppl="盧秀燕">盧秀燕</button>
+              <button class="chip" data-ppl="蔡英文">蔡英文</button>
+              <button class="chip" data-ppl="韓國瑜">韓國瑜</button>
+              <button class="chip" data-ppl="柯文哲">柯文哲</button>
+              <button class="chip" data-ppl="李彥秀">李彥秀</button>
+            </div>
+            <div class="list-scroll" id="pplList"></div>
+          </div>
+        </aside>
+
+        <section class="pane">
+          <div class="card shrink">
+            <div class="card-hd" style="margin-bottom:3px">
+              <div class="card-title" id="pplNameTitle">選擇人物查看 32 年參選履歷</div>
+              <div id="pplBadges"></div>
+            </div>
+            <div class="stage-stats" id="pplStats" style="margin-top:0"></div>
+          </div>
+
+          <div class="card grow" style="flex:0.95 1 0">
+            <div class="card-hd" style="margin-bottom:2px">
+              <div class="card-title">歷屆得票率軌跡<small>實心＝當選，空心＝落選，點擊節點直達該場</small></div>
+            </div>
+            <div class="svg-box" id="pplChartBox"><svg id="pplChartSvg"></svg></div>
+          </div>
+
+          <div class="card grow" style="flex:1.15 1 0">
+            <div class="card-hd" style="margin-bottom:4px">
+              <div class="card-title">歷次參選紀錄<small>點任一列直達該場成績單</small></div>
+            </div>
+            <div class="tbl-scroll">
+              <table>
+                <colgroup>
+                  <col style="width:9%"><col style="width:10%"><col style="width:31%"><col style="width:17%"><col style="width:13%"><col style="width:11%"><col style="width:9%">
+                </colgroup>
+                <thead><tr>
+                  <th class="c">年份</th><th class="l">職級</th><th class="l">選區（歷史名稱）</th>
+                  <th class="l">政黨</th><th>得票數</th><th>得票率</th><th class="c">結果</th>
+                </tr></thead>
+                <tbody id="pplRunTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: 地區趨勢 ==================== -->
+    <section class="view" id="view-trend">
+      <div class="toolbar">
+        <div class="tb-g">
+          <select id="trRegionA" style="width:94px"></select>
+          <select id="trOfficeA" style="width:154px"></select>
+          <select id="trUnitA" style="display:none;width:216px" title="選擇特定選區或鄉鎮市區"></select>
+          <select id="trCmpMode" style="width:154px">
+            <option value="none">不疊加對比</option>
+            <option value="unit">疊加同縣市他選區／鄉鎮</option>
+            <option value="office">疊加同區另一職級</option>
+            <option value="region">疊加另一縣市同職級</option>
+          </select>
+          <select id="trCmpTarget" style="display:none;width:186px"></select>
+        </div>
+        <div class="tb-g">
+          <div class="seg" id="trChartType">
+            <button class="on" data-t="line">折線</button>
+            <button data-t="bar">並排柱狀</button>
+            <button data-t="area">堆疊版圖</button>
+          </div>
+          <label style="font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:4px;cursor:pointer">
+            <input type="checkbox" id="trTurnout" checked> 投票率
+          </label>
+        </div>
+      </div>
+
+      <div class="split split-trend">
+        <div class="pane">
+          <div class="card grow">
+            <div class="card-hd">
+              <div class="card-title" id="trTitle">地區政黨版圖演變（1994–2026）</div>
+              <div class="party-legend" id="trLegend"></div>
+            </div>
+            <div id="trReformNote"></div>
+            <div class="svg-box" id="trChartBox"><svg id="trChartSvg"></svg></div>
+          </div>
+        </div>
+
+        <div class="pane">
+          <div class="card grow">
+            <div class="card-hd">
+              <div class="card-title">歷屆數據對照<small>點年份跳轉成績單</small></div>
+            </div>
+            <div class="tbl-scroll">
+              <table>
+                <colgroup>
+                  <col style="width:10%"><col style="width:12%"><col style="width:10%"><col style="width:10%"><col style="width:11%"><col style="width:10%"><col style="width:37%">
+                </colgroup>
+                <thead><tr>
+                  <th class="c">年</th><th>投票率</th><th>藍%</th><th>綠%</th><th>白/橘%</th><th>無黨%</th><th class="l">口徑／領先</th>
+                </tr></thead>
+                <tbody id="trTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: 全庫排行 ==================== -->
+    <section class="view" id="view-ranking">
+      <div class="toolbar">
+        <div class="tb-g">
+          <div class="seg" id="rkKindSeg">
+            <button class="on" data-k="closest">最驚險當選</button>
+            <button data-k="highest_share">最高得票率</button>
+            <button data-k="turnout_hi">最高投票率</button>
+            <button data-k="turnout_lo">最低投票率</button>
+            <button data-k="veterans">參選常勝軍</button>
+            <button data-k="switchers">跨黨參選</button>
+          </div>
+        </div>
+        <div class="tb-g">
+          <select id="rkRegion"><option value="">全部行政區</option></select>
+          <select id="rkOffice"><option value="">全部職級</option></select>
+          <select id="rkYearMin">
+            <option value="0">1994+</option>
+            <option value="2008">2008+</option>
+            <option value="2014">2014+</option>
+            <option value="2020">2020+</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="pane" style="flex:1 1 0">
+        <div class="card grow">
+          <div class="card-hd">
+            <div class="card-title" id="rkTitle">全庫極值排行</div>
+            <span style="font-size:11.5px;color:var(--dim)">點擊任一列直達成績單或人物履歷</span>
+          </div>
+          <div class="tbl-scroll" id="rkTableWrap"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="tip"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

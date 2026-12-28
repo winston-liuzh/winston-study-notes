@@ -240,6 +240,20 @@ html, body {
     #131823;
 }
 
+.entry-card.theme-invest {
+  background:
+    radial-gradient(circle at 84% 18%, rgba(219, 182, 116, 0.24), transparent 52%),
+    radial-gradient(circle at 16% 84%, rgba(82, 173, 141, 0.2), transparent 56%),
+    #111720;
+}
+
+.entry-card.theme-election {
+  background:
+    radial-gradient(circle at 84% 18%, rgba(76, 139, 245, 0.24), transparent 52%),
+    radial-gradient(circle at 18% 84%, rgba(64, 192, 87, 0.2), transparent 56%),
+    #121622;
+}
+
 .entry-card.theme-travel {
   background:
     radial-gradient(circle at 82% 20%, rgba(82, 173, 141, 0.22), transparent 55%),
