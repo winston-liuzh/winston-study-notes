@@ -35,7 +35,11 @@
   const lsGet = (k, def) => { try { return localStorage.getItem(k) || def; } catch { return def; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 
+  const isMobile = () => window.innerWidth <= 960;
   const tip = document.getElementById('tip');
+  document.addEventListener('touchstart', e => {
+    if (tip.style.display === 'block' && !e.target.closest('svg')) tip.style.display = 'none';
+  }, { passive: true });
   function bindTip(node, htmlFn) {
     node.style.cursor = 'pointer';
     node.addEventListener('mouseenter', e => { tip.innerHTML = htmlFn(); tip.style.display = 'block'; moveTip(e); });
@@ -43,17 +47,23 @@
     node.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
   }
   function moveTip(e) {
-    const pad = 14;
+    const pad = 12;
+    const tw = Math.min(310, Math.max(180, tip.offsetWidth || 260));
+    const th = Math.max(80, tip.offsetHeight || 120);
     let x = e.clientX + pad, y = e.clientY + pad;
-    if (x + 310 > window.innerWidth) x = e.clientX - 310 - pad;
-    if (y + 160 > window.innerHeight) y = e.clientY - 150;
+    if (x + tw + pad > window.innerWidth) x = e.clientX - tw - pad;
+    if (y + th + pad > window.innerHeight) y = e.clientY - th - pad;
+    x = Math.max(10, Math.min(x, window.innerWidth - tw - 10));
+    y = Math.max(10, Math.min(y, window.innerHeight - th - 10));
     tip.style.left = x + 'px'; tip.style.top = y + 'px';
   }
-  function sizeSvg(boxId, svgId, minW = 280, minH = 200) {
+  function sizeSvg(boxId, svgId, minW = 240, minH = 180) {
     const box = document.getElementById(boxId);
     const svg = document.getElementById(svgId);
-    const W = Math.max(minW, Math.floor(box.clientWidth || minW));
-    const H = Math.max(minH, Math.floor(box.clientHeight || minH));
+    const cw = Math.floor(box.clientWidth || 0);
+    const ch = Math.floor(box.clientHeight || 0);
+    const W = Math.max(isMobile() ? 240 : minW, cw || minW);
+    const H = Math.max(minH, ch || minH);
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.innerHTML = '';
     return { svg, W, H };
@@ -597,7 +607,10 @@
     }).join('') + (list.length > maxShow ? `<div style="padding:8px;text-align:center;color:var(--dim);font-size:11px">顯示前 ${maxShow} 筆（共 ${fmt(list.length)} 筆）</div>` : '');
 
     box.querySelectorAll('.list-item').forEach(node => {
-      node.onclick = () => openContest(node.dataset.sid, node.dataset.cid);
+      node.onclick = async () => {
+        await openContest(node.dataset.sid, node.dataset.cid);
+        if (isMobile()) document.getElementById('scTitle')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
     });
   }
 
@@ -1174,7 +1187,13 @@
         </div>`;
     }).join('');
     box.querySelectorAll('.list-item').forEach(n => {
-      n.onclick = () => { const hit = PEOPLE_MAP.get(n.dataset.name); if (hit) selectPerson(hit); };
+      n.onclick = () => {
+        const hit = PEOPLE_MAP.get(n.dataset.name);
+        if (hit) {
+          selectPerson(hit);
+          if (isMobile()) document.getElementById('pplNameTitle')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
     });
   }
 
@@ -1243,14 +1262,27 @@
     if (pts.length > 1) {
       svg.appendChild(el('polyline', { points: pts.map(x => `${x[0].toFixed(1)},${x[1].toFixed(1)}`).join(' '), fill: 'none', stroke: '#dbb674', 'stroke-width': 2.2, opacity: 0.75 }));
     }
-    pts.forEach(([x, y, r]) => {
+    const compact = W < 480 && pts.length >= 4;
+    let lastYrX = -999;
+    pts.forEach(([x, y, r], idx) => {
       const pt = PEOPLE_RAW.p_lut[r[6]], off = OFFICE_MAP[PEOPLE_RAW.o_lut[r[1]]]?.short || '', col = pcol(pt);
-      const dot = el('circle', { cx: x, cy: y, r: r[9] ? 6 : 5, fill: r[9] ? col : '#0c0e13', stroke: col, 'stroke-width': 2.4 });
+      const dot = el('circle', { cx: x, cy: y, r: r[9] ? 5.5 : 4.5, fill: r[9] ? col : '#0c0e13', stroke: col, 'stroke-width': 2.2 });
       bindTip(dot, () => `<b>${r[0]} ${esc(r[3])}</b>（${esc(off)}）<br>政黨：${esc(pt)}<br>得票 ${fmt(r[7])}（<b>${r[8]}%</b>）· ${r[9] ? '當選' : '落選'}`);
       dot.onclick = () => jumpToContest(r[4], r[5]);
       svg.appendChild(dot);
-      svg.appendChild(el('text', { x, y: y - 9, 'text-anchor': 'middle', 'font-size': 10, fill: '#ddd' }, `${off} ${r[8]}%`));
-      svg.appendChild(el('text', { x, y: B + 15, 'text-anchor': 'middle', 'font-size': 10.5, fill: '#aaa' }, r[0]));
+
+      const lbl = compact ? `${Math.round(r[8])}%` : `${off} ${r[8]}%`;
+      const prev = idx > 0 ? pts[idx - 1] : null;
+      const crowded = compact && prev && (x - prev[0] < 44) && Math.abs(y - prev[1]) < 26;
+      const ly = (crowded && idx % 2 === 1) ? Math.min(B - 4, y + 16) : Math.max(T + 8, y - 9);
+      const anchor = (idx === pts.length - 1 && x > R - 18) ? 'end' : (idx === 0 && x < L + 18 ? 'start' : 'middle');
+      svg.appendChild(el('text', { x, y: ly, 'text-anchor': anchor, 'font-size': compact ? 9.5 : 10, fill: '#ddd' }, lbl));
+
+      if (!compact || idx === 0 || idx === pts.length - 1 || (x - lastYrX >= 32)) {
+        const yrText = (compact && idx > 0 && idx < pts.length - 1) ? ("'" + String(r[0]).slice(2)) : String(r[0]);
+        svg.appendChild(el('text', { x, y: B + 15, 'text-anchor': 'middle', 'font-size': 10, fill: '#aaa' }, yrText));
+        lastYrX = x;
+      }
     });
   }
 
