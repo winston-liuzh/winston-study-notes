@@ -6,9 +6,6 @@
   <meta name="theme-color" content="#0c0e13">
   <title>深港山海徒步志 · 温斯顿学习笔记</title>
   <meta name="description" content="温斯顿学习笔记｜深港实走徒步路线库（持续更新）：每张卡片含年月、起止时段、交通方式、路线耗时、装备清单与专属多图相册，支持按区域与主题一键筛选。">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../../_shared/note-base.css">
   <style>
     :root {
@@ -669,6 +666,46 @@
         return true;
       };
 
+      const bindRenderedImages = () => {
+        const imgs = Array.from(document.querySelectorAll('#szGrid img, #hkGrid img'));
+        const promote = (img) => {
+          if (!img || img.dataset.promoted) return;
+          img.dataset.promoted = '1';
+          img.loading = 'eager';
+          img.removeAttribute('loading');
+        };
+        imgs.forEach((img, idx) => {
+          const tile = img.closest('.collage-tile');
+          if (tile && (!img.complete || img.naturalWidth === 0)) tile.classList.add('img-loading');
+          const clear = () => tile && tile.classList.remove('img-loading');
+          img.addEventListener('load', clear);
+          img.addEventListener('error', () => {
+            if (!img.dataset.retried) {
+              img.dataset.retried = '1';
+              const raw = img.getAttribute('src') || '';
+              if (raw) {
+                setTimeout(() => { img.src = raw + (raw.includes('?') ? '&' : '?') + 'r=1'; }, 700);
+                return;
+              }
+            }
+            clear();
+          });
+          if (img.complete && img.naturalWidth > 0) clear();
+          if (idx < 9) promote(img);
+        });
+        const rest = imgs.filter((img) => !img.dataset.promoted);
+        if ('IntersectionObserver' in window && rest.length) {
+          const obs = new IntersectionObserver((entries, o) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) { promote(e.target); o.unobserve(e.target); }
+            });
+          }, { rootMargin: '1600px 0px 1600px 0px', threshold: 0 });
+          rest.forEach((img) => obs.observe(img));
+        } else {
+          rest.forEach(promote);
+        }
+      };
+
       const renderAll = () => {
         const filtered = trips.filter(matchesFilter);
         const szList = filtered.filter((t) => t.region === 'sz');
@@ -684,6 +721,7 @@
         szCount.textContent = `${szList.length} 趟独立记录（按时间由近及远）`;
         hkCount.textContent = `${hkList.length} 趟独立记录（按时间由近及远）`;
         filterStatus.innerHTML = `当前展示 <strong>${filtered.length}</strong> / ${trips.length} 趟实走记录`;
+        bindRenderedImages();
       };
 
       document.getElementById('regionFilters').addEventListener('click', (e) => {

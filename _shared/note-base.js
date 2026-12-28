@@ -158,4 +158,118 @@
       }
     }
   }, { passive: true });
+
+  // 5. Progressive image loading, skeleton feedback, auto-retry & gentle background prefetch
+  const allImgs = Array.from(document.querySelectorAll('main img, header img'))
+    .filter((img) => img.getAttribute('src'));
+
+  const markFrameLoaded = (img) => {
+    const frame = img.closest('.photo-frame, .preview-tile, .collage-tile');
+    if (frame) frame.classList.remove('img-loading');
+  };
+
+  const bindImageLifecycle = (img) => {
+    const frame = img.closest('.photo-frame, .preview-tile, .collage-tile');
+    if (frame && (!img.complete || img.naturalWidth === 0)) {
+      frame.classList.add('img-loading');
+    }
+    img.addEventListener('load', () => markFrameLoaded(img));
+    img.addEventListener('error', () => {
+      if (!img.dataset.retried) {
+        img.dataset.retried = '1';
+        const rawSrc = img.getAttribute('src') || '';
+        if (rawSrc) {
+          setTimeout(() => {
+            img.src = rawSrc + (rawSrc.includes('?') ? '&' : '?') + 'r=1';
+          }, 700);
+          return;
+        }
+      }
+      markFrameLoaded(img);
+    });
+    if (img.complete && img.naturalWidth > 0) markFrameLoaded(img);
+  };
+
+  allImgs.forEach(bindImageLifecycle);
+
+  const promoteImg = (img) => {
+    if (!img || img.dataset.promoted) return;
+    img.dataset.promoted = '1';
+    img.loading = 'eager';
+    img.removeAttribute('loading');
+  };
+
+  // Immediate priority: above-the-fold hero, preview strip & opening lenses
+  document.querySelectorAll('.hero img, .preview-strip img, .lens-grid img').forEach(promoteImg);
+
+  // Lookahead observer: start loading ~2 screens before entering viewport
+  const lazyImgs = allImgs.filter((img) => !img.dataset.promoted);
+  if ('IntersectionObserver' in window && lazyImgs.length) {
+    const lookaheadObs = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          promoteImg(entry.target);
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '1600px 0px 1600px 0px', threshold: 0 });
+    lazyImgs.forEach((img) => lookaheadObs.observe(img));
+  } else {
+    lazyImgs.forEach(promoteImg);
+  }
+
+  // Chapter anchor jump: immediately prioritize all images inside the target section
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const targetId = link.getAttribute('href');
+      if (!targetId || targetId.length < 2) return;
+      const sec = document.querySelector(targetId);
+      if (sec) sec.querySelectorAll('img').forEach(promoteImg);
+    });
+  });
+
+  // Gentle background prefetch queue (4 concurrent slots) after hero settles
+  const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+  if (!saveData && lazyImgs.length) {
+    let prefetchStarted = false;
+    const startBackgroundPrefetch = () => {
+      if (prefetchStarted) return;
+      prefetchStarted = true;
+
+      // Prioritize main exhibit photos first, decorative card backgrounds second
+      const primary = lazyImgs.filter((img) => !img.classList.contains('card-bg-img'));
+      const secondary = lazyImgs.filter((img) => img.classList.contains('card-bg-img'));
+      const queue = primary.concat(secondary);
+      let cursor = 0;
+      const CONCURRENCY = 4;
+
+      const pump = () => {
+        while (cursor < queue.length) {
+          const img = queue[cursor++];
+          if (img.complete && img.naturalWidth > 0) continue;
+          let settled = false;
+          const next = () => {
+            if (settled) return;
+            settled = true;
+            pump();
+          };
+          img.addEventListener('load', next, { once: true });
+          img.addEventListener('error', next, { once: true });
+          setTimeout(next, 5000);
+          promoteImg(img);
+          return;
+        }
+      };
+
+      for (let i = 0; i < CONCURRENCY; i++) pump();
+    };
+
+    const heroImg = document.querySelector('.hero-bg img');
+    if (heroImg && !heroImg.complete) {
+      heroImg.addEventListener('load', () => setTimeout(startBackgroundPrefetch, 200), { once: true });
+      setTimeout(startBackgroundPrefetch, 900);
+    } else {
+      setTimeout(startBackgroundPrefetch, 200);
+    }
+  }
 })();
